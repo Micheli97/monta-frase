@@ -1,0 +1,17 @@
+{
+ "aula": null,
+ "frases": [
+  {
+   "tense": "past",
+   "theme": "c-esportes",
+   "themeName": "Esportes",
+   "themeEmoji": "⚽",
+   "level": "Básico",
+   "items": [
+    {"pic": "⚽", "en": "We played soccer yesterday.", "pt": "Nós jogamos futebol ontem.", "tip": "play → played (regular)", "extra": ["play", "plaied"]},
+    {"pic": "🏊", "en": "She swam in the pool last Sunday.", "pt": "Ela nadou na piscina domingo passado.", "tip": "swim → swam (irregular)", "extra": ["swim", "swimmed"]},
+    {"pic": "🏆", "en": "Our team won the match.", "pt": "Nosso time ganhou a partida.", "tip": "win → won (irregular)", "extra": ["win", "winned"]}
+   ]
+  }
+ ]
+}

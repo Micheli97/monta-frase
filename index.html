@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monta Frase</title>
+<meta name="claude:search" content="Jogo de cartas para montar frases em inglês com palavras embaralhadas, organizado por tempo verbal (Simple Present, Simple Past, Past Continuous, Present Perfect) e por tema (viagem, rotina, termos médicos, comida, trabalho e escola). Mostra imagem, tradução, regra de uso, áudio, pontos e sequência de acertos. O professor escolhe o que fica liberado na Aula de hoje e adiciona suas próprias frases. Parecido com um jogo de ordenar palavras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#14232b);--ink:light-dark(#1d2b33,#f4efe4);--soft:light-dark(#5b6a72,#b6c2c7);--deep:#0f4c5c;--sun:#ffc94a;--coral:#ff6b4a;--ok:#2e9e6a;--card:light-dark(#ffffff,#1f343e);--line:light-dark(#ecdcc0,#2f4a56);--slot:light-dark(#fdf0d8,#183039)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}.hide{display:none!important}
+.btn{background:var(--coral);color:#fff}.btn2{background:var(--card);color:var(--ink);border:2px solid var(--line)}.btn3{background:var(--sun);color:#1d2b33}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--slot);color:var(--ink);margin:0 6px 4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff8ec}
+header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fredoka;font-size:26px;font-weight:700;background:none;color:inherit;padding:0}
+.logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun);color:var(--deep);font-style:normal;transform:rotate(-6deg)}
+.hstats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+#tbtn{background:transparent;color:#fff8ec;border:2px solid rgba(255,255,255,.35)}
+</style>
+<header><div class="wrap">
+  <button class="logo" id="home-btn" aria-label="Início"><i>Aa</i>Monta Frase</button>
+  <div class="hstats"><span class="pill" id="pts">⭐ 0 pts</span><span class="pill" id="stk">🔥 0</span><button id="tbtn">Área do professor</button></div>
+</div></header>
+
+<!-- HOME -->
+<style>
+.hero{background:var(--deep);color:#fff8ec;padding:16px 0 30px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:18ch}
+.hero p{color:#cfe3e6;font-size:17px;max-width:60ch;margin:10px 0 0}
+.msg-aula{margin-top:16px;background:var(--sun);color:#1d2b33;border-radius:16px;padding:12px 16px;font-weight:700;max-width:760px}
+.step{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.step b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;font-family:Fredoka;flex:none}
+.step h2{font-size:24px}
+.tenses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;border-top-width:10px}
+.tcard h3{font-size:22px}.tcard em{font-style:normal;color:var(--soft);font-weight:700;font-size:14px}
+.tcard code{font:600 14px/1.35 Nunito;background:var(--slot);border-radius:10px;padding:6px 8px}
+.tcard small{color:var(--soft);font-weight:700;margin-top:auto}
+.tcard[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral) inset}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff8ec;border-color:var(--deep)}
+.chip span{opacity:.7;font-weight:700;margin-left:4px}
+.go{position:sticky;bottom:0;margin-top:26px;background:var(--bg);border-top:2px solid var(--line);padding:14px 0 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:2}
+.go strong{font-family:Fredoka;font-size:20px}
+</style>
+<section id="v-home">
+  <div class="hero"><div class="wrap">
+    <h1>Monte frases com o que você estudou em aula</h1>
+    <p>Escolha o tempo verbal e o tema. Veja a imagem e a tradução e coloque as cartas na ordem certa. Cuidado com as pegadinhas!</p>
+    <div class="msg-aula hide" id="aula-msg"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="step"><b>1</b><h2>Tempo verbal</h2></div>
+    <div class="tenses" id="tenses"></div>
+    <div class="step"><b>2</b><h2>Tema</h2></div>
+    <div class="chips" id="themes"></div>
+    <div class="step"><b>3</b><h2>Nível</h2></div>
+    <div class="chips" id="levels"></div>
+    <div class="go"><div><strong id="go-n"></strong><br><span id="go-sub" style="color:var(--soft)"></span></div><button class="btn" id="go-btn">Ver a regra e jogar →</button></div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<style>
+.lessons{max-width:880px;margin:24px auto 48px;display:grid;gap:18px}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden}
+.lhead{padding:18px 22px;color:#1d2b33}
+.lhead h2{font-size:clamp(26px,4vw,36px)}.lhead p{margin:4px 0 0;font-weight:700}
+.lbody{padding:18px 22px 22px;display:grid;gap:14px}
+.forms{display:grid;gap:8px}
+.forms div{background:var(--deep);color:#fff8ec;border-radius:14px;padding:10px 14px;font-family:Fredoka;font-size:18px;font-weight:600;display:flex;gap:10px;flex-wrap:wrap}
+.forms div span:first-child{color:var(--sun);min-width:92px}
+.exs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.exs li{display:flex;gap:8px;align-items:center;background:var(--slot);border-radius:12px;padding:6px 12px;font-weight:700}
+.say{background:transparent;padding:4px 8px;min-height:40px;font-size:20px}
+.lfoot{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section id="v-lesson" class="hide"><div class="wrap"><div class="lessons">
+  <div id="l-list" style="display:grid;gap:18px"></div>
+  <div class="lfoot"><button class="btn" id="l-play">Começar a jogar →</button><button class="btn2" id="l-back">Voltar</button></div>
+</div></div></section>
+
+<!-- PLAY -->
+<style>
+.play{max-width:900px;margin:22px auto 48px}
+.bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width .3s}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft)}
+.scene{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--deep);color:#fff8ec;border-radius:24px;padding:20px 22px}
+.pic{width:120px;height:120px;border-radius:22px;background:#fff8ec;display:grid;place-items:center;font-size:72px;box-shadow:inset 0 -8px 0 var(--sun)}
+.pt{font-size:clamp(20px,3vw,26px);font-family:Fredoka;font-weight:600}
+.scene .tag{color:#1d2b33}
+.slots{min-height:96px;margin:18px 0;background:var(--slot);border:3px dashed var(--line);border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.slots.ok{border-style:solid;border-color:var(--ok);background:light-dark(#e3f6ec,#173a2c)}
+.slots.bad{border-style:solid;border-color:var(--coral);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ph{color:var(--soft);font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px}
+.w{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:6px;border-radius:14px;font-size:19px;padding:8px 16px;font-family:Fredoka;font-weight:600;transition:transform .12s}
+.w:hover{transform:translateY(-3px)}
+.slots .w{background:#fff8ec;color:#1d2b33;border-color:var(--sun)}
+.feedback{margin-top:16px;border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.feedback.ok{background:light-dark(#e3f6ec,#173a2c)}.feedback.bad{background:light-dark(#ffe9e3,#3d2420)}.feedback.hint{background:var(--slot)}
+.feedback b{font-family:Fredoka;font-size:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media(max-width:560px){.scene{grid-template-columns:1fr;text-align:center}.pic{margin:0 auto;width:96px;height:96px;font-size:56px}}
+</style>
+<section id="v-play" class="hide"><div class="wrap"><div class="play">
+  <div class="ptop"><span id="p-count"></span><span id="p-score"></span></div>
+  <div class="bar"><i id="p-bar" style="width:0"></i></div>
+  <div class="scene"><div class="pic" id="p-pic"></div><div><div id="p-tags"></div><div class="pt" id="p-pt"></div></div></div>
+  <div class="slots" id="p-slots"></div>
+  <div class="pool" id="p-pool"></div>
+  <div id="p-fb"></div>
+  <div class="actions" id="p-actions"></div>
+</div></div></section>
+
+<!-- END -->
+<style>
+.end{max-width:760px;margin:28px auto 48px;text-align:center}
+.stars{font-size:56px;letter-spacing:6px}
+.end h2{font-size:clamp(32px,5vw,46px);margin:6px 0}
+.byt{display:grid;gap:8px;margin:20px 0;text-align:left}
+.byt div{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-weight:700}
+.byt i{display:block;height:14px;border-radius:999px;background:var(--ok)}
+.byt .tr{background:var(--line);border-radius:999px;overflow:hidden}
+.rev{text-align:left;display:grid;gap:8px;margin:18px 0;padding:0;list-style:none}
+.rev li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:700}
+</style>
+<section id="v-end" class="hide"><div class="wrap"><div class="end">
+  <div class="stars" id="e-stars"></div><h2 id="e-title"></h2><p id="e-sub" style="color:var(--soft);font-size:18px;margin:0"></p>
+  <div class="byt" id="e-byt"></div>
+  <ul class="rev" id="e-rev"></ul>
+  <div class="actions"><button class="btn" id="e-again">Nova rodada</button><button class="btn3" id="e-wrong">Treinar só as que errei</button><button class="btn2" id="e-home">Mudar escolhas</button></div>
+</div></div></section>
+
+<!-- TEACHER -->
+<style>
+.tpanel{max-width:1040px;margin:24px auto 48px;display:grid;gap:22px}
+.tpanel>h2{font-size:clamp(28px,4vw,40px)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
+.box>h3{font-size:24px}.box>p{margin:0;color:var(--soft)}
+.note{background:var(--slot);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:8px;align-items:center;background:var(--slot);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.checks input{width:20px;height:20px;padding:0;accent-color:var(--coral)}
+.lbl{display:grid;gap:4px;font-weight:800;font-size:15px}
+.lbl span{font-weight:600;color:var(--soft);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+textarea{min-height:110px;resize:vertical}#ed-items{min-height:220px;font-size:15px}
+.msg{font-weight:800}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td b{display:inline-block;min-width:34px;border-radius:8px;padding:2px 6px;background:var(--slot)}
+.packs{display:grid;gap:8px}
+.prow{display:flex;gap:10px;align-items:center;background:var(--slot);border-radius:14px;padding:8px 12px;flex-wrap:wrap}
+.prow .nm{flex:1;font-weight:800;min-width:180px}
+</style>
+<section id="v-teacher" class="hide"><div class="wrap"><div class="tpanel">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap">
+    <h2>Área do professor</h2><button class="btn2" id="t-back">Voltar ao jogo</button>
+  </div>
+  <div class="note" id="t-status">Conectando…</div>
+
+  <div class="box">
+    <h3>📅 Aula de hoje</h3>
+    <p>Marque o que os alunos vão ver ao abrir o link. Se nada for marcado num grupo, tudo daquele grupo fica liberado.</p>
+    <div class="lbl">Tempos verbais<div class="checks" id="c-tenses"></div></div>
+    <div class="lbl">Temas<div class="checks" id="c-themes"></div></div>
+    <div class="lbl">Níveis<div class="checks" id="c-levels"></div></div>
+    <div class="grid2">
+      <label class="lbl">Frases por rodada<select id="c-round"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="0">Todas as disponíveis</option></select></label>
+      <label class="lbl">Recado para a turma <span>Opcional, aparece no topo do jogo</span><input id="c-msg" maxlength="160" placeholder="Ex.: Hoje: Present Perfect com viagem!"></label>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="c-save">Salvar aula de hoje</button><button class="btn2" id="c-reset">Liberar tudo</button><span class="msg" id="c-out"></span></div>
+  </div>
+
+  <div class="box">
+    <h3>📚 Banco de frases</h3>
+    <p>Quantas frases existem em cada tema e tempo verbal (exemplos + as suas).</p>
+    <div class="scroll"><table id="grid"></table></div>
+  </div>
+
+  <div class="box">
+    <h3>✍️ Suas frases</h3>
+    <p>Crie um grupo de frases para um tema e um tempo verbal. Pode usar um tema existente ou criar um novo (ex.: Escritório, Esportes).</p>
+    <div class="packs" id="packs"></div>
+    <div><button class="btn" id="p-new">+ Adicionar frases</button></div>
+    <div class="box hide" id="ed" style="border-color:var(--coral)">
+      <h3 id="ed-title">Novas frases</h3>
+      <div class="grid2">
+        <label class="lbl">Tempo verbal<select id="ed-tense"></select></label>
+        <label class="lbl">Tema<select id="ed-theme"></select></label>
+        <label class="lbl">Nível<select id="ed-level"><option>Básico</option><option>Intermediário</option><option>Avançado</option></select></label>
+      </div>
+      <div class="grid2 hide" id="ed-newtheme">
+        <label class="lbl">Nome do novo tema<input id="ed-tname" maxlength="40" placeholder="Ex.: Esportes"></label>
+        <label class="lbl">Emoji do tema<input id="ed-temoji" maxlength="8" placeholder="⚽"></label>
+      </div>
+      <label class="lbl">Frases <span>Uma por linha: emoji | frase em inglês | tradução | dica | pegadinhas separadas por vírgula</span>
+        <textarea id="ed-items" maxlength="12000" placeholder="⚽ | We played soccer yesterday. | Nós jogamos futebol ontem. | play → played (regular) | play, plaied"></textarea></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn" id="ed-save">Salvar frases</button><button class="btn2" id="ed-cancel">Cancelar</button><button class="btn2 hide" id="ed-del">Excluir grupo</button><span class="msg" id="ed-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <details class="box" id="x-box"><summary style="font-weight:800;cursor:pointer">📦 Copiar conteudo.json</summary>
+    <p style="margin:0;color:var(--soft)">Este texto é o conteúdo completo do arquivo conteudo.json (aula de hoje + suas frases). Substitua o arquivo inteiro por ele no GitHub.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="x-copy">Copiar conteudo.json</button><span class="msg" id="x-msg"></span></div>
+    <textarea id="x-json"></textarea>
+  </details>
+</div></div></section>
+
+<script>
+{
+const DATA={"themes":[{"id":"viagem","name":"Viagem","emoji":"✈️"},{"id":"rotina","name":"Rotina diária","emoji":"☀️"},{"id":"saude","name":"Termos médicos","emoji":"🩺"},{"id":"comida","name":"Comida e restaurante","emoji":"🍽️"},{"id":"trabalho","name":"Trabalho e escola","emoji":"💼"}],"bank":[["viagem","present",1,"✈️","I travel abroad every summer.","Eu viajo para o exterior todo verão.","I/you/we/they + verbo base",["travels","traveled"]],["viagem","present",1,"🧳","She always packs a small suitcase.","Ela sempre arruma uma mala pequena.","she/he/it + s: pack → packs",["pack","packed"]],["viagem","present",2,"🚆","The train leaves at nine o'clock.","O trem sai às nove horas.","Horários fixos usam o presente: leaves (+s)",["leave","left"]],["viagem","present",2,"🏨","We don't stay in expensive hotels.","Nós não ficamos em hotéis caros.","Negativa: don't + verbo base",["doesn't","stays"]],["viagem","present",2,"🛂","Do you need a visa for Canada?","Você precisa de visto para o Canadá?","Pergunta: Do + sujeito + verbo base",["Does","needs"]],["viagem","present",3,"🗺️","He never gets lost in new cities.","Ele nunca se perde em cidades novas.","Advérbio de frequência antes do verbo; get → gets",["get","got"]],["viagem","present",3,"🏝️","My parents spend every holiday at the beach.","Meus pais passam todo feriado na praia.","my parents = they → spend (sem s)",["spends","spent"]],["viagem","past",1,"✈️","We flew to London last year.","Nós voamos para Londres ano passado.","fly → flew (irregular)",["fly","flied"]],["viagem","past",1,"🧳","I packed my suitcase yesterday.","Eu arrumei minha mala ontem.","pack → packed (regular: + ed)",["pack","tomorrow"]],["viagem","past",1,"🗺️","She bought a map at the airport.","Ela comprou um mapa no aeroporto.","buy → bought (irregular)",["buyed","buy"]],["viagem","past",2,"📸","We took many photos at the beach.","Nós tiramos muitas fotos na praia.","take → took (irregular)",["take","taked"]],["viagem","past",2,"🚆","He didn't miss the train.","Ele não perdeu o trem.","Negativa: didn't + verbo base",["missed","doesn't"]],["viagem","past",3,"🏨","Did you stay at a hostel?","Você ficou em um albergue?","Pergunta: Did + sujeito + verbo base",["stayed","Do"]],["viagem","past",3,"🎟️","They spent two weeks in Japan in 2019.","Eles passaram duas semanas no Japão em 2019.","spend → spent; in + ano",["spend","spended"]],["viagem","pcont",1,"📞","I was sleeping on the plane.","Eu estava dormindo no avião.","I/he/she/it + was + verbo-ing",["were","slept"]],["viagem","pcont",1,"🚕","They were waiting for a taxi.","Eles estavam esperando um táxi.","they/we/you + were + verbo-ing",["was","waited"]],["viagem","pcont",2,"🌧️","It was raining when we arrived.","Estava chovendo quando nós chegamos.","was raining (em andamento) + arrived (interrupção)",["rained","arrive"]],["viagem","pcont",2,"🏖️","We weren't swimming at that time.","Nós não estávamos nadando naquela hora.","Negativa: weren't + verbo-ing",["wasn't","swam"]],["viagem","pcont",3,"🔑","She lost her key while she was shopping.","Ela perdeu a chave enquanto fazia compras.","while + ação longa; lose → lost",["losed","shopped"]],["viagem","pcont",3,"🛫","Were you flying to Paris at midnight?","Você estava voando para Paris à meia-noite?","Pergunta: Were + sujeito + verbo-ing",["Was","flew"]],["viagem","pperf",1,"🌍","I have visited ten countries.","Eu já visitei dez países.","have + particípio (visited)",["visit","has"]],["viagem","pperf",1,"✈️","They have just landed in Rome.","Eles acabaram de pousar em Roma.","just = acabou de",["land","yet"]],["viagem","pperf",2,"🗼","She has been to Paris twice.","Ela já foi a Paris duas vezes.","has been to = já foi a (e voltou)",["have","went"]],["viagem","pperf",2,"🧳","We haven't packed our bags yet.","Nós ainda não arrumamos as malas.","Negativa + yet (ainda)",["already","packing"]],["viagem","pperf",2,"🛂","Have you ever lost your passport?","Você já perdeu seu passaporte?","ever = alguma vez na vida",["Has","losed"]],["viagem","pperf",3,"🏨","He has stayed here since Monday.","Ele está hospedado aqui desde segunda.","since + ponto de início no tempo",["for","stays"]],["rotina","present",1,"⏰","I wake up at seven every day.","Eu acordo às sete todos os dias.","Rotina = Simple Present",["wakes","woke"]],["rotina","present",1,"☕","She drinks coffee in the morning.","Ela bebe café de manhã.","she + drinks (+s)",["drink","drank"]],["rotina","present",1,"🚌","We go to school by bus.","Nós vamos para a escola de ônibus.","we + verbo base",["goes","went"]],["rotina","present",2,"🧹","He washes the dishes after dinner.","Ele lava a louça depois do jantar.","wash → washes (+es depois de sh)",["wash","washs"]],["rotina","present",2,"📺","They don't watch TV on weekdays.","Eles não assistem TV durante a semana.","Negativa: don't + verbo base",["doesn't","watches"]],["rotina","present",3,"😴","Does your brother sleep late?","Seu irmão dorme tarde?","Does + he/she + verbo base",["Do","sleeps"]],["rotina","past",1,"⏰","I woke up early yesterday.","Eu acordei cedo ontem.","wake → woke (irregular)",["wake","waked"]],["rotina","past",1,"🍳","She made breakfast for her kids.","Ela fez o café da manhã para os filhos.","make → made (irregular)",["make","maked"]],["rotina","past",1,"🧹","He cleaned the kitchen last night.","Ele limpou a cozinha ontem à noite.","clean → cleaned (regular)",["clean","cleant"]],["rotina","past",2,"🚌","We went to work by bus.","Nós fomos ao trabalho de ônibus.","go → went (irregular)",["go","goed"]],["rotina","past",2,"😴","I didn't sleep well last night.","Eu não dormi bem ontem à noite.","Negativa: didn't + verbo base",["slept","don't"]],["rotina","past",3,"🛒","Did you buy bread this morning?","Você comprou pão hoje de manhã?","Pergunta: Did + sujeito + verbo base",["bought","Do"]],["rotina","pcont",1,"🍝","We were cooking dinner at eight.","Nós estávamos cozinhando o jantar às oito.","were + cooking",["was","cooked"]],["rotina","pcont",1,"📚","She was studying all afternoon.","Ela estava estudando a tarde toda.","was + studying",["were","studied"]],["rotina","pcont",2,"🚿","I was taking a shower when you called.","Eu estava tomando banho quando você ligou.","was taking (longa) + called (interrupção)",["took","call"]],["rotina","pcont",2,"📺","They weren't watching TV at that moment.","Eles não estavam assistindo TV naquele momento.","Negativa: weren't + verbo-ing",["wasn't","watched"]],["rotina","pcont",2,"🎧","Were you listening to music?","Você estava ouvindo música?","Pergunta: Were + you + verbo-ing",["Was","listened"]],["rotina","pcont",3,"🐕","He was walking the dog when it started to rain.","Ele estava passeando com o cachorro quando começou a chover.","Ação longa + when + ação curta",["walked","start"]],["rotina","pperf",1,"🔑","They have lost the house keys.","Eles perderam as chaves de casa.","lose → lost (particípio)",["losed","has"]],["rotina","pperf",1,"🍽️","I have already had lunch.","Eu já almocei.","already = já",["has","yet"]],["rotina","pperf",2,"🧺","She has done the laundry.","Ela já lavou a roupa.","do → done (particípio)",["did","have"]],["rotina","pperf",2,"📱","We haven't checked our messages yet.","Nós ainda não vimos nossas mensagens.","haven't + particípio + yet",["checking","already"]],["rotina","pperf",2,"🛏️","Have you made your bed today?","Você arrumou sua cama hoje?","today = período que ainda não terminou",["Has","maked"]],["rotina","pperf",3,"🏃","He has run every morning this week.","Ele correu todas as manhãs esta semana.","run → run (particípio igual à base)",["ran","have"]],["saude","present",1,"🩺","The doctor checks my blood pressure.","O médico verifica minha pressão arterial.","the doctor (he/she) + checks; blood pressure = pressão arterial",["check","checked"]],["saude","present",1,"💊","I take this medicine twice a day.","Eu tomo este remédio duas vezes por dia.","twice a day = duas vezes por dia",["takes","took"]],["saude","present",1,"🏥","The hospital opens at six.","O hospital abre às seis.","it + opens",["open","opened"]],["saude","present",2,"🤧","She doesn't have a fever.","Ela não tem febre.","doesn't + have (nunca has depois de doesn't)",["has","don't"]],["saude","present",2,"🦷","Do you see the dentist every year?","Você vai ao dentista todo ano?","Pergunta: Do + you + verbo base",["Does","sees"]],["saude","present",3,"💉","Nurses give vaccines in this room.","Os enfermeiros aplicam vacinas nesta sala.","nurses (plural) + give, sem s",["gives","gave"]],["saude","past",1,"🤒","The patient had a high fever.","O paciente teve febre alta.","have → had (irregular)",["has","haved"]],["saude","past",1,"🩹","The nurse cleaned the wound.","A enfermeira limpou o ferimento.","wound = ferimento",["clean","cleaning"]],["saude","past",1,"🦴","She broke her arm last week.","Ela quebrou o braço semana passada.","break → broke (irregular)",["break","breaked"]],["saude","past",2,"🚑","The ambulance arrived quickly.","A ambulância chegou rápido.","arrive → arrived (regular)",["arrive","arriving"]],["saude","past",2,"💊","He didn't take his pills yesterday.","Ele não tomou os comprimidos ontem.","Negativa: didn't + verbo base",["took","doesn't"]],["saude","past",3,"🏥","Did you go to the hospital?","Você foi ao hospital?","Pergunta: Did + sujeito + verbo base",["went","Do"]],["saude","pcont",1,"🩺","The doctor was examining a patient.","O médico estava examinando um paciente.","was + examining",["were","examined"]],["saude","pcont",1,"🚑","The paramedics were helping a man.","Os paramédicos estavam ajudando um homem.","were + helping",["was","helped"]],["saude","pcont",2,"🤕","I was feeling dizzy all morning.","Eu estava me sentindo tonto a manhã toda.","dizzy = tonto; was feeling",["felt","were"]],["saude","pcont",2,"😷","We weren't wearing masks.","Nós não estávamos usando máscaras.","Negativa: weren't + verbo-ing",["wasn't","wore"]],["saude","pcont",3,"🦵","She fell while she was running.","Ela caiu enquanto estava correndo.","fall → fell + while + ação longa",["falled","ran"]],["saude","pcont",3,"🛏️","Was the patient sleeping when you arrived?","O paciente estava dormindo quando você chegou?","Pergunta: Was + sujeito + verbo-ing",["Were","slept"]],["saude","pperf",1,"🩹","The wound has healed.","O ferimento cicatrizou.","heal → healed",["heals","have"]],["saude","pperf",2,"💉","I have had my flu shot.","Eu já tomei a vacina da gripe.","flu shot = vacina da gripe; have had",["has","haved"]],["saude","pperf",2,"🩺","The doctor has seen ten patients today.","O médico já atendeu dez pacientes hoje.","see → seen; today ainda não acabou",["saw","have"]],["saude","pperf",2,"💊","He hasn't taken his medicine yet.","Ele ainda não tomou o remédio.","hasn't + taken + yet",["took","already"]],["saude","pperf",2,"🏥","Have you ever broken a bone?","Você já quebrou algum osso?","break → broken (particípio)",["broke","Has"]],["saude","pperf",3,"🤧","She has had a cold since Friday.","Ela está resfriada desde sexta.","since + ponto de início",["for","have"]],["comida","present",1,"🍕","We order pizza on Fridays.","Nós pedimos pizza às sextas.","we + verbo base",["orders","ordered"]],["comida","present",1,"🥗","She eats salad for lunch.","Ela come salada no almoço.","she + eats",["eat","ate"]],["comida","present",1,"☕","I don't drink coffee at night.","Eu não bebo café à noite.","Negativa: don't + verbo base",["doesn't","drinks"]],["comida","present",2,"👨‍🍳","My father cooks on Sundays.","Meu pai cozinha aos domingos.","my father = he → cooks",["cook","cooked"]],["comida","present",2,"🍽️","The restaurant closes at eleven.","O restaurante fecha às onze.","it + closes",["close","closed"]],["comida","present",3,"🍰","Does this cake have sugar?","Este bolo tem açúcar?","Pergunta: Does + it + have",["Do","has"]],["comida","past",1,"🍝","I cooked pasta last night.","Eu cozinhei macarrão ontem à noite.","cook → cooked (regular)",["cook","cooking"]],["comida","past",1,"🍕","We ordered a large pizza.","Nós pedimos uma pizza grande.","order → ordered (regular)",["order","orderred"]],["comida","past",2,"🥤","She drank a lot of water.","Ela bebeu muita água.","drink → drank (irregular)",["drink","drinked"]],["comida","past",2,"🧾","He paid the bill.","Ele pagou a conta.","pay → paid (irregular)",["payed","pays"]],["comida","past",2,"🍰","They didn't eat dessert.","Eles não comeram sobremesa.","Negativa: didn't + eat",["ate","don't"]],["comida","past",3,"😋","Did you like the food?","Você gostou da comida?","Pergunta: Did + you + like",["liked","Do"]],["comida","pcont",1,"🍳","I was making breakfast at seven.","Eu estava fazendo o café às sete.","was + making",["were","made"]],["comida","pcont",1,"🧁","She was baking a cake all afternoon.","Ela estava assando um bolo a tarde toda.","was + baking",["baked","were"]],["comida","pcont",2,"👩‍🍳","The chef was cutting vegetables.","O chef estava cortando legumes.","cut → cutting (dobra o t)",["cuting","cut"]],["comida","pcont",2,"🥤","They weren't drinking soda.","Eles não estavam bebendo refrigerante.","Negativa: weren't + verbo-ing",["wasn't","drank"]],["comida","pcont",2,"🍕","Were you waiting for the pizza?","Você estava esperando a pizza?","Pergunta: Were + you + verbo-ing",["Was","waited"]],["comida","pcont",3,"🕯️","We were having dinner when the lights went out.","Nós estávamos jantando quando a luz acabou.","were having + went out (interrupção)",["had","go"]],["comida","pperf",1,"🍽️","We haven't ordered yet.","Nós ainda não pedimos.","haven't + particípio + yet",["already","ordering"]],["comida","pperf",1,"🎂","She has already baked the cake.","Ela já assou o bolo.","already = já",["bake","yet"]],["comida","pperf",2,"🍣","I have never eaten sushi.","Eu nunca comi sushi.","never + eaten (particípio de eat)",["ate","ever"]],["comida","pperf",2,"🌶️","Have you ever tried Thai food?","Você já experimentou comida tailandesa?","try → tried",["Has","try"]],["comida","pperf",3,"☕","He has drunk three cups of coffee today.","Ele já bebeu três xícaras de café hoje.","drink → drank → drunk",["drank","have"]],["comida","pperf",3,"🧑‍🍳","The cook has worked here for ten years.","O cozinheiro trabalha aqui há dez anos.","for + período de tempo",["since","works"]],["trabalho","present",1,"💻","I work from home on Mondays.","Eu trabalho de casa às segundas.","I + verbo base",["works","worked"]],["trabalho","present",1,"📚","She teaches English at a school.","Ela ensina inglês em uma escola.","teach → teaches (+es depois de ch)",["teach","taught"]],["trabalho","present",1,"📝","We have a test every Friday.","Nós temos prova toda sexta.","we + have",["has","had"]],["trabalho","present",2,"🧑‍💼","My boss doesn't like meetings.","Meu chefe não gosta de reuniões.","Negativa: doesn't + verbo base",["likes","don't"]],["trabalho","present",2,"📧","He usually answers emails after lunch.","Ele geralmente responde e-mails depois do almoço.","usually vem antes do verbo",["answer","answered"]],["trabalho","present",3,"🚗","How do you get to work?","Como você chega ao trabalho?","How + do + you + verbo base",["does","gets"]],["trabalho","past",1,"📝","I finished my homework yesterday.","Eu terminei minha lição ontem.","finish → finished (regular)",["finish","finishing"]],["trabalho","past",1,"👩‍🏫","The teacher gave us a test.","A professora nos deu uma prova.","give → gave (irregular)",["give","gived"]],["trabalho","past",1,"📞","We had a meeting at ten.","Nós tivemos uma reunião às dez.","have → had (irregular)",["have","has"]],["trabalho","past",2,"💼","She got a new job last month.","Ela conseguiu um emprego novo mês passado.","get → got (irregular)",["get","getted"]],["trabalho","past",2,"❌","He didn't pass the exam.","Ele não passou na prova.","Negativa: didn't + verbo base",["passed","doesn't"]],["trabalho","past",3,"📊","Did you send the report?","Você enviou o relatório?","Pergunta: Did + sujeito + verbo base",["sent","Do"]],["trabalho","pcont",1,"📚","The students were reading quietly.","Os alunos estavam lendo em silêncio.","were + reading",["was","readed"]],["trabalho","pcont",1,"📞","She was talking on the phone.","Ela estava falando ao telefone.","was + talking",["talked","were"]],["trabalho","pcont",2,"☕","He was having a coffee break.","Ele estava fazendo uma pausa para o café.","was + having",["had","were"]],["trabalho","pcont",2,"✏️","We weren't paying attention.","Nós não estávamos prestando atenção.","Negativa: weren't + paying",["wasn't","paid"]],["trabalho","pcont",3,"💻","I was working when the power went out.","Eu estava trabalhando quando a energia acabou.","was working + went out (interrupção)",["worked","go"]],["trabalho","pcont",3,"🧑‍🏫","What were you doing at nine?","O que você estava fazendo às nove?","What + were + you + verbo-ing",["was","did"]],["trabalho","pperf",1,"🎓","She has finished her course.","Ela terminou o curso.","has + finished",["have","finish"]],["trabalho","pperf",1,"👩‍💻","He has just sent the file.","Ele acabou de enviar o arquivo.","just = acabou de; send → sent",["sended","have"]],["trabalho","pperf",2,"💼","I have worked here for five years.","Eu trabalho aqui há cinco anos.","for + período de tempo",["since","work"]],["trabalho","pperf",2,"📝","We haven't started the project yet.","Nós ainda não começamos o projeto.","haven't + particípio + yet",["already","starting"]],["trabalho","pperf",2,"📧","Have you read my email?","Você leu meu e-mail?","read → read (mesma escrita, som diferente)",["Has","readed"]],["trabalho","pperf",3,"🏆","Our team has won three prizes.","Nosso time ganhou três prêmios.","win → won (particípio)",["winned","have"]]]};
+const TENSES=[
+{id:"present",name:"Simple Present",pt:"Presente simples",color:"#6cc3b5",
+ rule:"Para hábitos, rotinas, fatos e horários fixos. Com he/she/it o verbo ganha -s ou -es (works, watches). Na negativa e na pergunta usamos do/does, e o verbo volta para a forma base.",
+ forms:[["Afirmativa","Sujeito + verbo (+s com he/she/it)"],["Negativa","Sujeito + don't/doesn't + verbo base"],["Pergunta","Do/Does + sujeito + verbo base?"]],
+ markers:["always","usually","never","every day","on Mondays"],exs:["She works at a hospital.","I don't eat meat.","Does he play soccer?"]},
+{id:"past",name:"Simple Past",pt:"Passado simples",color:"#ffc94a",
+ rule:"Para ações que começaram e terminaram no passado, num momento definido. Regulares ganham -ed (visited); irregulares mudam de forma (go → went). Na negativa e na pergunta, quem carrega o passado é o did, e o verbo volta para a base.",
+ forms:[["Afirmativa","Sujeito + verbo no passado"],["Negativa","Sujeito + didn't + verbo base"],["Pergunta","Did + sujeito + verbo base?"]],
+ markers:["yesterday","last week","ago","in 2019"],exs:["I visited Rome last summer.","She didn't call me.","Did you buy the tickets?"]},
+{id:"pcont",name:"Past Continuous",pt:"Passado contínuo",color:"#ff9b85",
+ rule:"Para uma ação que estava acontecendo num momento do passado. É muito usado com o Simple Past: a ação longa (was/were + -ing) é interrompida por uma ação curta. Use while antes da ação longa e when antes da curta.",
+ forms:[["Afirmativa","Sujeito + was/were + verbo-ing"],["Negativa","Sujeito + wasn't/weren't + verbo-ing"],["Pergunta","Was/Were + sujeito + verbo-ing?"]],
+ markers:["while","when","at 8 p.m. yesterday","all morning"],exs:["I was reading when the phone rang.","They weren't sleeping.","Were you working at nine?"]},
+{id:"pperf",name:"Present Perfect",pt:"Presente perfeito",color:"#a9c7ff",
+ rule:"Liga o passado ao presente: experiências de vida (ever/never), algo que acabou de acontecer (just/already/yet) ou que começou no passado e continua (for/since). Não usamos com tempo terminado, como yesterday.",
+ forms:[["Afirmativa","Sujeito + have/has + particípio"],["Negativa","Sujeito + haven't/hasn't + particípio"],["Pergunta","Have/Has + sujeito + particípio?"]],
+ markers:["ever","never","just","already","yet","for","since"],exs:["I have been to Chile.","She hasn't finished yet.","Have you ever eaten sushi?"]}
+];
+const LV=["Básico","Intermediário","Avançado"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=s=>String(s).trim().replace(/[.!?]+$/,"").split(/\s+/).filter(Boolean);
+const endp=s=>(String(s).trim().match(/[.!?]+$/)||["."])[0];
+const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
+const tName=id=>TENSES.find(t=>t.id===id)?.name||id;
+
+let db=null,packs=[],cfg=null,SENT=[],THEMES=[],editing=null;
+let S={view:"home",tense:"all",theme:"all",level:"all",round:[],idx:0,picked:[],pool:[],state:"play",hint:false,score:0,streak:0,total:0,results:[]};
+
+function build(){
+ THEMES=DATA.themes.map(t=>({...t}));
+ SENT=DATA.bank.map((b,i)=>({key:"b"+i,theme:b[0],tense:b[1],level:LV[b[2]-1],pic:b[3],en:b[4],pt:b[5],tip:b[6],extra:b[7]}));
+ for(const p of packs){
+  if(!THEMES.some(t=>t.id===p.theme))THEMES.push({id:p.theme,name:p.themeName||p.theme,emoji:p.themeEmoji||"📘"});
+  (p.items||[]).forEach((it,i)=>{if(it&&it.en)SENT.push({key:p.id+"_"+i,theme:p.theme,tense:p.tense,level:p.level,pic:it.pic,en:it.en,pt:it.pt,tip:it.tip,extra:Array.isArray(it.extra)?it.extra:[],mine:1})});
+ }
+}
+const tenseOk=id=>!cfg||!cfg.tenses?.length||cfg.tenses.includes(id);
+const themeOk=id=>!cfg||!cfg.themes?.length||cfg.themes.includes(id)||!(cfg.known||[]).includes(id);
+const levelOk=l=>!cfg||!cfg.levels?.length||cfg.levels.includes(l);
+const allowed=s=>tenseOk(s.tense)&&themeOk(s.theme)&&levelOk(s.level);
+const match=(s,o={})=>allowed(s)&&((o.tense??S.tense)==="all"||s.tense===(o.tense??S.tense))&&((o.theme??S.theme)==="all"||s.theme===(o.theme??S.theme))&&((o.level??S.level)==="all"||s.level===(o.level??S.level));
+const cur=()=>SENT.find(s=>s.key===S.round[S.idx]);
+const roundSize=()=>cfg&&cfg.round!==undefined?+cfg.round:10;
+
+const views=["home","lesson","play","end","teacher"];
+function show(v){S.view=v;views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));window.scrollTo(0,0);render()}
+function render(){
+ $("pts").textContent="⭐ "+S.total+" pts";$("stk").textContent="🔥 "+S.streak;
+ ({home:renderHome,lesson:renderLesson,play:renderPlay,end:renderEnd,teacher:renderTeacher})[S.view]();
+}
+const canSpeak="speechSynthesis" in window;
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- Home ---------- */
+function renderHome(){
+ if(S.tense!=="all"&&!tenseOk(S.tense))S.tense="all";
+ if(S.theme!=="all"&&(!themeOk(S.theme)||!THEMES.some(t=>t.id===S.theme)))S.theme="all";
+ if(S.level!=="all"&&!levelOk(S.level))S.level="all";
+ const m=$("aula-msg");m.classList.toggle("hide",!cfg?.msg);m.textContent=cfg?.msg?"📌 "+cfg.msg:"";
+ const tl=TENSES.filter(t=>tenseOk(t.id));
+ $("tenses").innerHTML=[...tl.map(t=>`<button class="tcard" style="border-top-color:${t.color}" data-tense="${t.id}" aria-pressed="${S.tense===t.id}">
+  <h3>${t.name}</h3><em>${t.pt}</em><code>${esc(t.forms[0][1])}</code><small>${SENT.filter(s=>match(s,{tense:t.id})).length} frases</small></button>`),
+  tl.length>1?`<button class="tcard" style="border-top-color:var(--deep)" data-tense="all" aria-pressed="${S.tense==="all"}"><h3>Misturar todos</h3><em>Desafio: tempos misturados</em><code>${tl.map(t=>t.name).join(" · ")}</code><small>${SENT.filter(s=>match(s,{tense:"all"})).length} frases</small></button>`:""].join("");
+ const th=THEMES.filter(t=>themeOk(t.id));
+ $("themes").innerHTML=(th.length>1?[`<button class="chip" data-theme="all" aria-pressed="${S.theme==="all"}">🌈 Todos<span>${SENT.filter(s=>match(s,{theme:"all"})).length}</span></button>`]:[]).concat(th.map(t=>{const n=SENT.filter(s=>match(s,{theme:t.id})).length;return `<button class="chip" data-theme="${esc(t.id)}" aria-pressed="${S.theme===t.id}" ${n?"":"disabled"}>${esc(t.emoji)} ${esc(t.name)}<span>${n}</span></button>`})).join("");
+ const lv=LV.filter(levelOk);
+ $("levels").innerHTML=(lv.length>1?[`<button class="chip" data-level="all" aria-pressed="${S.level==="all"}">Todos</button>`]:[]).concat(lv.map(l=>`<button class="chip" data-level="${l}" aria-pressed="${S.level===l}">${l}<span>${SENT.filter(s=>match(s,{level:l})).length}</span></button>`)).join("");
+ const n=SENT.filter(s=>match(s)).length,r=roundSize();
+ $("go-n").textContent=n?`${n} frases disponíveis`:"Nenhuma frase com essa combinação";
+ $("go-sub").textContent=n?`Rodada com ${r&&r<n?r:n} frases sorteadas`:"Troque o tema ou o nível";
+ $("go-btn").disabled=!n;
+}
+
+/* ---------- Lesson ---------- */
+function renderLesson(){
+ const ids=S.tense==="all"?[...new Set(SENT.filter(s=>match(s)).map(s=>s.tense))]:[S.tense];
+ $("l-list").innerHTML=TENSES.filter(t=>ids.includes(t.id)).map(t=>`<div class="lesson"><div class="lhead" style="background:${t.color}"><h2>${t.name}</h2><p>${t.pt}</p></div>
+  <div class="lbody"><div><h3 style="font-size:19px;margin-bottom:4px">Quando usar</h3><p style="margin:0">${esc(t.rule)}</p></div>
+  <div class="forms">${t.forms.map(f=>`<div><span>${f[0]}</span><span>${esc(f[1])}</span></div>`).join("")}</div>
+  <div><h3 style="font-size:19px;margin-bottom:6px">Palavras que indicam</h3>${t.markers.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+  <div><h3 style="font-size:19px;margin-bottom:6px">Exemplos</h3><ul class="exs">${t.exs.map(e=>`<li>${canSpeak?`<button class="say" data-say="${esc(e)}" aria-label="Ouvir">🔊</button>`:""}<span>${esc(e)}</span></li>`).join("")}</ul></div></div></div>`).join("");
+}
+
+/* ---------- Play ---------- */
+function newRound(){
+ const it=cur();S.pool=shuffle([...words(it.en),...(it.extra||[])].map((t,id)=>({id,t})));S.picked=[];S.state="play";S.hint=false;
+}
+function startGame(keys){
+ if(!keys){const all=shuffle(SENT.filter(s=>match(s)).map(s=>s.key)),r=roundSize();keys=r?all.slice(0,r):all}
+ if(!keys.length)return show("home");
+ S.round=keys;S.idx=0;S.score=0;S.results=[];newRound();show("play");
+}
+function renderPlay(){
+ const it=cur();if(!it)return show("home");
+ const n=S.round.length,th=THEMES.find(t=>t.id===it.theme);
+ $("p-count").textContent=`Frase ${S.idx+1} de ${n}`;$("p-score").textContent=`${S.score} pts nesta rodada`;
+ $("p-bar").style.width=(S.idx/n*100)+"%";
+ $("p-pic").textContent=it.pic||th?.emoji||"📘";
+ $("p-tags").innerHTML=`<span class="tag" style="background:${TENSES.find(t=>t.id===it.tense)?.color||"#fff"}">${esc(tName(it.tense))}</span><span class="tag" style="background:#fff8ec">${esc(th?.name||"")}</span><span class="tag" style="background:#fff8ec">${esc(it.level)}</span>`;
+ $("p-pt").textContent=it.pt;
+ const sl=$("p-slots");sl.className="slots"+(S.state==="ok"?" ok":S.state==="bad"?" bad":"");
+ sl.innerHTML=S.picked.length?S.picked.map(k=>`<button class="w" data-out="${k.id}">${esc(k.t)}</button>`).join("")+`<span class="ph" aria-hidden="true">${esc(endp(it.en))}</span>`:`<span class="ph">Toque nas cartas abaixo para montar a frase</span>`;
+ $("p-pool").innerHTML=S.state==="play"?S.pool.map(k=>`<button class="w" data-in="${k.id}">${esc(k.t)}</button>`).join(""):"";
+ if(S.state==="play"){
+  $("p-fb").innerHTML=S.hint?`<div class="feedback hint"><span>💡 ${esc(it.tip)}</span></div>`:"";
+  $("p-actions").innerHTML=`<button class="btn" id="a-check" ${S.picked.length?"":"disabled"}>Verificar</button><button class="btn3" id="a-hint">💡 Dica</button><button class="btn2" id="a-clear">Limpar</button>`;
+ }else{
+  const ok=S.state==="ok";
+  $("p-fb").innerHTML=`<div class="feedback ${ok?"ok":"bad"}"><b>${ok?"Muito bem! 🎉":"Quase! A frase certa é:"}</b><span style="font-size:19px;font-weight:800">${esc(it.en)}</span><span>📌 ${esc(it.tip)}</span></div>`;
+  $("p-actions").innerHTML=(canSpeak?`<button class="btn2" id="a-say">🔊 Ouvir a frase</button>`:"")+`<button class="btn" id="a-next">${S.idx+1<n?"Próxima frase →":"Ver resultado"}</button>`;
+ }
+}
+function check(){
+ const it=cur(),ok=S.picked.map(k=>k.t).join(" ").toLowerCase()===words(it.en).join(" ").toLowerCase();
+ S.state=ok?"ok":"bad";
+ if(ok){S.streak++;const p=(S.hint?5:10)+Math.min(S.streak-1,5);S.score+=p;S.total+=p}else S.streak=0;
+ S.results.push({key:it.key,ok});render();if(ok&&canSpeak)speak(it.en);
+}
+function hint(){
+ const w=words(cur().en);let k=0;while(k<S.picked.length&&S.picked[k].t===w[k])k++;
+ S.pool.push(...S.picked.splice(k));
+ if(k<w.length){const i=S.pool.findIndex(x=>x.t===w[k]);if(i>-1)S.picked.push(...S.pool.splice(i,1))}
+ S.hint=true;renderPlay();
+}
+
+/* ---------- End ---------- */
+function renderEnd(){
+ const n=S.results.length,ok=S.results.filter(r=>r.ok).length,pc=n?ok/n:0;
+ $("e-stars").textContent=pc>=.9?"⭐⭐⭐":pc>=.6?"⭐⭐☆":pc>0?"⭐☆☆":"☆☆☆";
+ $("e-title").textContent=pc>=.9?"Excelente!":pc>=.6?"Bom trabalho!":"Continue praticando!";
+ $("e-sub").textContent=`${ok} de ${n} frases certas · ${S.score} pontos`;
+ const by={};S.results.forEach(r=>{const s=SENT.find(x=>x.key===r.key);if(!s)return;(by[s.tense]??={n:0,ok:0}).n++;if(r.ok)by[s.tense].ok++});
+ $("e-byt").innerHTML=Object.keys(by).length>1?TENSES.filter(t=>by[t.id]).map(t=>`<div><span>${t.name}</span><span class="tr"><i style="width:${by[t.id].ok/by[t.id].n*100}%"></i></span><span>${by[t.id].ok}/${by[t.id].n}</span></div>`).join(""):"";
+ $("e-rev").innerHTML=S.results.map(r=>{const s=SENT.find(x=>x.key===r.key);return s?`<li><span>${r.ok?"✅":"🔁"}</span><span>${esc(s.pic)}</span><span>${esc(s.en)}</span></li>`:""}).join("");
+ $("e-wrong").classList.toggle("hide",ok===n);
+}
+
+/* ---------- Professor ---------- */
+function checks(id,items,sel){$(id).innerHTML=items.map(([v,l])=>`<label><input type="checkbox" value="${esc(v)}" ${sel.includes(v)?"checked":""}>${esc(l)}</label>`).join("")}
+function renderTeacher(){
+ $("t-status").textContent="Versão publicada: o conteúdo fica no arquivo conteudo.json do projeto. Faça as mudanças aqui, clique em salvar e depois em “Copiar conteudo.json”. Cole o texto no arquivo conteudo.json do GitHub; o Vercel atualiza o site em cerca de 1 minuto.";
+ checks("c-tenses",TENSES.map(t=>[t.id,t.name]),cfg?.tenses||[]);
+ checks("c-themes",THEMES.map(t=>[t.id,t.emoji+" "+t.name]),cfg?.themes||[]);
+ checks("c-levels",LV.map(l=>[l,l]),cfg?.levels||[]);
+ $("c-round").value=String(cfg?.round??10);$("c-msg").value=cfg?.msg||"";
+ $("grid").innerHTML=`<thead><tr><th>Tema</th>${TENSES.map(t=>`<th>${t.name}</th>`).join("")}<th>Total</th></tr></thead><tbody>`+
+  THEMES.map(th=>{const c=TENSES.map(t=>SENT.filter(s=>s.theme===th.id&&s.tense===t.id).length);return `<tr><td>${esc(th.emoji)} ${esc(th.name)}</td>${c.map(x=>`<td><b>${x}</b></td>`).join("")}<td><b>${c.reduce((a,b)=>a+b,0)}</b></td></tr>`}).join("")+
+  `<tr><td><strong>Total</strong></td>${TENSES.map(t=>`<td><b>${SENT.filter(s=>s.tense===t.id).length}</b></td>`).join("")}<td><b>${SENT.length}</b></td></tr></tbody>`;
+ $("packs").innerHTML=packs.length?packs.map(p=>`<div class="prow"><span class="nm">${esc(p.themeEmoji||"📘")} ${esc(p.themeName||p.theme)} · ${esc(tName(p.tense))}<br><span class="tag">${esc(p.level)}</span><span class="tag">${(p.items||[]).length} frases</span></span><button class="btn2" data-pedit="${esc(p.id)}">Editar</button></div>`).join("")
+  :`<div class="note">Você ainda não adicionou frases. Os ${SENT.length} exemplos já estão disponíveis para os alunos.</div>`;
+}
+async function saveCfg(reset){
+ const o=$("c-out");
+ const get=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
+ const d=reset?{kind:"config",tenses:[],themes:[],levels:[],round:10,msg:"",known:THEMES.map(t=>t.id)}
+  :{kind:"config",tenses:get("c-tenses"),themes:get("c-themes"),levels:get("c-levels"),round:+$("c-round").value,msg:$("c-msg").value.trim().slice(0,160),known:THEMES.map(t=>t.id)};
+ cfg=d;o.textContent="Atualizado nesta tela ✓ Agora copie o conteudo.json (abaixo).";o.style.color="var(--ok)";if(reset)renderTeacher();exportJson();
+}
+function contentJson(){return JSON.stringify({aula:cfg,frases:packs.map(({updated,...r})=>r)},null,1)}
+function exportJson(){$("x-json").value=contentJson();$("x-box").open=true}
+function fillThemeSelect(sel){$("ed-theme").innerHTML=THEMES.map(t=>`<option value="${esc(t.id)}">${esc(t.emoji)} ${esc(t.name)}</option>`).join("")+`<option value="__new">➕ Novo tema…</option>`;$("ed-theme").value=sel||THEMES[0].id;$("ed-newtheme").classList.toggle("hide",$("ed-theme").value!=="__new")}
+function openEditor(p){
+ editing=p?.id&&packs.some(x=>x.id===p.id)?p.id:null;
+ $("ed").classList.remove("hide");$("ed-title").textContent=editing?"Editar frases":"Novas frases";
+ $("ed-tense").innerHTML=TENSES.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+ $("ed-tense").value=p?.tense||S.tense!=="all"&&S.tense||"present";
+ const known=p&&THEMES.some(t=>t.id===p.theme);fillThemeSelect(known?p.theme:p?"__new":null);
+ $("ed-tname").value=known?"":p?.themeName||"";$("ed-temoji").value=known?"":p?.themeEmoji||"";
+ $("ed-level").value=LV.includes(p?.level)?p.level:"Básico";
+ $("ed-items").value=(p?.items||[]).map(i=>[i.pic,i.en,i.pt,i.tip,(i.extra||[]).join(", ")].join(" | ")).join("\n");
+ const d=$("ed-del");d.classList.toggle("hide",!editing);d.textContent="Excluir grupo";delete d.dataset.arm;$("ed-msg").textContent="";
+ $("ed").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function savePack(){
+ const m=$("ed-msg"),bad=t=>{m.textContent=t;m.style.color="var(--coral)"};
+ const items=$("ed-items").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p[1]).slice(0,80)
+  .map(p=>({pic:(p[0]||"").slice(0,8),en:p[1].slice(0,200),pt:(p[2]||"").slice(0,200),tip:(p[3]||"").slice(0,200),extra:(p[4]||"").split(",").map(s=>s.trim()).filter(Boolean).slice(0,6)}));
+ if(!items.length)return bad("Escreva ao menos uma frase no formato indicado.");
+ let theme=$("ed-theme").value,tn,te;
+ if(theme==="__new"){tn=$("ed-tname").value.trim().slice(0,40);te=$("ed-temoji").value.trim().slice(0,8)||"📘";if(!tn)return bad("Dê um nome ao novo tema.");
+  const ex=THEMES.find(t=>t.name.toLowerCase()===tn.toLowerCase());theme=ex?ex.id:"c-"+(slug(tn)||Date.now().toString(36))}
+ const th=THEMES.find(t=>t.id===theme);tn=th?.name||tn;te=th?.emoji||te;
+ const id=editing||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ const d={kind:"pack",id,tense:$("ed-tense").value,theme,themeName:tn,themeEmoji:te,level:$("ed-level").value,items};
+ packs=packs.filter(p=>p.id!==id).concat(d);build();editing=id;
+ m.textContent=`${items.length} frases prontas ✓ Copie o conteudo.json (abaixo).`;m.style.color="var(--ok)";$("ed-del").classList.remove("hide");
+ renderTeacher();exportJson();
+}
+async function delPack(){
+ const b=$("ed-del");if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Confirmar exclusão";return}
+ packs=packs.filter(p=>p.id!==editing);build();$("ed").classList.add("hide");editing=null;renderTeacher();exportJson();
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("change",e=>{if(e.target.id==="ed-theme")$("ed-newtheme").classList.toggle("hide",e.target.value!=="__new")});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(["home-btn","l-back","e-home","t-back"].includes(b.id))return show("home");
+ if(b.id==="tbtn")return show("teacher");
+ if(d.tense){S.tense=d.tense;return renderHome()}
+ if(d.theme){S.theme=d.theme;return renderHome()}
+ if(d.level){S.level=d.level;return renderHome()}
+ if(b.id==="go-btn")return show("lesson");
+ if(d.say)return speak(d.say);
+ if(b.id==="l-play"||b.id==="e-again")return startGame();
+ if(b.id==="e-wrong")return startGame(shuffle(S.results.filter(r=>!r.ok).map(r=>r.key)));
+ if(d.in!==undefined){const i=S.pool.findIndex(k=>k.id==d.in);if(i>-1)S.picked.push(...S.pool.splice(i,1));return renderPlay()}
+ if(d.out!==undefined&&S.state==="play"){const i=S.picked.findIndex(k=>k.id==d.out);if(i>-1)S.pool.push(...S.picked.splice(i,1));return renderPlay()}
+ if(b.id==="a-check")return check();
+ if(b.id==="a-hint")return hint();
+ if(b.id==="a-clear"){S.pool.push(...S.picked.splice(0));return renderPlay()}
+ if(b.id==="a-say")return speak(cur().en);
+ if(b.id==="a-next"){if(S.idx+1<S.round.length){S.idx++;newRound();return renderPlay()}return show("end")}
+ if(b.id==="c-save")return saveCfg(false);
+ if(b.id==="c-reset")return saveCfg(true);
+ if(b.id==="p-new")return openEditor(null);
+ if(d.pedit)return openEditor(packs.find(p=>p.id===d.pedit));
+ if(b.id==="ed-cancel"){$("ed").classList.add("hide");editing=null;return}
+ if(b.id==="ed-save")return savePack();
+ if(b.id==="ed-del")return delPack();
+ if(b.id==="x-copy"){const t=contentJson();$("x-json").value=t;navigator.clipboard.writeText(t).then(()=>$("x-msg").textContent="Copiado ✓ Cole no conteudo.json",()=>{$("x-json").select();$("x-msg").textContent="Selecione o texto abaixo e copie (Ctrl+C)"});return}
+});
+
+/* ---------- Estado e banco ---------- */
+build();
+function start(saved){if(saved&&saved.view)Object.assign(S,saved);if(["play","end"].includes(S.view)&&!cur())S.view="home";show(S.view)}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+fetch("conteudo.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+ if(!j||typeof j!=="object")return;
+ cfg=j.aula&&typeof j.aula==="object"?j.aula:null;
+ packs=(Array.isArray(j.frases)?j.frases:[]).filter(x=>x&&Array.isArray(x.items)&&x.theme&&x.tense).map((x,i)=>({...x,kind:"pack",id:x.id||"p"+i}));
+ build();if(["play","end"].includes(S.view)&&!cur())S.view="home";render();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
