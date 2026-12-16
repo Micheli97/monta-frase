@@ -36,7 +36,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 </style>
 <header><div class="wrap">
   <button class="logo" id="home-btn" aria-label="Início"><i>Aa</i>Monta Frase</button>
-  <div class="hstats"><span class="pill" id="pts">⭐ 0 pts</span><span class="pill" id="stk">🔥 0</span><button id="tbtn">Área do professor</button></div>
+  <div class="hstats"><span class="pill" id="pts">⭐ 0 pts</span><span class="pill" id="stk">🔥 0</span></div>
 </div></header>
 
 <!-- HOME -->
@@ -152,85 +152,6 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div class="actions"><button class="btn" id="e-again">Nova rodada</button><button class="btn3" id="e-wrong">Treinar só as que errei</button><button class="btn2" id="e-home">Mudar escolhas</button></div>
 </div></div></section>
 
-<!-- TEACHER -->
-<style>
-.tpanel{max-width:1040px;margin:24px auto 48px;display:grid;gap:22px}
-.tpanel>h2{font-size:clamp(28px,4vw,40px)}
-.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
-.box>h3{font-size:24px}.box>p{margin:0;color:var(--soft)}
-.note{background:var(--slot);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:600}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{display:flex;gap:8px;align-items:center;background:var(--slot);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-.checks input{width:20px;height:20px;padding:0;accent-color:var(--coral)}
-.lbl{display:grid;gap:4px;font-weight:800;font-size:15px}
-.lbl span{font-weight:600;color:var(--soft);font-size:14px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-textarea{min-height:110px;resize:vertical}#ed-items{min-height:220px;font-size:15px}
-.msg{font-weight:800}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-td b{display:inline-block;min-width:34px;border-radius:8px;padding:2px 6px;background:var(--slot)}
-.packs{display:grid;gap:8px}
-.prow{display:flex;gap:10px;align-items:center;background:var(--slot);border-radius:14px;padding:8px 12px;flex-wrap:wrap}
-.prow .nm{flex:1;font-weight:800;min-width:180px}
-</style>
-<section id="v-teacher" class="hide"><div class="wrap"><div class="tpanel">
-  <div style="display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap">
-    <h2>Área do professor</h2><button class="btn2" id="t-back">Voltar ao jogo</button>
-  </div>
-  <div class="note" id="t-status">Conectando…</div>
-
-  <div class="box">
-    <h3>📅 Aula de hoje</h3>
-    <p>Marque o que os alunos vão ver ao abrir o link. Se nada for marcado num grupo, tudo daquele grupo fica liberado.</p>
-    <div class="lbl">Tempos verbais<div class="checks" id="c-tenses"></div></div>
-    <div class="lbl">Temas<div class="checks" id="c-themes"></div></div>
-    <div class="lbl">Níveis<div class="checks" id="c-levels"></div></div>
-    <div class="grid2">
-      <label class="lbl">Frases por rodada<select id="c-round"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="0">Todas as disponíveis</option></select></label>
-      <label class="lbl">Recado para a turma <span>Opcional, aparece no topo do jogo</span><input id="c-msg" maxlength="160" placeholder="Ex.: Hoje: Present Perfect com viagem!"></label>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="c-save">Salvar aula de hoje</button><button class="btn2" id="c-reset">Liberar tudo</button><span class="msg" id="c-out"></span></div>
-  </div>
-
-  <div class="box">
-    <h3>📚 Banco de frases</h3>
-    <p>Quantas frases existem em cada tema e tempo verbal (exemplos + as suas).</p>
-    <div class="scroll"><table id="grid"></table></div>
-  </div>
-
-  <div class="box">
-    <h3>✍️ Suas frases</h3>
-    <p>Crie um grupo de frases para um tema e um tempo verbal. Pode usar um tema existente ou criar um novo (ex.: Escritório, Esportes).</p>
-    <div class="packs" id="packs"></div>
-    <div><button class="btn" id="p-new">+ Adicionar frases</button></div>
-    <div class="box hide" id="ed" style="border-color:var(--coral)">
-      <h3 id="ed-title">Novas frases</h3>
-      <div class="grid2">
-        <label class="lbl">Tempo verbal<select id="ed-tense"></select></label>
-        <label class="lbl">Tema<select id="ed-theme"></select></label>
-        <label class="lbl">Nível<select id="ed-level"><option>Básico</option><option>Intermediário</option><option>Avançado</option></select></label>
-      </div>
-      <div class="grid2 hide" id="ed-newtheme">
-        <label class="lbl">Nome do novo tema<input id="ed-tname" maxlength="40" placeholder="Ex.: Esportes"></label>
-        <label class="lbl">Emoji do tema<input id="ed-temoji" maxlength="8" placeholder="⚽"></label>
-      </div>
-      <label class="lbl">Frases <span>Uma por linha: emoji | frase em inglês | tradução | dica | pegadinhas separadas por vírgula</span>
-        <textarea id="ed-items" maxlength="12000" placeholder="⚽ | We played soccer yesterday. | Nós jogamos futebol ontem. | play → played (regular) | play, plaied"></textarea></label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button class="btn" id="ed-save">Salvar frases</button><button class="btn2" id="ed-cancel">Cancelar</button><button class="btn2 hide" id="ed-del">Excluir grupo</button><span class="msg" id="ed-msg"></span>
-      </div>
-    </div>
-  </div>
-
-  <details class="box" id="x-box"><summary style="font-weight:800;cursor:pointer">📦 Copiar conteudo.json</summary>
-    <p style="margin:0;color:var(--soft)">Este texto é o conteúdo completo do arquivo conteudo.json (aula de hoje + suas frases). Substitua o arquivo inteiro por ele no GitHub.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="x-copy">Copiar conteudo.json</button><span class="msg" id="x-msg"></span></div>
-    <textarea id="x-json"></textarea>
-  </details>
-</div></div></section>
 
 <script>
 {
@@ -281,11 +202,11 @@ const match=(s,o={})=>allowed(s)&&((o.tense??S.tense)==="all"||s.tense===(o.tens
 const cur=()=>SENT.find(s=>s.key===S.round[S.idx]);
 const roundSize=()=>cfg&&cfg.round!==undefined?+cfg.round:10;
 
-const views=["home","lesson","play","end","teacher"];
-function show(v){S.view=v;views.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));window.scrollTo(0,0);render()}
+const views=["home","lesson","play","end"];
+function show(v){S.view=v;views.forEach(x=>$("v-"+x)?.classList.toggle("hide",x!==v));window.scrollTo(0,0);render()}
 function render(){
  $("pts").textContent="⭐ "+S.total+" pts";$("stk").textContent="🔥 "+S.streak;
- ({home:renderHome,lesson:renderLesson,play:renderPlay,end:renderEnd,teacher:renderTeacher})[S.view]();
+ ({home:renderHome,lesson:renderLesson,play:renderPlay,end:renderEnd})[S.view]?.();
 }
 const canSpeak="speechSynthesis" in window;
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
