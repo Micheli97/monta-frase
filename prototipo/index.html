@@ -118,6 +118,17 @@ td{padding:10px 8px;border-top:2px solid var(--line2)}
 /* agenda */
 .week{display:grid;grid-template-columns:repeat(6,minmax(124px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
 .day{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.sg{display:grid;grid-template-columns:42px repeat(6,minmax(0,1fr));gap:4px;max-width:560px}
+.sg-d{text-align:center;font-weight:800;font-size:13px;padding-bottom:2px}
+.sg-h{font-size:12px;font-weight:800;color:var(--soft);display:flex;align-items:center}
+.sg-per{grid-column:1/-1;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding-top:6px;border-bottom:2px solid var(--line2)}
+.sg-c{min-height:30px;border-radius:8px;display:grid;place-items:center;font:800 11px Nunito;padding:0}
+.sg-c.free{border:2px solid #CDE8C0;background:#F4FAF0;color:#fff;cursor:pointer}
+.sg-c.free:hover{border-color:var(--blue)}
+.sg-c.free.on{background:var(--blue);border-color:var(--blue);font-size:15px}
+.sg-c.busy{background:#E3E7EF;color:var(--soft)}
+.sg-c.blk,.sg-k.blk{background:repeating-linear-gradient(135deg,#F4F5F8 0 5px,#E3E7EF 5px 10px)}
+.sg-k{width:14px;height:14px;border-radius:4px;display:inline-block}
 .day.today{box-shadow:inset 0 0 0 3px var(--sun)}
 .cls{border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left;background:#fff;color:var(--ink);font:600 13px/1.3 Nunito;display:flex;flex-direction:column;gap:2px;min-height:44px}
 .cls b{font:800 15px/1.15 "Baloo 2";overflow-wrap:anywhere}
@@ -225,6 +236,21 @@ const HOURS = Array.from({ length: 15 }, (_, i) => 7 + i);
 const AREAS = [["Tecnologia (TI)", "ti"], ["Recursos Humanos", "rh"], ["Finanças", "fin"], ["Marketing", "mkt"], ["Engenharia", "eng"], ["Outra área", ""]];
 const hh = (h) => String(h).padStart(2, "0");
 const occupied = (d, h) => SLOTS.find((x) => x.days.includes(d) && x.h === hh(h) + ":00");
+const slotGrid = (selMap, act) => {
+  const per = (h) => h < 12 ? "Manhã" : h < 18 ? "Tarde" : "Noite";
+  let rows = "", last = "";
+  for (const h of HOURS) {
+    if (per(h) !== last) { last = per(h); rows += `<div class="sg-per">${last}</div>`; }
+    rows += `<div class="sg-h">${hh(h)}h</div>` + [1, 2, 3, 4, 5, 6].map((d) => { const k = d + "|" + hh(h), o = occupied(d, h), bl = S.av[k];
+      if (o) return `<div class="sg-c busy" title="${esc(o.who)}">aula</div>`;
+      if (bl) return `<div class="sg-c blk" title="bloqueado"></div>`;
+      const on = selMap[k]; return `<button class="sg-c free ${on ? "on" : ""}" data-act="${act}" data-v="${k}" aria-pressed="${on ? "true" : "false"}" aria-label="${DOW[d]} ${hh(h)}:00">${on ? "✓" : ""}</button>`; }).join("");
+  }
+  const chosen = Object.keys(selMap).filter((k) => selMap[k]).sort();
+  return `<div class="sg"><div></div>${[1, 2, 3, 4, 5, 6].map((d) => `<div class="sg-d">${DOW[d]}</div>`).join("")}${rows}</div>
+    <div class="row small" style="gap:12px"><span class="row" style="gap:5px"><i class="sg-k" style="background:#F4FAF0;border:2px solid #CDE8C0"></i>livre</span><span class="row" style="gap:5px"><i class="sg-k" style="background:var(--blue)"></i>escolhido</span><span class="row" style="gap:5px"><i class="sg-k" style="background:#E3E7EF"></i>outra aula</span><span class="row" style="gap:5px"><i class="sg-k blk"></i>bloqueado</span></div>
+    <div class="row small" style="gap:6px"><b>Escolhidos:</b> ${chosen.length ? chosen.map((k) => { const [d, h] = k.split("|"); return `<button class="tag" style="border:0;cursor:pointer;font-size:13px;padding:5px 10px" data-act="${act}" data-v="${k}" aria-label="Remover ${DOW[d]} ${h}:00">${DOW[d]} ${h}:00 ×</button>`; }).join("") : '<span class="muted">nenhum · toque num horário livre</span>'}</div>`;
+};
 const freeCells = () => { const out = []; for (let d = 1; d <= 6; d++) for (const h of HOURS) if (!occupied(d, h) && !S.av[d + "|" + hh(h)]) out.push([d, hh(h)]); return out; };
 const weekDays = (w) => [1, 2, 3, 4, 5, 6].map((d) => ({ d, date: (w ? 20 : 13) + d }));
 function classesOf(w) {
@@ -515,9 +541,8 @@ const P = {
       </section>
       <section class="col" style="flex:1 1 360px;gap:16px">
         ${G.kind === "Aluno em grupo" ? "" : `<div class="card col" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Horários da aula</h2><a href="#prof-agenda" data-act="ag-tab" data-v="disp" class="small" style="font-weight:800">Editar disponibilidade</a></div>
-          <span class="muted small">Só aparecem os horários livres: sem outra aula e fora dos seus bloqueios.</span>
-          ${Object.keys(byDay).map((d) => `<div class="row" style="gap:6px;align-items:center"><b class="small" style="min-width:34px">${DOW[d]}</b>${byDay[d].map((h) => { const k = d + "|" + h; return `<button class="chip ${G.slots[k] ? "on" : ""}" style="min-height:36px;padding:0 10px;font-size:13px" data-act="ng-slot" data-v="${k}">${h}h</button>`; }).join("")}</div>`).join("")}
-          <div class="small"><b>Escolhidos:</b> ${chosen.length ? chosen.map((k) => { const [d, h] = k.split("|"); return DOW[d] + " " + h + ":00"; }).join(" · ") : "nenhum"}</div></div>`}
+          <span class="muted small">Toque nos horários livres da semana para marcar as aulas fixas. Os horários com outra aula ou bloqueados não podem ser escolhidos.</span>
+          ${slotGrid(G.slots || {}, "ng-slot")}</div>`}
         <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Convite</h2>
           <span class="small" style="color:#C9D0DE">${student ? "O aluno recebe o link pelo WhatsApp ou e-mail, cria a conta com Google ou e-mail e já vê os horários, o livro e as regras de falta." : "Depois de criar o grupo, você adiciona os alunos ou manda o link do grupo."}</span>
           <div class="row"><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">falae.app/c/novo-convite</span></div></div>
@@ -548,7 +573,7 @@ const P = {
     const mySlots = SLOTS.filter((x) => x.kind === "Individual" && x.who === who);
     const slotTxt = mySlots.length ? mySlots.map((x) => x.days.map((d) => DOW[d]).join(" e ") + " " + x.h).join(" · ") : (info.g.includes("Conversação") ? "horários do grupo Conversação B1" : "sem horário fixo");
     const freeByDay = {}; freeCells().forEach(([d, h]) => (freeByDay[d] ||= []).push(h));
-    const picker = () => `<div class="col" style="gap:6px">${Object.keys(freeByDay).map((d) => `<div class="row" style="gap:6px"><b class="small" style="min-width:34px">${DOW[d]}</b>${freeByDay[d].map((h) => { const k = d + "|" + h; return `<button class="chip ${F.slots[k] ? "on" : ""}" style="min-height:34px;padding:0 9px;font-size:12px" data-act="lf-slot" data-v="${k}">${h}h</button>`; }).join("")}</div>`).join("")}</div>`;
+    const picker = () => slotGrid(F.slots, "lf-slot");
     const panels = {
       remanejar: `<h3 style="font-size:20px">Remanejar</h3><span class="small">Hoje: <b>${esc(slotTxt)}</b>. Para mudar uma aula só, use Remarcar na Agenda.</span>
         <div class="row" style="gap:6px">${["Novo horário fixo", "Mudar de grupo"].map((o) => `<button class="chip ${(F.mode || "Novo horário fixo") === o ? "on" : ""}" data-act="lf-mode" data-v="${o}">${o}</button>`).join("")}</div>
