@@ -176,6 +176,14 @@ const AREA_SENT = {
   mkt: [["Our campaign has a new slogan.", "Nossa campanha tem um slogan novo.", "have"], ["Does the client have a budget for ads?", "O cliente tem verba para anúncios?", "has"], ["We have a call with the agency at 4.", "Temos uma call com a agência às 16h.", "has"]],
   eng: [["The project has a tight deadline.", "O projeto tem um prazo apertado.", "have"], ["Does the site have safety equipment?", "A obra tem equipamento de segurança?", "has"], ["We don’t have the permits yet.", "Ainda não temos as licenças.", "doesn’t"]]
 };
+Object.assign(PEOPLE, {
+  "Bruna Melo": { g: "Individual · conversação", ini: "B", goal: "Conversação para morar fora", area: "Saúde · enfermeira", k: "", likes: ["viagens"], terms: ["shift", "patient"], life: { st: "pausado", date: "02/12", back: "02/02/2027", reason: "Viagem de trabalho de 2 meses", log: [{ d: "10/03", t: "Entrou · Sex 9h · Livro 2" }, { d: "02/12", t: "Pausou até 02/02/2027 · viagem de trabalho" }] }, diary: [{ d: "28/11 · 09:00", unit: "Unit 8 · Livro 2", pages: "70–73", vocab: ["shift", "ward"], doubt: "", hw: "Revisar Unit 8", notes: 4 }] },
+  "Juliana Prado": { g: "Individual · Business English", ini: "J", goal: "Promoção para cargo internacional", area: "Finanças · controller", k: "fin", likes: ["podcasts"], terms: ["forecast", "budget", "stakeholder"], life: { st: "concluido", date: "30/06", reason: "Concluiu o Livro 4 (B2) e conseguiu a promoção", log: [{ d: "05/02/2025", t: "Entrou · Ter e qui 7h · Livro 3" }, { d: "15/01", t: "Passou para o Livro 4 (B2)" }, { d: "30/06", t: "Concluiu · Livro 4 (B2) completo" }] }, diary: [{ d: "26/06 · 07:00", unit: "Unit 10 · Livro 4 · revisão final", pages: "110–118", vocab: ["negotiate", "stakeholder"], doubt: "", hw: "—", notes: 5 }] },
+  "Marcos Lima": { g: "Individual · inglês para viagem", ini: "M", goal: "Viagem de férias para os EUA", area: "Comércio · lojista", k: "", likes: ["futebol"], terms: [], life: { st: "desistiu", date: "15/09", reason: "Falta de tempo · abriu uma segunda loja", log: [{ d: "04/08", t: "Entrou · Seg 20h · Livro 2" }, { d: "15/09", t: "Desistiu · falta de tempo" }] }, diary: [{ d: "08/09 · 20:00", unit: "Unit 3 · Livro 2", pages: "22–25", vocab: ["stayed", "cooked"], doubt: "Pronúncia do -ed", hw: "Ex. 2, p. 25", notes: 3 }] }
+});
+for (const n of ["Ana Souza", "Lucas Ferreira", "Camila Rocha", "Rafael Dias", "Diego Lima"]) PEOPLE[n].life = { st: "ativo", log: [{ d: n === "Lucas Ferreira" ? "03/11" : "10/08", t: "Entrou · " + (PEOPLE[n].g.includes("Conversação") ? "grupo Conversação B1" : "aulas individuais") + " · Livro 3" }] };
+const LIFE = { ativo: ["Ativo", "#E3F8EF", "#126B4D"], pausado: ["Pausado", "#FFF1D6", "#7A4E00"], concluido: ["Concluiu", "#E6ECFF", "#2A4FD6"], desistiu: ["Desistiu", "#FFECE8", "#8F2A1C"] };
+const lifeOf = (n) => (PEOPLE[n] && PEOPLE[n].life) || { st: "ativo", log: [] };
 const PAGES = {
   54: ["A. Vocabulary · At work", "vocab"], 55: ["B. Grammar · have / has", "gram"], 56: ["C. Speaking · Your job", "speak"], 57: ["D. Practice", "prac"]
 };
@@ -233,7 +241,7 @@ const S = {
   ativ: { unit: 5, tense: "Simple Present", point: "have / has", to: { "Conversação B1": true, "Lucas Ferreira": true }, types: { "Montar a frase": true, "Completar a lacuna": true, "Escolher a certa": true, "Achar o erro": true, "Ouvir e montar": false }, gen: false, off: {}, sent: false },
   grupoF: "Todos", ng: { kind: "Individual", slots: {}, area: "Tecnologia (TI)", level: "B1" }, newPeople: [],
   book: "l3", addBook: false, parsed: false,
-  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}, ag: { week: 0, sel: null, st: {}, pres: {}, extra: [], block: false, blockOpen: false, rules: [true, true, true], cancelOpen: false, remOpen: false }, ed: { step: 0, ok: { 4: false }, adj: "64–69", mig: { "Conversação B1": "depois", "Lucas Ferreira": "agora" } }, ed3: false, perso: true, perStudent: false, falta: { open: false, reason: null, sent: false }
+  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}, ag: { week: 0, sel: null, st: {}, pres: {}, extra: [], block: false, blockOpen: false, rules: [true, true, true], cancelOpen: false, remOpen: false }, ed: { step: 0, ok: { 4: false }, adj: "64–69", mig: { "Conversação B1": "depois", "Lucas Ferreira": "agora" } }, ed3: false, perso: true, perStudent: false, lifeF: "Ativos", lf: { open: null, slots: {}, reason: null, keep: false, group: "" }, falta: { open: false, reason: null, sent: false }
 };
 let timer = null;
 S.av = {};
@@ -450,15 +458,18 @@ const P = {
     const K = { Grupo: ["#FFF1D6", "#7A4E00"], Individual: ["#F1EBFF", "#4B2DB8"] };
     const map = { Grupos: "Grupo", Individuais: "Individual" };
     const all = [["Grupo", "Conversação B1", "Seg e qua · 19h", "ABCD", "4 alunos", "Livro 3 · Unit 6", "Revisão Units 4–6 entregue", "prof-turma", ""], ["Grupo", "Business English", "Ter e qui · 20h", "RPT", "3 alunos · 1 coprofessora", "Livro 4 · Unit 2", "Atividade: Present Perfect", "prof-turma", ""], ["Grupo", "Inglês para viagem", "Sábado · 10h", "MJNV", "5 alunos", "Livro 2 · Unit 8", "2 atividades pendentes", "prof-turma", ""], ["Individual", "Lucas Ferreira", "Seg e qua · 18h", "L", "entrevista de emprego", "Livro 3 · Unit 5", "Reforço: Past Continuous", "prof-aluno", "Lucas Ferreira"], ["Individual", "Camila Rocha", "Quarta · 7h", "C", "inglês para reuniões", "Livro 4 · Unit 1", "Atividade nova hoje", "prof-aluno", "Camila Rocha"], ["Individual", "Rafael Dias", "Sexta · 12h", "R", "conversação", "Livro 2 · Unit 3", "Média 88%", "prof-aluno", "Rafael Dias"]];
+    all.push(["Individual", "Bruna Melo", "Sexta · 9h", "B", "conversação", "Livro 2 · Unit 8", "Volta em 02/02/2027", "prof-aluno", "Bruna Melo"], ["Individual", "Juliana Prado", "—", "J", "Business English", "Livro 4 · completo", "Concluiu em 30/06", "prof-aluno", "Juliana Prado"], ["Individual", "Marcos Lima", "—", "M", "inglês para viagem", "Livro 2 · Unit 3", "Desistiu em 15/09", "prof-aluno", "Marcos Lima"]);
     for (const n of S.newPeople) all.push([n.kind === "Grupo" ? "Grupo" : "Individual", n.name, n.when, n.name[0], n.kind === "Grupo" ? "0 alunos · convite pronto" : n.sub, "Livro 3 · Unit 1", "Novo · convite enviado", n.kind === "Grupo" ? "prof-turma" : "prof-aluno", n.kind === "Grupo" ? "" : n.name]);
     const today = [["07:00", "Camila Rocha", "Individual · online · Livro 4 · Unit 1", "prof-aluno", "Camila Rocha", false], ["18:00", "Lucas Ferreira", "Individual · entrevista em janeiro", "prof-aluno", "Lucas Ferreira", false], ["19:00", "Conversação B1", "Grupo · 4 alunos · Unit 6", "prof-turma", "", true]];
     return shell("prof-grupos", `
       <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Grupos e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Cadastrar aluno ou grupo</a></div>
       <section class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Hoje</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${today.map(([h, n, m, l, who, hi]) => `<div class="col" style="background:${hi ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:18px;padding:14px;gap:10px"><a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="row" style="color:var(--ink);text-decoration:none;flex-wrap:nowrap"><b style="font:800 22px 'Baloo 2';color:${hi ? "var(--ink)" : "var(--blue2)"};min-width:60px">${h}</b><span><b>${n}</b><br><span class="small" style="font-weight:700;color:${hi ? "var(--ink)" : "var(--soft)"}">${m}</span></span></a><a class="b ${hi ? "b-dark" : "b-white"}" style="min-height:42px;font-size:15px" href="#prof-aula" data-act="start-aula" data-v="${n}">Iniciar aula</a></div>`).join("")}</div></section>
-      <div class="row">${["Todos", "Grupos", "Individuais"].map((f) => `<button class="chip dark ${S.grupoF === f ? "on" : ""}" data-act="gf" data-v="${f}">${f}</button>`).join("")}</div>
-      <div class="grid">${all.filter((g) => S.grupoF === "Todos" || g[0] === map[S.grupoF]).map(([k, n, w, p, c, b, x, l, who]) => `<a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="card col" style="text-decoration:none;color:var(--ink);border:2px solid var(--line);gap:10px">
-        <div class="row" style="justify-content:space-between"><span class="tag" style="background:${K[k][0]};color:${K[k][1]}">${k}</span><span class="muted small">${w}</span></div><b style="font:800 22px/1.1 'Baloo 2'">${n}</b>
+      ${(() => { const stOf = (g) => g[0] === "Grupo" ? "ativo" : lifeOf(g[1]).st; const cnt = (f) => all.filter((g) => f === "Ativos" ? stOf(g) === "ativo" : f === "Pausados" ? stOf(g) === "pausado" : ["concluido", "desistiu"].includes(stOf(g))).length;
+        S._stOf = stOf; return `<div class="row" style="justify-content:space-between"><div class="row">${["Todos", "Grupos", "Individuais"].map((f) => `<button class="chip dark ${S.grupoF === f ? "on" : ""}" data-act="gf" data-v="${f}">${f}</button>`).join("")}</div>
+        <div class="row">${["Ativos", "Pausados", "Ex-alunos"].map((f) => `<button class="chip ${S.lifeF === f ? "on" : ""}" data-act="lifef" data-v="${f}">${f} · ${cnt(f)}</button>`).join("")}</div></div>`; })()}
+      <div class="grid">${all.filter((g) => S.grupoF === "Todos" || g[0] === map[S.grupoF]).filter((g) => { const st = S._stOf(g); return S.lifeF === "Ativos" ? st === "ativo" : S.lifeF === "Pausados" ? st === "pausado" : ["concluido", "desistiu"].includes(st); }).map(([k, n, w, p, c, b, x, l, who]) => `<a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="card col" style="text-decoration:none;color:var(--ink);border:2px solid var(--line);gap:10px">
+        <div class="row" style="justify-content:space-between"><span class="row" style="gap:6px"><span class="tag" style="background:${K[k][0]};color:${K[k][1]}">${k}</span>${k === "Individual" && lifeOf(n).st !== "ativo" ? `<span class="tag" style="background:${LIFE[lifeOf(n).st][1]};color:${LIFE[lifeOf(n).st][2]}">${LIFE[lifeOf(n).st][0]}</span>` : ""}</span><span class="muted small">${w}</span></div><b style="font:800 22px/1.1 'Baloo 2'">${n}</b>
         <div class="row" style="gap:8px"><span style="display:flex">${[...p].map((i, j) => `<span class="av" style="margin-left:${j ? -8 : 0}px;border:2px solid #fff;background:${["#FFC83D", "#BFE9DA", "#D9CCFF", "#FFD0C7"][j % 4]}">${i}</span>`).join("")}</span><span class="muted small">${c}</span></div>
         <span class="row small" style="gap:6px;font-weight:800;color:var(--blue2)">${icon.book}${b}</span>
         <div class="small" style="font-weight:700;border-top:2px solid var(--line2);padding-top:10px">${x}</div></a>`).join("")}</div>`);
@@ -519,10 +530,37 @@ const P = {
     const C = { pr: "var(--blue)", pa: "var(--orange)", pc: "var(--violet)" };
     const m = [["Unit 1 · Simple Present · he/she/it + s", 92, "pr"], ["Unit 6 · have / has", 62, "pr"], ["Unit 6 · do / does", 70, "pr"], ["Unit 3 · Simple Past regulares", 88, "pa"], ["Unit 4 · Simple Past irregulares", 70, "pa"], ["Unit 5 · Past Continuous", 48, "pc"], ["Unit 7 · Present Perfect", null, "pr"]];
     const h = [["16/12", "Rotina no trabalho", "Unit 6 · have / has", "8/10", "6 min", "1", "pr"], ["09/12", "Um dia corrido", "Unit 5 · Past Continuous", "5/10", "11 min", "2", "pc"], ["02/12", "Viagem de negócios", "Unit 4 · Simple Past irregulares", "9/10", "7 min", "1", "pa"], ["25/11", "Meu fim de semana", "Unit 3 · Simple Past regulares", "10/10", "5 min", "1", "pa"]];
+    const L = info.life || { st: "ativo", log: [] }, LT = LIFE[L.st], F = S.lf;
+    const mySlots = SLOTS.filter((x) => x.kind === "Individual" && x.who === who);
+    const slotTxt = mySlots.length ? mySlots.map((x) => x.days.map((d) => DOW[d]).join(" e ") + " " + x.h).join(" · ") : (info.g.includes("Conversação") ? "horários do grupo Conversação B1" : "sem horário fixo");
+    const freeByDay = {}; freeCells().forEach(([d, h]) => (freeByDay[d] ||= []).push(h));
+    const picker = () => `<div class="col" style="gap:6px">${Object.keys(freeByDay).map((d) => `<div class="row" style="gap:6px"><b class="small" style="min-width:34px">${DOW[d]}</b>${freeByDay[d].map((h) => { const k = d + "|" + h; return `<button class="chip ${F.slots[k] ? "on" : ""}" style="min-height:34px;padding:0 9px;font-size:12px" data-act="lf-slot" data-v="${k}">${h}h</button>`; }).join("")}</div>`).join("")}</div>`;
+    const panels = {
+      remanejar: `<h3 style="font-size:20px">Remanejar</h3><span class="small">Hoje: <b>${esc(slotTxt)}</b>. Para mudar uma aula só, use Remarcar na Agenda.</span>
+        <div class="row" style="gap:6px">${["Novo horário fixo", "Mudar de grupo"].map((o) => `<button class="chip ${(F.mode || "Novo horário fixo") === o ? "on" : ""}" data-act="lf-mode" data-v="${o}">${o}</button>`).join("")}</div>
+        ${(F.mode || "Novo horário fixo") === "Novo horário fixo" ? `${picker()}<label class="row small" style="font-weight:800">A partir de<input id="lf-date" type="date" value="2027-01-05" style="width:auto"></label>` : `<label class="col small" style="gap:6px;font-weight:800">Novo grupo<select id="lf-group">${["Business English", "Inglês para viagem", "Conversação B1", "Aulas individuais"].map((g) => `<option>${g}</option>`).join("")}</select></label>`}
+        <button class="b b-blue" data-act="lf-do" data-v="remanejar" style="align-self:flex-start">Confirmar e avisar o aluno</button>`,
+      pausar: `<h3 style="font-size:20px">Pausar</h3><div class="row" style="gap:6px">${["Viagem", "Saúde", "Financeiro", "Outro"].map((r) => `<button class="chip ${F.reason === r ? "on" : ""}" data-act="lf-reason" data-v="${r}">${r}</button>`).join("")}</div>
+        <label class="row small" style="font-weight:800">Volta prevista em<input id="lf-back" type="date" value="2027-02-02" style="width:auto"></label>
+        <button class="check" style="justify-content:space-between" data-act="lf-keep"><span class="small" style="font-weight:700">Manter o horário reservado durante a pausa</span><span class="sw ${F.keep ? "on" : ""}"><i></i></span></button>
+        <button class="b b-blue" data-act="lf-do" data-v="pausado" style="align-self:flex-start">Pausar aluno</button>`,
+      concluir: `<h3 style="font-size:20px">Concluir</h3><label class="col small" style="gap:6px;font-weight:800">Registro<input id="lf-note" value="Concluiu o Livro 3 (B1)"></label>
+        <span class="muted small">O aluno recebe um relatório final com a evolução por unidade.</span><button class="b b-blue" data-act="lf-do" data-v="concluido" style="align-self:flex-start">Marcar como concluído</button>`,
+      desistiu: `<h3 style="font-size:20px">Registrar desistência</h3><div class="row" style="gap:6px">${["Falta de tempo", "Financeiro", "Mudou de cidade", "Não se adaptou", "Outro"].map((r) => `<button class="chip ${F.reason === r ? "on" : ""}" data-act="lf-reason" data-v="${r}">${r}</button>`).join("")}</div>
+        <label class="col small" style="gap:6px;font-weight:800">Observação (opcional)<input id="lf-note" placeholder="ex.: quer voltar no segundo semestre"></label><button class="b b-coral" data-act="lf-do" data-v="desistiu" style="align-self:flex-start">Registrar</button>`,
+      reativar: `<h3 style="font-size:20px">Reativar ${esc(who.split(" ")[0])}</h3><span class="small">Continua de onde parou: <b>${esc((info.diary || DIARIO0)[0].unit)}</b>. Todo o histórico continua aqui.</span>${picker()}
+        <button class="b b-green" data-act="lf-do" data-v="ativo" style="align-self:flex-start">Reativar e enviar convite de volta</button>`
+    };
+    const situ = `<section class="card col" style="gap:12px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Situação</h2><span class="tag" style="background:${LT[1]};color:${LT[2]};font-size:14px">${LT[0]}</span></div>
+      ${L.st === "ativo" ? `<div class="row"><button class="chip" data-act="lf-open" data-v="remanejar">Remanejar</button><button class="chip" data-act="lf-open" data-v="pausar">Pausar</button><button class="chip" data-act="lf-open" data-v="concluir">Concluir</button><button class="chip" data-act="lf-open" data-v="desistiu">Registrar desistência</button></div>`
+        : `<div class="fb" style="background:${LT[1]};color:${LT[2]}"><b>${LT[0]} em ${esc(L.date)}${L.back ? " · volta prevista em " + esc(L.back) : ""}</b><span>${esc(L.reason || "")}</span><span class="small">Diário, progresso, atividades e anotações ficam guardados. Os horários foram liberados na agenda${L.keep ? " (exceto os reservados)" : ""}.</span></div><button class="b b-green" data-act="lf-open" data-v="reativar" style="align-self:flex-start">Reativar aluno</button>`}
+      ${F.open ? `<div class="col" style="gap:10px;border:2px solid var(--line);border-radius:18px;padding:14px">${panels[F.open]}</div>` : ""}
+      <div class="col" style="gap:6px"><b class="small">Histórico de mudanças</b>${[...L.log].reverse().map((e) => `<div class="row small" style="flex-wrap:nowrap;align-items:flex-start"><span class="muted" style="min-width:86px;font-weight:800">${esc(e.d)}</span><span>${esc(e.t)}</span></div>`).join("")}</div></section>`;
     return shell("prof-grupos", `
       <a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a>
-      <div class="card row" style="gap:18px"><span class="av" style="width:72px;height:72px;font-size:34px">${info.ini}</span><div style="flex:1 1 220px"><h1 style="font-size:36px">${esc(who)}</h1><div class="muted">${esc(info.g)} · Livro 3 · último acesso hoje, 14:20</div></div>
+      <div class="card row" style="gap:18px;${L.st !== "ativo" ? "opacity:.92" : ""}"><span class="av" style="width:72px;height:72px;font-size:34px;${L.st !== "ativo" ? "filter:grayscale(1)" : ""}">${info.ini}</span><div style="flex:1 1 220px"><h1 style="font-size:36px">${esc(who)} <span class="tag" style="vertical-align:middle;background:${LT[1]};color:${LT[2]}">${LT[0]}</span></h1><div class="muted">${esc(info.g)} · Livro 3 · ${L.st === "ativo" ? "último acesso hoje, 14:20" : LT[0].toLowerCase() + " em " + esc(L.date)}</div></div>
         <div class="row">${[["14", "atividades", "#E6ECFF"], ["82%", "média", "#E3F8EF"], ["6/12", "units do livro", "#FFF1D6"]].map(([v, l, b]) => `<div style="background:${b};border-radius:18px;padding:10px 16px;text-align:center"><b style="font:800 26px/1 'Baloo 2'">${v}</b><div style="font-size:12px;font-weight:800">${l}</div></div>`).join("")}</div></div>
+      ${situ}
       ${info.area ? `<section class="card col" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Perfil e objetivo</h2><button class="chip" data-act="toast" data-v="Abriria o perfil para editar objetivo, área e interesses">Editar</button></div>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
           <div><span class="muted small">Objetivo</span><br><b>${esc(info.goal)}</b></div>
@@ -530,8 +568,8 @@ const P = {
           <div><span class="muted small">Interesses</span><br>${info.likes.map((x) => `<span class="tag">${esc(x)}</span>`).join(" ")}</div></div>
         <div class="small"><span class="muted">Termos da área que já apareceram nas atividades:</span> ${(info.terms.length ? info.terms : ["ainda nenhum"]).map((x) => `<span class="tag" style="background:#F1EBFF;color:#4B2DB8">${esc(x)}</span>`).join(" ")}</div>
         <span class="muted" style="font-size:12px">A IA usa o objetivo e a área para escolher o vocabulário e os exemplos das atividades, sempre dentro da gramática da unidade.</span></section>` : ""}
-      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><span><h2 style="font-size:22px">Diário de aulas</h2><span class="muted small">${info.isNew ? "Aluno novo · nenhuma aula ainda · " + esc(info.when || "") : "Frequência: 11 de 12 aulas · 1 falta avisada (reposta em 05/12) · Seg e qua 18:00"}</span></span><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
-        ${[...(S.diario[who] || []), ...(info.isNew ? [] : DIARIO0)].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
+      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><span><h2 style="font-size:22px">Diário de aulas</h2><span class="muted small">${info.isNew ? "Aluno novo · nenhuma aula ainda · " + esc(info.when || "") : L.st !== "ativo" ? "Registro guardado · última aula em " + esc((info.diary || DIARIO0)[0].d.split(" · ")[0]) : "Frequência: 11 de 12 aulas · 1 falta avisada (reposta em 05/12) · " + esc(slotTxt)}</span></span>${L.st === "ativo" ? `<a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a>` : ""}</div>
+        ${[...(S.diario[who] || []), ...(info.isNew ? [] : info.diary || DIARIO0)].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
           <span style="min-width:92px"><b>${e.d.split(" · ")[0]}</b><br><span class="muted small">${e.d.split(" · ")[1] || ""}</span></span>
           <span style="flex:1" class="col small"><span style="gap:4px"><b>Livro 3 · ${esc(e.unit)}</b> · páginas ${esc(e.pages)} · ${e.notes} anotações${e.isNew ? ' <span class="tag" style="background:#E3F8EF;color:#126B4D">nova</span>' : ""}</span>
             ${e.vocab.length ? `<span class="row" style="gap:6px">${e.vocab.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</span>` : ""}
@@ -860,6 +898,23 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { e.preventDefault(); goPage(S.aula.page + 1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); goPage(S.aula.page - 1); }
 });
+function lifeDo(kind) {
+  const who = S.profAluno, P_ = PEOPLE[who]; if (!P_) return;
+  const L = (P_.life ||= { st: "ativo", log: [] }), F = S.lf, val = (id) => { const e = $("#" + id); return e ? e.value : ""; };
+  const fmt = (iso) => iso ? iso.split("-").reverse().join("/") : "";
+  const chosen = Object.keys(F.slots).filter((k) => F.slots[k]).sort();
+  const addSlots = () => chosen.forEach((k, i) => { const [d, h] = k.split("|"); SLOTS.push({ id: "r" + Date.now() + i, who, kind: "Individual", days: [+d], h: h + ":00", mem: [who] }); });
+  const dropSlots = () => { for (let i = SLOTS.length - 1; i >= 0; i--) if (SLOTS[i].kind === "Individual" && SLOTS[i].who === who) SLOTS.splice(i, 1); SLOTS.forEach((x) => { const j = x.mem.indexOf(who); if (x.kind === "Grupo" && j > -1) x.mem.splice(j, 1); }); };
+  const txt = chosen.map((k) => { const [d, h] = k.split("|"); return DOW[d] + " " + h + "h"; }).join(" e ");
+  if (kind === "remanejar") {
+    if ((F.mode || "Novo horário fixo") === "Novo horário fixo") { if (!chosen.length) return toast("Escolha os novos horários"); dropSlots(); addSlots(); L.log.push({ d: "16/12", t: "Remanejado para " + txt + " a partir de " + fmt(val("lf-date")) }); toast("Horário remanejado · aluno avisado"); }
+    else { const g = val("lf-group"); L.log.push({ d: "16/12", t: "Mudou para " + g }); P_.g = g === "Aulas individuais" ? "Individual" : g; toast("Aluno mudou para " + g + " · aluno avisado"); }
+  } else if (kind === "pausado") { if (!F.keep) dropSlots(); Object.assign(L, { st: "pausado", date: "16/12", back: fmt(val("lf-back")), reason: F.reason || "Pausa", keep: F.keep }); L.log.push({ d: "16/12", t: "Pausou até " + fmt(val("lf-back")) + " · " + (F.reason || "pausa") }); toast("Aluno pausado"); }
+  else if (kind === "concluido") { dropSlots(); Object.assign(L, { st: "concluido", date: "16/12", back: "", reason: val("lf-note") || "Concluiu" }); L.log.push({ d: "16/12", t: "Concluiu · " + (val("lf-note") || "") }); toast("Conclusão registrada · relatório final enviado"); }
+  else if (kind === "desistiu") { if (!F.reason) return toast("Escolha o motivo"); dropSlots(); Object.assign(L, { st: "desistiu", date: "16/12", back: "", reason: F.reason + (val("lf-note") ? " · " + val("lf-note") : "") }); L.log.push({ d: "16/12", t: "Desistiu · " + F.reason }); toast("Desistência registrada · histórico guardado"); }
+  else if (kind === "ativo") { if (!chosen.length) return toast("Escolha os horários da volta"); addSlots(); Object.assign(L, { st: "ativo", date: "", back: "", reason: "" }); L.log.push({ d: "16/12", t: "Retornou · " + txt }); toast("Aluno reativado · convite de volta enviado"); }
+  S.lf = { open: null, slots: {}, reason: null, keep: false }; render(true);
+}
 function saveNg() { const g = (id) => { const e = $("#" + id); return e ? e.value.trim().slice(0, 120) : undefined; }; for (const [id, k] of [["ng-name", "name"], ["ng-email", "email"], ["ng-whats", "whats"], ["ng-level", "level"], ["ng-area", "area"], ["ng-role", "role"], ["ng-goal", "goal"], ["ng-likes", "likes"], ["ng-group", "group"]]) { const v = g(id); if (v !== undefined) S.ng[k] = v; } }
 function createNg() {
   saveNg(); const G = S.ng, name = (G.name || "").trim();
@@ -872,7 +927,7 @@ function createNg() {
   else {
     const areaK = (AREAS.find(([l]) => l === G.area) || ["", ""])[1];
     const gname = G.kind === "Aluno em grupo" ? (G.group || "Conversação B1") : "";
-    PEOPLE[name] = { g: gname || ("Individual · " + (G.goal || "objetivo a definir")), ini: name[0].toUpperCase(), goal: G.goal || "A definir", area: (G.area || "Outra área") + (G.role ? " · " + G.role : ""), k: areaK, likes: (G.likes || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5), terms: [], isNew: true, when: gname ? "horários do grupo " + gname : when };
+    PEOPLE[name] = { g: gname || ("Individual · " + (G.goal || "objetivo a definir")), ini: name[0].toUpperCase(), goal: G.goal || "A definir", area: (G.area || "Outra área") + (G.role ? " · " + G.role : ""), k: areaK, likes: (G.likes || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5), terms: [], isNew: true, life: { st: "ativo", log: [{ d: "16/12", t: "Cadastrado" + (G.kind === "Aluno em grupo" ? " no grupo " + (G.group || "Conversação B1") : " · " + when) }] }, when: gname ? "horários do grupo " + gname : when };
     if (gname) { SLOTS.filter((x) => x.who === gname).forEach((x) => x.mem.push(name)); toast(name + " entrou em " + gname + " · convite enviado"); }
     else { chosen.forEach((k, i) => { const [d, h] = k.split("|"); SLOTS.push({ id: "n" + Date.now() + i, who: name, kind: "Individual", days: [+d], h: h + ":00", mem: [name] }); }); TARGETS.push([name, "individual"]); S.newPeople.push({ kind: "Individual", name, when, sub: G.goal || "aluno novo" }); toast("Aluno cadastrado · convite enviado"); }
   }
@@ -975,6 +1030,13 @@ document.addEventListener("click", (e) => {
     case "aula-next": goPage(S.aula.page + 1); return;
     case "ag-tab": S.ag.tab = v; if (location.hash === "#prof-agenda") re(); return;
     case "av-cell": S.av[v] = S.av[v] ? 0 : 1; return re();
+    case "lifef": S.lifeF = v; return re();
+    case "lf-open": S.lf = { open: S.lf.open === v ? null : v, slots: {}, reason: null, keep: false, mode: null }; return re();
+    case "lf-mode": S.lf.mode = v; return re();
+    case "lf-slot": S.lf.slots[v] = !S.lf.slots[v]; return re();
+    case "lf-reason": S.lf.reason = v; return re();
+    case "lf-keep": S.lf.keep = !S.lf.keep; return re();
+    case "lf-do": return lifeDo(v);
     case "toast": return toast(v);
   }
 });
