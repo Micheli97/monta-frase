@@ -102,6 +102,18 @@ td{padding:10px 8px;border-top:2px solid var(--line2)}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
 @media(max-width:1100px){.aula{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;overflow-x:auto}.thumbs button{width:64px;flex:none}}
 
+/* agenda */
+.week{display:grid;grid-template-columns:repeat(6,minmax(124px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.day{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.day.today{outline:3px solid var(--sun)}
+.cls{border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left;background:#fff;color:var(--ink);font:600 13px/1.3 Nunito;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.cls b{font:800 15px/1.15 "Baloo 2";overflow-wrap:anywhere}
+.cls.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cls.done{background:#F2FBF7;border-color:#C6EEDD}.cls.miss{background:#FFF4F1;border-color:#FFC9BD}
+.cls.off{background:#F4F5F8;border-style:dashed;color:var(--soft)}.cls.off b{text-decoration:line-through}
+.cls.rep{background:#F4F0FF;border-color:#CDBDFB}
+@media(max-width:900px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* início */
 .start{min-height:calc(100dvh - 32px);display:grid;place-items:center;padding:24px;background:var(--blue);color:#fff}
 .start-in{max-width:880px;width:100%;display:flex;flex-direction:column;gap:22px;text-align:center;align-items:center}
@@ -169,6 +181,34 @@ function newAula(who) {
     strokes: { [who + "|55"]: [{ t: "marker", d: "M 60 300 L 330 300" }, { t: "red", d: "M 520 120 L 535 140 L 565 95" }] },
     notes: { [who + "|54"]: [{ x: 62, y: 5, text: "Lembrar: deadline ≠ dateline. Praticar com o projeto real do trabalho." }], ["Anotações gerais|54"]: [{ x: 4, y: 84, text: "Pergunta de aquecimento: What's your biggest deadline this week?" }] } };
 }
+const SLOTS = [
+  { id: "camila", who: "Camila Rocha", kind: "Individual", days: [3], h: "07:00", mem: ["Camila Rocha"] },
+  { id: "lucas", who: "Lucas Ferreira", kind: "Individual", days: [1, 3], h: "18:00", mem: ["Lucas Ferreira"] },
+  { id: "conv", who: "Conversação B1", kind: "Grupo", days: [1, 3], h: "19:00", mem: ["Ana Souza", "Bruno Alves", "Carla Mendes", "Diego Lima"] },
+  { id: "biz", who: "Business English", kind: "Grupo", days: [2, 4], h: "20:00", mem: ["Renata Prado", "Paulo Teixeira", "Tânia Lopes"] },
+  { id: "trip", who: "Inglês para viagem", kind: "Grupo", days: [6], h: "10:00", mem: ["Marta Reis", "João Pires", "Nina Alves", "Vitor Sá", "Bia Moura"] },
+  { id: "rafa", who: "Rafael Dias", kind: "Individual", days: [5], h: "12:00", mem: ["Rafael Dias"] }
+];
+const DOW = ["", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const weekDays = (w) => [1, 2, 3, 4, 5, 6].map((d) => ({ d, date: (w ? 20 : 13) + d }));
+function classesOf(w) {
+  const out = [];
+  for (const sl of SLOTS) for (const d of sl.days) {
+    const date = (w ? 20 : 13) + d, id = sl.id + "-" + date;
+    let st = "agendada", note = "";
+    if (!w) { if (date < 16 || (date === 16 && sl.h < "12:00")) st = "realizada"; if (date === 16 && sl.h >= "12:00") st = "hoje"; }
+    if (!w && sl.id === "conv" && date === 14) note = "3 de 4 presentes · Diego faltou";
+    if (!w && sl.id === "rafa" && date === 18) { st = "falta-avisada"; note = "Rafael avisou: viagem a trabalho"; }
+    if (w && date === 25) { st = "feriado"; note = "Natal · feriado nacional"; }
+    if (w && S.ag.block && date >= 24 && date !== 25) { st = "bloqueio"; note = "Recesso da professora"; }
+    if (S.ag.st[id]) { st = S.ag.st[id].st; note = S.ag.st[id].note || note; }
+    out.push({ id, sl, d, date, st, note });
+  }
+  for (const x of S.ag.extra) if (x.w === w) out.push(x);
+  return out.sort((a, b) => a.sl.h.localeCompare(b.sl.h));
+}
+const ST_LABEL = { agendada: "agendada", hoje: "hoje", realizada: "realizada", "falta-avisada": "falta avisada", "falta": "falta sem aviso", cancelada: "cancelada pela professora", feriado: "feriado", bloqueio: "bloqueio", reposicao: "reposição" };
+const ST_CLASS = { realizada: "done", "falta-avisada": "miss", falta: "miss", cancelada: "off", feriado: "off", bloqueio: "off", reposicao: "rep" };
 const TARGETS = [["Conversação B1", "grupo · 4 alunos"], ["Business English", "grupo · 3 alunos"], ["Inglês para viagem", "grupo · 5 alunos"], ["Lucas Ferreira", "individual"], ["Camila Rocha", "individual"], ["Rafael Dias", "individual"]];
 
 /* ---------- estado ---------- */
@@ -179,7 +219,7 @@ const S = {
   ativ: { unit: 5, tense: "Simple Present", point: "have / has", to: { "Conversação B1": true }, types: { "Montar a frase": true, "Completar a lacuna": true, "Escolher a certa": true, "Achar o erro": true, "Ouvir e montar": false }, gen: false, off: {}, sent: false },
   grupoF: "Todos", ng: { kind: "Grupo", days: { Seg: true, Qua: true }, join: 0 },
   book: "l3", addBook: false, parsed: false,
-  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}
+  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}, ag: { week: 0, sel: null, st: {}, pres: {}, extra: [], block: false, blockOpen: false, rules: [true, true, true], cancelOpen: false, remOpen: false }, ed: { step: 0, ok: { 4: false }, adj: "64–69", mig: { "Conversação B1": "depois", "Lucas Ferreira": "agora" } }, ed3: false, falta: { open: false, reason: null, sent: false }
 };
 let timer = null;
 const toast = (t) => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); };
@@ -224,6 +264,7 @@ const A = {
       <a href="#aluno-prova" class="card row" style="text-decoration:none;color:var(--ink);padding:14px 16px;border:2px solid var(--line);flex-wrap:nowrap">
         <span style="width:46px;height:46px;border-radius:14px;background:#FFF1D6;display:grid;place-items:center;color:#7A4E00;flex:none">${icon.exam}</span>
         <span style="flex:1"><span class="small" style="font-weight:800;color:#7A4E00">REVISÃO</span><br><b style="font:800 17px 'Baloo 2'">Units 4 a 6</b><br><span class="muted small">${provaTempoTxt()}</span></span><b aria-hidden="true">›</b></a>
+      ${proxAula()}
       <div class="card col" style="padding:14px 16px;gap:8px;border:2px solid #C6EEDD"><div class="row" style="justify-content:space-between"><b style="font:800 17px 'Baloo 2'">Resumo da última aula</b><span class="muted small">14/12</span></div>
         <span class="small">Unit 5 · páginas 50 a 53. Você perguntou quando usar <b>while</b> e <b>when</b>.</span>
         <div class="row" style="gap:6px">${["suddenly", "while", "to be in charge of"].map((w) => `<span class="tag">${w}</span>`).join("")}</div>
@@ -335,11 +376,19 @@ const QS = [
   { kind: "choice", type: "achar o erro", unit: "Unit 6", text: "Qual é a forma correta de “Does your company has an office in Recife?”", opts: ["Does your company have an office in Recife?", "Do your company has an office in Recife?", "Does your company haves an office in Recife?"] },
   { kind: "build", type: "montar", unit: "Unit 4", text: "Monte: “Nós fomos à conferência ontem.”", words: ["We", "went", "to", "the", "conference", "yesterday.", "goed"] }
 ];
+function proxAula() {
+  const F = S.falta;
+  if (F.sent) return `<div class="card col" style="padding:14px 16px;gap:6px;background:#FFF4F1"><b style="font:800 17px 'Baloo 2'">Falta avisada · Qua 16/12 · 19:00</b><span class="small">A professora Marina foi avisada. ${F.reason === "Imprevisto no trabalho" || F.reason === "Doença" || F.reason === "Viagem" ? "Como você avisou com antecedência, tem direito a reposição." : ""}</span><div class="row"><button class="chip" data-act="toast" data-v="Abriria os horários livres da professora para escolher a reposição">Escolher reposição</button><button class="chip" data-act="falta-undo">Desfazer</button></div></div>`;
+  return `<div class="card col" style="padding:14px 16px;gap:8px">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><span class="muted small">Próxima aula</span><br><b style="font:800 18px 'Baloo 2'">Hoje · Qua 16/12 · 19:00</b><br><span class="small muted">Conversação B1 · online</span></span><button class="chip" data-act="falta-open">Não vou poder ir</button></div>
+    ${F.open ? `<div class="col" style="gap:8px;border-top:2px solid var(--line2);padding-top:10px"><b class="small">Qual o motivo?</b><div class="row" style="gap:6px">${["Imprevisto no trabalho", "Doença", "Viagem", "Outro"].map((r) => `<button class="chip ${F.reason === r ? "on" : ""}" data-act="falta-reason" data-v="${r}">${r}</button>`).join("")}</div><button class="b b-coral" data-act="falta-send" ${F.reason ? "" : "disabled style='opacity:.5'"}>Avisar a professora</button><span class="muted" style="font-size:12px">Aviso com pelo menos 24h dá direito a reposição, conforme as regras da professora.</span></div>` : ""}
+    <span class="tag" style="align-self:flex-start;background:#F4F5F8;color:var(--soft)">Sex 25/12 · sem aula (Natal)</span></div>`;
+}
 function provaTempoTxt() { const c = S.provaCfg; return "5 questões · " + (c.time === "Sem tempo" ? "sem limite de tempo" : c.time === "Personalizado" ? c.custom + " minutos" : c.time) + " · até 19/12"; }
 function provaMinutes() { const c = S.provaCfg; return c.time === "Sem tempo" ? 0 : c.time === "Personalizado" ? +c.custom || 30 : parseInt(c.time, 10); }
 
 /* ---------- PROFESSOR ---------- */
-const menu = [["prof-painel", "Painel"], ["prof-aula", "Modo aula"], ["prof-grupos", "Agenda e alunos"], ["prof-livros", "Livros"], ["prof-atividade", "Atividades"], ["prof-prova", "Revisões"]];
+const menu = [["prof-painel", "Painel"], ["prof-aula", "Modo aula"], ["prof-agenda", "Agenda"], ["prof-grupos", "Grupos e alunos"], ["prof-livros", "Livros"], ["prof-atividade", "Atividades"], ["prof-prova", "Revisões"]];
 const shell = (on, inner) => `<div class="app"><nav class="side" aria-label="Menu do professor"><span class="logo"><b>Aa</b>Falaê <span style="color:var(--sun)">Teacher</span></span>
   ${menu.map(([h, l]) => `<a href="#${h}" class="${on === h ? "on" : ""}">${l}</a>`).join("")}<span class="grow" style="flex:1"></span><a href="#prof-login">Sair</a></nav><main class="main">${inner}</main></div>`;
 const sel = (opts, id) => `<select${id ? ` id="${id}"` : ""}>${opts.map((o) => `<option>${o}</option>`).join("")}</select>`;
@@ -384,7 +433,7 @@ const P = {
     const all = [["Grupo", "Conversação B1", "Seg e qua · 19h", "ABCD", "4 alunos", "Livro 3 · Unit 6", "Revisão Units 4–6 entregue", "prof-turma", ""], ["Grupo", "Business English", "Ter e qui · 20h", "RPT", "3 alunos · 1 coprofessora", "Livro 4 · Unit 2", "Atividade: Present Perfect", "prof-turma", ""], ["Grupo", "Inglês para viagem", "Sábado · 10h", "MJNV", "5 alunos", "Livro 2 · Unit 8", "2 atividades pendentes", "prof-turma", ""], ["Individual", "Lucas Ferreira", "Seg e qua · 18h", "L", "entrevista de emprego", "Livro 3 · Unit 5", "Reforço: Past Continuous", "prof-aluno", "Lucas Ferreira"], ["Individual", "Camila Rocha", "Quarta · 7h", "C", "inglês para reuniões", "Livro 4 · Unit 1", "Atividade nova hoje", "prof-aluno", "Camila Rocha"], ["Individual", "Rafael Dias", "Sexta · 12h", "R", "conversação", "Livro 2 · Unit 3", "Média 88%", "prof-aluno", "Rafael Dias"]];
     const today = [["07:00", "Camila Rocha", "Individual · online · Livro 4 · Unit 1", "prof-aluno", "Camila Rocha", false], ["18:00", "Lucas Ferreira", "Individual · entrevista em janeiro", "prof-aluno", "Lucas Ferreira", false], ["19:00", "Conversação B1", "Grupo · 4 alunos · Unit 6", "prof-turma", "", true]];
     return shell("prof-grupos", `
-      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Agenda e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Novo grupo ou aluno</a></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Grupos e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Novo grupo ou aluno</a></div>
       <section class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Hoje</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${today.map(([h, n, m, l, who, hi]) => `<div class="col" style="background:${hi ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:18px;padding:14px;gap:10px"><a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="row" style="color:var(--ink);text-decoration:none;flex-wrap:nowrap"><b style="font:800 22px 'Baloo 2';color:${hi ? "var(--ink)" : "var(--blue2)"};min-width:60px">${h}</b><span><b>${n}</b><br><span class="small" style="font-weight:700;color:${hi ? "var(--ink)" : "var(--soft)"}">${m}</span></span></a><a class="b ${hi ? "b-dark" : "b-white"}" style="min-height:42px;font-size:15px" href="#prof-aula" data-act="start-aula" data-v="${n}">Iniciar aula</a></div>`).join("")}</div></section>
       <div class="row">${["Todos", "Grupos", "Individuais"].map((f) => `<button class="chip dark ${S.grupoF === f ? "on" : ""}" data-act="gf" data-v="${f}">${f}</button>`).join("")}</div>
@@ -400,7 +449,7 @@ const P = {
     const names = { Grupo: "Conversação B1", Individual: "Lucas Ferreira" };
     const mem = [["C", "Carla Souza", "coprofessora", 1], ["A", "Ana Souza", "aluna", 1], ["B", "Bruno Alves", "aluno", 1], ["D", "Diego Lima", "aluno", 0]];
     return shell("prof-grupos", `
-      <div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Agenda e alunos</a><h1>Novo grupo ou aluno</h1></div>
+      <div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Novo grupo ou aluno</h1></div>
       <div class="split"><section class="card col" style="flex:1.2 1 420px;gap:16px">
         <b style="font:800 18px 'Baloo 2'">Tipo</b>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${kinds.map(([k, d]) => `<button data-act="ng-kind" data-v="${k}" style="min-height:72px;text-align:left;padding:12px;border-radius:18px;color:var(--ink);border:3px solid ${G.kind === k ? "var(--blue)" : "var(--line2)"};background:${G.kind === k ? "#E6ECFF" : "var(--bg)"}"><b style="font:800 18px 'Baloo 2'">${k}</b><br><span class="small">${d}</span></button>`).join("")}</div>
@@ -424,7 +473,7 @@ const P = {
     const rows = [["Ana Souza", "14/14", "82%", [78, 70, 48, 0], "Fez hoje"], ["Bruno Alves", "14/14", "91%", [92, 88, 75, 0], "Fez hoje"], ["Carla Mendes", "13/14", "79%", [80, 72, 55, 0], "Ontem"], ["Diego Lima", "10/14", "61%", [64, 58, 35, 0], "2 atrasadas"]];
     const ap = [["16/12", "Unit 6 · have / has", "1 atividade · 3/4 entregas", C[0]], ["09/12", "Unit 5 · Past Continuous", "2 atividades · média 71%", C[2]], ["02/12", "Unit 4 · Simple Past irregulares", "3 atividades · média 84%", C[1]], ["25/11", "Unit 3 · Simple Past regulares", "2 atividades · média 88%", C[1]]];
     return shell("prof-grupos", `
-      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Agenda e alunos</a><h1>Conversação B1</h1><div class="muted">Grupo · 4 alunos · Seg e qua 19h · online · média 81%</div></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Conversação B1</h1><div class="muted">Grupo · 4 alunos · Seg e qua 19h · online · média 81%</div></div>
         <div class="row" style="background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:10px 14px"><div><div class="muted" style="font-size:12px">Link de convite</div><b style="color:var(--blue2)">falae.app/g/conversacao-b1</b></div><button class="chip" data-act="toast" data-v="Link copiado">Copiar</button></div></div>
       <section class="card row" style="gap:16px"><span style="width:52px;height:52px;border-radius:16px;background:#E6ECFF;color:var(--blue2);display:grid;place-items:center">${icon.book}</span>
         <div style="flex:1 1 260px"><b style="font:800 20px 'Baloo 2'">Livro 3 · B1 · Unit 6 — Work life</b><div class="bar" style="margin:6px 0"><i style="width:50%;background:var(--blue)"></i></div><span class="muted small">6 de 12 unidades · próxima: Unit 7 · Present Perfect</span></div>
@@ -441,10 +490,10 @@ const P = {
     const m = [["Unit 1 · Simple Present · he/she/it + s", 92, "pr"], ["Unit 6 · have / has", 62, "pr"], ["Unit 6 · do / does", 70, "pr"], ["Unit 3 · Simple Past regulares", 88, "pa"], ["Unit 4 · Simple Past irregulares", 70, "pa"], ["Unit 5 · Past Continuous", 48, "pc"], ["Unit 7 · Present Perfect", null, "pr"]];
     const h = [["16/12", "Rotina no trabalho", "Unit 6 · have / has", "8/10", "6 min", "1", "pr"], ["09/12", "Um dia corrido", "Unit 5 · Past Continuous", "5/10", "11 min", "2", "pc"], ["02/12", "Viagem de negócios", "Unit 4 · Simple Past irregulares", "9/10", "7 min", "1", "pa"], ["25/11", "Meu fim de semana", "Unit 3 · Simple Past regulares", "10/10", "5 min", "1", "pa"]];
     return shell("prof-grupos", `
-      <a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Agenda e alunos</a>
+      <a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a>
       <div class="card row" style="gap:18px"><span class="av" style="width:72px;height:72px;font-size:34px">${info.ini}</span><div style="flex:1 1 220px"><h1 style="font-size:36px">${esc(who)}</h1><div class="muted">${esc(info.g)} · Livro 3 · último acesso hoje, 14:20</div></div>
         <div class="row">${[["14", "atividades", "#E6ECFF"], ["82%", "média", "#E3F8EF"], ["6/12", "units do livro", "#FFF1D6"]].map(([v, l, b]) => `<div style="background:${b};border-radius:18px;padding:10px 16px;text-align:center"><b style="font:800 26px/1 'Baloo 2'">${v}</b><div style="font-size:12px;font-weight:800">${l}</div></div>`).join("")}</div></div>
-      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Diário de aulas</h2><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
+      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><span><h2 style="font-size:22px">Diário de aulas</h2><span class="muted small">Frequência: 11 de 12 aulas · 1 falta avisada (reposta em 05/12) · Seg e qua 18:00</span></span><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
         ${[...(S.diario[who] || []), ...DIARIO0].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
           <span style="min-width:92px"><b>${e.d.split(" · ")[0]}</b><br><span class="muted small">${e.d.split(" · ")[1] || ""}</span></span>
           <span style="flex:1" class="col small"><span style="gap:4px"><b>Livro 3 · ${esc(e.unit)}</b> · páginas ${esc(e.pages)} · ${e.notes} anotações${e.isNew ? ' <span class="tag" style="background:#E3F8EF;color:#126B4D">nova</span>' : ""}</span>
@@ -517,6 +566,66 @@ const P = {
         <a class="b b-violet" href="#prof-atividade" data-act="unit-ativ" data-v="5">${icon.spark} Gerar atividade com o que vimos</a>
         <button class="b b-white" data-act="aula-back">Voltar para a aula</button></div>`);
   },
+  agenda() {
+    const G = S.ag, list = classesOf(G.week), days = weekDays(G.week);
+    const sel = list.find((c) => c.id === G.sel);
+    const free = G.week ? ["Ter 22/12 · 18:00", "Qua 23/12 · 09:00", "Sáb 26/12 · 14:00"] : ["Qui 17/12 · 18:00", "Sex 18/12 · 09:00", "Sáb 19/12 · 14:00"];
+    const pres = (id, n) => (G.pres[id] || {})[n];
+    let panel = `<div class="muted" style="text-align:center;padding:30px 10px">Toque numa aula para marcar presença, cancelar ou remarcar.</div>`;
+    if (sel) {
+      const off = ["cancelada", "feriado", "bloqueio"].includes(sel.st), done = ["realizada", "falta-avisada", "falta"].includes(sel.st);
+      panel = `<div class="col" style="gap:12px">
+        <div><span class="tag">${sel.sl.kind}</span><h2 style="font-size:24px;margin-top:6px">${esc(sel.sl.who)}</h2><div class="muted">${DOW[sel.d]} ${sel.date}/12 · ${sel.sl.h} · ${ST_LABEL[sel.st]}</div>${sel.note ? `<div class="small" style="margin-top:4px">${esc(sel.note)}</div>` : ""}</div>
+        ${off ? `<div class="fb" style="background:#F4F5F8;color:var(--ink)">Sem aula neste dia. ${sel.st === "feriado" ? "Os alunos já veem o aviso no app." : ""}</div><button class="b b-white" data-act="ag-restore">Reativar a aula</button>` : `
+        <div class="col" style="gap:6px"><b class="small">Presença</b>${sel.sl.mem.map((n) => `<div class="col" style="gap:4px;border-top:1px solid var(--line2);padding-top:6px"><span class="small" style="font-weight:800">${esc(n)}</span><span class="row" style="gap:4px">${[["p", "Presente"], ["fa", "Falta avisada"], ["f", "Falta"]].map(([k, l]) => `<button class="chip ${pres(sel.id, n) === k ? "on" : ""}" style="min-height:36px;padding:0 10px;font-size:12px;${pres(sel.id, n) === k && k !== "p" ? "background:var(--coral);border-color:var(--coral)" : ""}" data-act="ag-pres" data-v="${esc(n)}|${k}">${l}</button>`).join("")}</span></div>`).join("")}</div>
+        ${sel.st === "hoje" ? `<a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(sel.sl.who)}">Iniciar aula</a>` : ""}
+        ${!done ? `<div class="col" style="gap:8px;border-top:2px solid var(--line2);padding-top:12px">
+          <div class="row"><button class="b b-white" data-act="ag-cancel-open">Cancelar aula</button><button class="b b-white" data-act="ag-rem-open">Remarcar</button></div>
+          ${G.cancelOpen ? `<div class="col" style="gap:8px"><b class="small">Motivo</b><div class="row" style="gap:6px">${["Imprevisto da professora", "Feriado local", "Pedido do aluno"].map((r) => `<button class="chip" data-act="ag-cancel" data-v="${r}">${r}</button>`).join("")}</div><span class="muted" style="font-size:12px">${sel.sl.kind === "Grupo" ? "Os " + sel.sl.mem.length + " alunos recebem uma notificação." : "O aluno recebe uma notificação."}</span></div>` : ""}
+          ${G.remOpen ? `<div class="col" style="gap:8px"><b class="small">Horários livres na sua agenda</b><div class="row" style="gap:6px">${free.map((f) => `<button class="chip" data-act="ag-rem" data-v="${f}">${f}</button>`).join("")}</div><span class="muted" style="font-size:12px">O aluno confirma o novo horário pelo app.</span></div>` : ""}</div>` : ""}
+        ${sel.st === "falta-avisada" ? `<div class="col" style="gap:8px;border-top:2px solid var(--line2);padding-top:12px"><b class="small">Reposição</b><div class="row" style="gap:6px">${free.map((f) => `<button class="chip" data-act="ag-rem" data-v="${f}">${f}</button>`).join("")}</div></div>` : ""}`}
+      </div>`;
+    }
+    const rules = ["Aviso com 24h ou mais dá direito a reposição", "Falta sem aviso conta como aula dada", "Até 2 reposições por mês"];
+    return shell("prof-agenda", `
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">${G.week ? "Próxima semana · 21 a 26 de dezembro" : "Esta semana · 14 a 19 de dezembro"}</div><h1>Agenda</h1></div>
+        <div class="row"><button class="chip dark ${G.week ? "" : "on"}" data-act="ag-week" data-v="0">Esta semana</button><button class="chip dark ${G.week ? "on" : ""}" data-act="ag-week" data-v="1">Próxima semana</button><button class="b b-coral" data-act="ag-block-open">+ Bloquear período</button></div></div>
+      ${G.blockOpen ? `<section class="card col" style="border:3px solid var(--coral)"><h2 style="font-size:22px">Bloquear período</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"><label class="col small" style="gap:6px;font-weight:800">De<input type="date" value="2026-12-24"></label><label class="col small" style="gap:6px;font-weight:800">Até<input type="date" value="2026-12-31"></label><label class="col small" style="gap:6px;font-weight:800">Motivo<input value="Recesso de fim de ano"></label></div>
+        <span class="small muted">As aulas desse período são canceladas e cada aluno recebe o aviso. Você escolhe se elas geram reposição.</span><div class="row"><button class="b b-coral" data-act="ag-block">Bloquear e avisar alunos</button><button class="b b-white" data-act="ag-block-open">Cancelar</button></div></section>` : ""}
+      ${G.week ? `<div class="fb" style="background:#F4F5F8;color:var(--ink);flex-direction:row;gap:10px"><b>Feriados:</b> Sex 25/12 · Natal (nacional) já vem marcado. Você pode adicionar os feriados da sua cidade.</div>` : ""}
+      <div class="split" style="align-items:flex-start"><section style="flex:3 1 900px"><div class="week">${days.map(({ d, date }) => `<div class="day ${!G.week && date === 16 ? "today" : ""}"><b class="small">${DOW[d]} ${date}/12</b>${list.filter((c) => c.date === date).map((c) => `<button class="cls ${ST_CLASS[c.st] || ""} ${G.sel === c.id ? "sel" : ""}" data-act="ag-sel" data-v="${c.id}"><span class="muted" style="font-weight:800">${c.sl.h}</span><b>${esc(c.sl.who)}</b><span>${ST_LABEL[c.st]}</span></button>`).join("") || '<span class="muted small">livre</span>'}</div>`).join("")}</div></section>
+        <section class="col" style="flex:1 1 300px;gap:16px"><div class="card">${panel}</div>
+          <div class="card col" style="gap:6px"><h2 style="font-size:20px">Suas regras de falta</h2>${rules.map((r, i) => `<button class="check" style="justify-content:space-between" data-act="ag-rule" data-v="${i}"><span class="small" style="font-weight:700">${r}</span><span class="sw ${G.rules[i] ? "on" : ""}"><i></i></span></button>`).join("")}<span class="muted" style="font-size:12px">Os alunos veem essas regras no app, junto com as próprias faltas e reposições.</span></div></section></div>`);
+  },
+  edicao() {
+    const E = S.ed;
+    const rows = [["Unit 4 · Travel stories", "38–45", "Unit 4 · Travel stories", "38–45", "igual"], ["Unit 5 · What were you doing?", "46–53", "Unit 6 · What were you doing?", "50–57", "alta"], ["Unit 6 · Work life", "54–57", "Unit 7 · At work", "58–61", "alta"], ["Unit 6 · Extra practice", "57", "—", "—", "removida"], ["Unit 7 · Experiences", "58–63", "Unit 8 · Experiences", E.adj, "média"], ["—", "—", "Unit 9 · Digital life", "80–85", "nova"]];
+    const tag = { igual: ["#E3F8EF", "#126B4D", "igual"], alta: ["#E3F8EF", "#126B4D", "confiança alta"], média: ["#FFF1D6", "#7A4E00", "revisar"], removida: ["#FFECE8", "#8F2A1C", "página removida"], nova: ["#E6ECFF", "#2A4FD6", "unidade nova"] };
+    if (E.step === 0) return shell("prof-livros", `
+      <div><a href="#prof-livros" class="small" style="font-weight:800;text-decoration:none">← Livros</a><h1>Nova edição · Livro 3</h1><div class="muted">Hoje: 2ª edição, em uso por Conversação B1 e Lucas Ferreira.</div></div>
+      <section class="card col" style="max-width:720px"><label class="col small" style="gap:6px;font-weight:800">Nome da edição<input value="3ª edição (2027)"></label>
+        <label class="col small" style="gap:6px;font-weight:800">PDF da nova edição<input type="file" accept="application/pdf"></label>
+        <label class="col small" style="gap:6px;font-weight:800">Sumário da nova edição <span class="muted" style="font-weight:600">(opcional: se não colar, o Falaê lê do próprio PDF)</span><textarea rows="3">Unit 1 – Getting to know you …</textarea></label>
+        <div class="fb" style="background:var(--bg);color:var(--ink)">A 2ª edição continua guardada. Nada muda para os alunos até você aplicar a atualização.</div>
+        <button class="b b-violet" data-act="ed-compare" style="align-self:flex-start">${icon.spark} Comparar com a 2ª edição</button></section>`);
+    const ok = (i) => E.ok[i] !== false;
+    return shell("prof-livros", `
+      <div><a href="#prof-livros" class="small" style="font-weight:800;text-decoration:none">← Livros</a><h1>Atualizar edição · Livro 3</h1><div class="muted">2ª edição → 3ª edição (2027). Revise as correspondências e escolha quem migra agora.</div></div>
+      <div class="row">${[["11", "unidades ligadas"], ["1", "unidade nova"], ["1", "página removida"], ["1", "para revisar"]].map(([v, l]) => `<span class="card" style="padding:10px 16px"><b style="font:800 24px 'Baloo 2'">${v}</b> <span class="muted small">${l}</span></span>`).join("")}</div>
+      <section class="card col"><h2 style="font-size:22px">Correspondências</h2><div class="scroll"><table style="min-width:760px"><thead><tr><th>2ª edição</th><th>Páginas</th><th>3ª edição</th><th>Páginas</th><th>Status</th><th>Aceitar</th></tr></thead><tbody>
+        ${rows.map(([a, pa, b, pb, k], i) => `<tr><td><b>${a}</b></td><td>${pa}</td><td><b>${b}</b></td><td>${k === "média" ? `<input id="ed-adj" value="${esc(E.adj)}" style="width:96px;padding:6px 8px">` : pb}</td><td><span class="tag" style="background:${tag[k][0]};color:${tag[k][1]}">${tag[k][2]}</span></td><td>${k === "nova" || k === "removida" ? '<span class="muted small">—</span>' : `<button class="check" data-act="ed-ok" data-v="${i}"><span class="box ${ok(i) ? "on" : ""}">${ok(i) ? "✓" : ""}</span></button>`}</td></tr>`).join("")}</tbody></table></div>
+        <span class="muted small">Exemplo com 6 linhas. A IA ligou as unidades pelo sumário e as páginas pelo texto de cada página.</span></section>
+      <div class="split"><section class="card col"><h2 style="font-size:22px">Quem migra agora</h2>
+        ${Object.keys(E.mig).map((n) => `<div class="row" style="justify-content:space-between"><b>${n}</b><span class="row" style="gap:6px"><button class="chip ${E.mig[n] === "agora" ? "on" : ""}" data-act="ed-mig" data-v="${n}|agora">Migrar agora</button><button class="chip ${E.mig[n] === "depois" ? "on" : ""}" data-act="ed-mig" data-v="${n}|depois">Continuar na 2ª ed.</button></span></div>`).join("")}
+        <span class="muted small">Quem continuar na 2ª edição pode migrar depois, a qualquer momento. No Modo aula você vê as duas numerações: “p. 58 · na 2ª ed.: p. 54”.</span></section>
+      <section class="card col"><h2 style="font-size:22px">O que acontece com quem migra</h2>
+        <span class="small">✓ <b>Notas, palavras novas, dúvidas e dever</b> vão para as páginas novas.</span>
+        <span class="small">✓ <b>Desenhos e marca-texto</b> migram nas páginas de layout igual. Nas outras, ficam como referência da edição anterior.</span>
+        <span class="small">✓ <b>Progresso por unidade</b> segue pela ligação Unit 6 → Unit 7.</span>
+        <span class="small">• <b>Diário de aulas</b> não muda: as aulas antigas continuam dizendo “2ª ed.”.</span>
+        <span class="small">• <b>Atividades e banco de frases</b> não são afetados.</span></section></div>
+      <div class="row"><button class="b b-green" data-act="ed-apply">Aplicar atualização</button><button class="b b-white" data-act="ed-reset">Voltar</button></div>`);
+  },
   livros() {
     const b = BOOKS.find((x) => x.id === S.book);
     const applied = b.id === "l3" ? 6 : b.id === "l2" ? 8 : b.id === "l4" ? 2 : 0;
@@ -529,8 +638,8 @@ Unit 2 – Career moves – Present Perfect vs Simple Past – job interviews
 Unit 3 – …</textarea></label>
         <div class="row"><button class="b b-violet" data-act="parse-book">${icon.spark} Organizar com IA</button><span class="muted small">A IA separa cada unidade em tema, gramática e vocabulário. Você confere antes de salvar.</span></div>
         ${S.parsed ? `<div class="scroll"><table style="min-width:520px"><thead><tr><th>Unit</th><th>Tema</th><th>Gramática</th><th>Vocabulário</th></tr></thead><tbody><tr><td>1</td><td>First impressions</td><td>Present tenses · revisão</td><td>personality adjectives</td></tr><tr><td>2</td><td>Career moves</td><td>Present Perfect × Simple Past</td><td>job interviews</td></tr></tbody></table></div><button class="b b-green" data-act="save-book" style="align-self:flex-start">Salvar livro</button>` : ""}</section>` : ""}
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${BOOKS.map((x) => `<button data-act="pick-book" data-v="${x.id}" class="card col" style="text-align:left;gap:6px;color:var(--ink);border:3px solid ${S.book === x.id ? "var(--blue)" : "var(--line)"}"><span class="row" style="justify-content:space-between"><b style="font:800 22px 'Baloo 2'">${x.name}</b><span class="tag" style="background:var(--sun);color:var(--ink)">${x.level}</span></span><span class="muted small">${x.units} unidades</span><span class="small" style="font-weight:700">${x.uses.join(" · ")}</span></button>`).join("")}</div>
-      <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">${b.name} · ${b.level} · unidades</h2><span class="muted small">${b.id === "l3" ? "exemplo completo das 8 primeiras unidades" : "abra o Livro 3 para ver o exemplo completo"}</span></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${BOOKS.map((x) => `<button data-act="pick-book" data-v="${x.id}" class="card col" style="text-align:left;gap:6px;color:var(--ink);border:3px solid ${S.book === x.id ? "var(--blue)" : "var(--line)"}"><span class="row" style="justify-content:space-between"><b style="font:800 22px 'Baloo 2'">${x.name}</b><span class="tag" style="background:var(--sun);color:var(--ink)">${x.level}</span></span><span class="muted small">${x.units} unidades${x.id === "l3" ? (S.ed3 ? " · 3ª ed. (2ª ainda em uso)" : " · 2ª ed.") : ""}</span><span class="small" style="font-weight:700">${x.uses.join(" · ")}</span></button>`).join("")}</div>
+      <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">${b.name} · ${b.level} · unidades</h2>${b.id === "l3" ? `<a class="b b-white" href="#prof-edicao" data-act="ed-reset" style="min-height:42px;font-size:15px">+ Nova edição</a>` : ""}<span class="muted small">${b.id === "l3" ? "exemplo completo das 8 primeiras unidades" : "abra o Livro 3 para ver o exemplo completo"}</span></div>
         ${b.id === "l3" ? `<div class="scroll"><table style="min-width:760px"><thead><tr><th>Unit</th><th>Tema</th><th>Gramática</th><th>Vocabulário</th><th>Status</th><th></th></tr></thead><tbody>
         ${UNITS3.map(([t, g, , , v], i) => `<tr><td><b>${i + 1}</b></td><td><b>${t}</b></td><td>${g}</td><td class="muted small">${v}</td><td>${i < applied - 1 ? '<span class="tag" style="background:#E3F8EF;color:#126B4D">aplicada</span>' : i === applied - 1 ? '<span class="tag" style="background:var(--sun);color:var(--ink)">atual</span>' : '<span class="tag" style="background:#F4F7FF;color:var(--soft)">próxima</span>'}</td><td><a href="#prof-atividade" data-act="unit-ativ" data-v="${i}" class="chip" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap">Criar atividade</a></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="margin:0">Este livro está em uso por: ${b.uses.join(", ")}. Unidade mais avançada aplicada: ${applied || "nenhuma"}.</p>`}
         <p class="muted small" style="margin:0">O Falaê guarda só o sumário (temas, gramática e vocabulário). As frases das atividades são criadas pela IA ou por você, sem copiar o conteúdo do livro.</p></section>`);
@@ -656,7 +765,7 @@ const inicio = () => `<div class="start"><div class="start-in">
 const routes = {
   "": inicio,
   "aluno-entrar": A.entrar, "aluno-inicio": A.inicio, "aluno-atividade": A.atividade, "aluno-resultado": A.resultado, "aluno-historico": A.historico, "aluno-prova": A.prova,
-  "prof-login": P.login, "prof-painel": P.painel, "prof-grupos": P.grupos, "prof-novogrupo": P.novogrupo, "prof-turma": P.turma, "prof-aluno": P.aluno, "prof-livros": P.livros, "prof-aula": P.aula, "prof-atividade": P.atividade, "prof-prova": P.prova, "prof-boletim": P.boletim
+  "prof-login": P.login, "prof-painel": P.painel, "prof-grupos": P.grupos, "prof-novogrupo": P.novogrupo, "prof-turma": P.turma, "prof-aluno": P.aluno, "prof-livros": P.livros, "prof-aula": P.aula, "prof-agenda": P.agenda, "prof-edicao": P.edicao, "prof-atividade": P.atividade, "prof-prova": P.prova, "prof-boletim": P.boletim
 };
 const route = () => location.hash.slice(1);
 function render(keepScroll) {
@@ -744,6 +853,28 @@ document.addEventListener("click", (e) => {
     case "aula-save": { const A_ = S.aula, pages = Object.keys(A_.seen).sort(); const n = Object.keys(A_.strokes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.strokes[k].length, 0) + Object.keys(A_.notes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.notes[k].length, 0);
       (S.diario[A_.who] ||= []).unshift({ d: "16/12 · 18:00", unit: "Unit 6 · Work life", pages: pages[0] + (pages.length > 1 ? "–" + pages[pages.length - 1] : ""), vocab: [...A_.vocab], doubt: A_.doubts.join("; "), hw: A_.hw, notes: n, isNew: true });
       toast("Aula salva no diário · resumo enviado"); if (PEOPLE[A_.who]) { S.profAluno = A_.who; location.hash = "prof-aluno"; } else location.hash = "prof-turma"; S.aula = null; return; }
+    case "ag-week": S.ag.week = +v; S.ag.sel = null; return re();
+    case "ag-sel": S.ag.sel = v; S.ag.cancelOpen = false; S.ag.remOpen = false; return re();
+    case "ag-pres": { const [n, k] = v.split("|"); (S.ag.pres[S.ag.sel] ||= {})[n] = k; return re(); }
+    case "ag-cancel-open": S.ag.cancelOpen = !S.ag.cancelOpen; S.ag.remOpen = false; return re();
+    case "ag-rem-open": S.ag.remOpen = !S.ag.remOpen; S.ag.cancelOpen = false; return re();
+    case "ag-cancel": S.ag.st[S.ag.sel] = { st: "cancelada", note: v }; S.ag.cancelOpen = false; toast("Aula cancelada · alunos avisados"); return re();
+    case "ag-rem": { const c = classesOf(S.ag.week).find((x) => x.id === S.ag.sel); const [dd, rest] = v.split(" · "); const date = +dd.split(" ")[1].split("/")[0]; const d = DOW.indexOf(dd.split(" ")[0]);
+      if (c.st !== "falta-avisada") S.ag.st[c.id] = { st: "cancelada", note: "Remarcada para " + v };
+      S.ag.extra.push({ id: "rep-" + Date.now(), w: S.ag.week, d, date, st: "reposicao", note: "Reposição de " + DOW[c.d] + " " + c.date + "/12", sl: { ...c.sl, h: rest } }); toast("Reposição marcada · aguardando confirmação do aluno"); return re(); }
+    case "ag-restore": delete S.ag.st[S.ag.sel]; return re();
+    case "ag-block-open": S.ag.blockOpen = !S.ag.blockOpen; return re();
+    case "ag-block": S.ag.block = true; S.ag.blockOpen = false; S.ag.week = 1; toast("Período bloqueado · alunos avisados"); return re();
+    case "ag-rule": S.ag.rules[v] = !S.ag.rules[v]; return re();
+    case "falta-open": S.falta.open = !S.falta.open; return re();
+    case "falta-reason": S.falta.reason = v; return re();
+    case "falta-send": S.falta.sent = true; toast("Professora avisada"); return re();
+    case "falta-undo": S.falta = { open: false, reason: null, sent: false }; return re();
+    case "ed-reset": S.ed.step = 0; if (location.hash === "#prof-edicao") re(); return;
+    case "ed-compare": S.ed.step = 1; return re();
+    case "ed-ok": S.ed.ok[v] = S.ed.ok[v] === false; return re();
+    case "ed-mig": { const [n, k] = v.split("|"); S.ed.mig[n] = k; return re(); }
+    case "ed-apply": S.ed3 = true; S.ed.step = 0; toast("3ª edição aplicada · " + Object.values(S.ed.mig).filter((x) => x === "agora").length + " migrado(s) agora"); location.hash = "prof-livros"; return;
     case "toast": return toast(v);
   }
 });
@@ -755,6 +886,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   if (e.target.id === "in-hw" && S.aula) S.aula.hw = e.target.value.slice(0, 120);
   if (e.target.id === "pv-min") { S.provaCfg.custom = Math.min(180, Math.max(5, +e.target.value || 30)); S.prova.end = null; render(true); }
+  if (e.target.id === "ed-adj") S.ed.adj = e.target.value.slice(0, 12);
   if (e.target.id === "at-unit") { UNIT_FOCUS(+e.target.value); render(true); }
 });
 render();
