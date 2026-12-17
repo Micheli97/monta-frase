@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F7F6;--ink:#16313A;--soft:#4F6670;--blue:#0B7A75;--blue2:#075C58;--sun:#FFB547;--coral:#D64535;--coral2:#A8301F;--green:#2E7D32;--mint:#5BB450;--violet:#7048E8;--line:#D6E3E1;--line2:#E8F0EE;--orange:#F08C2B;--cta:#8A3A72;--cta2:#6A2A57}
+:root{--bg:#F4F6FB;--ink:#0F1B2D;--soft:#4B5872;--blue:#0F1B2D;--blue2:#050B14;--sun:#B49CFF;--coral:#C92A2A;--coral2:#9E1F1F;--green:#1A7F52;--mint:#2FD39C;--violet:#7C5CF0;--line:#DCE1EC;--line2:#E9EDF5;--orange:#E8853A;--cta:#2FD39C;--cta2:#1A9E74}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#E9EEFB;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
@@ -17,9 +17,9 @@ button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 input,textarea,select{font:700 16px Nunito,sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);color:var(--ink);background:#fff;width:100%}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;border:0;font:800 17px "Baloo 2",sans-serif;text-decoration:none;text-align:center}
-.b-coral{background:var(--cta);color:#fff;box-shadow:0 5px 0 var(--cta2)}
+.b-coral{background:var(--cta);color:var(--ink);box-shadow:0 5px 0 var(--cta2)}
 .b-sun{background:var(--sun);color:var(--ink)}
-.b-green{background:var(--green);color:#fff;box-shadow:0 5px 0 #1F5A22}
+.b-green{background:var(--green);color:#fff;box-shadow:0 5px 0 #0F5C3A}
 .b-blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue2)}
 .b-violet{background:var(--violet);color:#fff;box-shadow:0 5px 0 #4B2DB8}
 .b-white{background:#fff;color:var(--ink);border:2px solid var(--line)}
@@ -29,7 +29,7 @@ input,textarea,select{font:700 16px Nunito,sans-serif;padding:11px 14px;border-r
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 15px Nunito,sans-serif}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.dark.on{background:var(--ink);border-color:var(--ink)}
-.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#DDF1EF;color:var(--blue2)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E6F9F1;color:var(--blue2)}
 .muted{color:var(--soft);font-weight:700}
 .small{font-size:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -61,7 +61,7 @@ input,textarea,select{font:700 16px Nunito,sans-serif;padding:11px 14px;border-r
 /* professor */
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100dvh - 32px);background:var(--bg)}
 .side{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
-.side a{color:#B9D1CE;text-decoration:none;font-weight:800;padding:11px 14px;border-radius:14px}
+.side a{color:#C9D0DE;text-decoration:none;font-weight:800;padding:11px 14px;border-radius:14px}
 .side a.on{background:var(--sun);color:var(--ink)}
 .side .logo{padding:0 8px 16px;font-size:17px;white-space:nowrap}
 .main{padding:30px;display:flex;flex-direction:column;gap:20px;max-width:1180px}
@@ -72,9 +72,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;color:var(--soft);font-size:13px;padding:8px}
 td{padding:10px 8px;border-top:2px solid var(--line2)}
 .check{min-height:44px;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:700 15px Nunito,sans-serif;color:var(--ink);text-align:left}
-.box{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:800;border:2px solid #C3D6D3;flex:none}
+.box{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:800;border:2px solid #C9D0DE;flex:none}
 .box.on{background:var(--green);border-color:var(--green);color:#fff}
-.sw{width:48px;height:28px;border-radius:999px;padding:3px;display:flex;background:#C3D6D3;flex:none}.sw i{width:22px;height:22px;border-radius:50%;background:#fff}
+.sw{width:48px;height:28px;border-radius:999px;padding:3px;display:flex;background:#C9D0DE;flex:none}.sw i{width:22px;height:22px;border-radius:50%;background:#fff}
 .sw.on{background:var(--green);justify-content:flex-end}
 .av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:800 13px "Baloo 2";background:var(--sun);color:var(--ink);flex:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.2)}
@@ -84,17 +84,17 @@ td{padding:10px 8px;border-top:2px solid var(--line2)}
 .aula{display:grid;grid-template-columns:96px minmax(0,1fr) 320px;gap:16px;align-items:start}
 .thumbs{display:flex;flex-direction:column;gap:8px}
 .thumbs button{border:3px solid var(--line);border-radius:8px;background:#fff;aspect-ratio:3/4;font:800 15px "Baloo 2";color:var(--ink);min-height:44px}
-.thumbs button.on{border-color:var(--blue);background:#DDF1EF}
+.thumbs button.on{border-color:var(--blue);background:#E6F9F1}
 .thumbs button.seen:not(.on){border-color:#B9DFA9}
 .pagebox{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:3/4;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(30,34,72,.15);overflow:hidden;container-type:inline-size}
 .pg{position:absolute;inset:0;padding:6cqw 7cqw;font-size:2.6cqw;color:#2b2f45;display:flex;flex-direction:column;gap:2.4cqw;user-select:none}
-.pg h4{margin:0;font:800 5.2cqw/1.1 "Baloo 2"}.pg .pill{align-self:flex-start;background:#16313A;color:#fff;border-radius:99px;padding:.6cqw 2cqw;font-weight:800;font-size:2.2cqw}
+.pg h4{margin:0;font:800 5.2cqw/1.1 "Baloo 2"}.pg .pill{align-self:flex-start;background:#0F1B2D;color:#fff;border-radius:99px;padding:.6cqw 2cqw;font-weight:800;font-size:2.2cqw}
 .pg .ln{height:1.4cqw;border-radius:2px;background:#E4E7F2}
-.pg .bx{border:.4cqw solid #D6E3E1;border-radius:1.4cqw;padding:2cqw 2.4cqw}
+.pg .bx{border:.4cqw solid #DCE1EC;border-radius:1.4cqw;padding:2cqw 2.4cqw}
 .pagebox svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .pagebox.note-mode svg{cursor:copy}
 .note{position:absolute;width:30cqw;background:#FFF3B0;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15);padding:1cqw 1.4cqw;z-index:3}
-.note.gen{background:#DDF1EF}
+.note.gen{background:#E6F9F1}
 .note b{display:block;font-size:2cqw;color:#7A4E00}.note.gen b{color:var(--blue2)}
 .note textarea{width:100%;border:0;background:transparent;padding:0;font:700 2.5cqw/1.3 Nunito;resize:none;min-height:9cqw;border-radius:0}
 .tool{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 14px Nunito;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
@@ -131,7 +131,7 @@ td{padding:10px 8px;border-top:2px solid var(--line2)}
 <script>
 {
 const $ = (s) => document.querySelector(s);
-const MARK = (z = 34) => `<svg width="${z}" height="${z}" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><path d="M10 3h20a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H17l-8 6v-6.4A8 8 0 0 1 2 23V11a8 8 0 0 1 8-8z" fill="#FFB547"/><text x="20" y="25" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="21" fill="#16313A">ê</text><circle cx="34" cy="6" r="4.5" fill="#0B7A75" stroke="#fff" stroke-width="1.5"/></svg>`;
+const MARK = (z = 34) => `<svg width="${z}" height="${z}" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><path d="M10 3h20a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H17l-8 6v-6.4A8 8 0 0 1 2 23V11a8 8 0 0 1 8-8z" fill="#B49CFF"/><text x="20" y="25" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="21" fill="#0F1B2D">ê</text><circle cx="34" cy="6" r="4.5" fill="#2FD39C" stroke="#fff" stroke-width="1.5"/></svg>`;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const icon = {
@@ -183,7 +183,7 @@ Object.assign(PEOPLE, {
   "Marcos Lima": { g: "Individual · inglês para viagem", ini: "M", goal: "Viagem de férias para os EUA", area: "Comércio · lojista", k: "", likes: ["futebol"], terms: [], life: { st: "desistiu", date: "15/09", reason: "Falta de tempo · abriu uma segunda loja", log: [{ d: "04/08", t: "Entrou · Seg 20h · Livro 2" }, { d: "15/09", t: "Desistiu · falta de tempo" }] }, diary: [{ d: "08/09 · 20:00", unit: "Unit 3 · Livro 2", pages: "22–25", vocab: ["stayed", "cooked"], doubt: "Pronúncia do -ed", hw: "Ex. 2, p. 25", notes: 3 }] }
 });
 for (const n of ["Ana Souza", "Lucas Ferreira", "Camila Rocha", "Rafael Dias", "Diego Lima"]) PEOPLE[n].life = { st: "ativo", log: [{ d: n === "Lucas Ferreira" ? "03/11" : "10/08", t: "Entrou · " + (PEOPLE[n].g.includes("Conversação") ? "grupo Conversação B1" : "aulas individuais") + " · Livro 3" }] };
-const LIFE = { ativo: ["Ativo", "#E8F5E1", "#2E6B1F"], pausado: ["Pausado", "#FFF1D6", "#7A4E00"], concluido: ["Concluiu", "#DDF1EF", "#075C58"], desistiu: ["Desistiu", "#FFECE8", "#8F2A1C"] };
+const LIFE = { ativo: ["Ativo", "#E8F5E1", "#2E6B1F"], pausado: ["Pausado", "#FFF1D6", "#7A4E00"], concluido: ["Concluiu", "#E6F9F1", "#050B14"], desistiu: ["Desistiu", "#FFECE8", "#8F2A1C"] };
 const lifeOf = (n) => (PEOPLE[n] && PEOPLE[n].life) || { st: "ativo", log: [] };
 const PAGES = {
   54: ["A. Vocabulary · At work", "vocab"], 55: ["B. Grammar · have / has", "gram"], 56: ["C. Speaking · Your job", "speak"], 57: ["D. Practice", "prac"]
@@ -264,8 +264,8 @@ const A = {
     return `<div class="phone">
       <div style="background:var(--blue);color:#fff;padding:24px 24px 60px;border-radius:0 0 40px 40px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
         <div class="row" style="align-self:flex-start"><span class="logo">${MARK()}Falaê</span><span class="tag" style="background:var(--sun);color:var(--ink)">Student</span></div>
-        <svg width="120" height="96" viewBox="0 0 132 104" aria-hidden="true" style="margin-top:6px"><path d="M16 10h100a12 12 0 0 1 12 12v46a12 12 0 0 1-12 12H58l-22 18v-18H16A12 12 0 0 1 4 68V22a12 12 0 0 1 12-12z" fill="#FFB547"/><circle cx="48" cy="42" r="7" fill="#16313A"/><circle cx="84" cy="42" r="7" fill="#16313A"/><path d="M52 58q14 12 28 0" stroke="#16313A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-        <h1 style="font-size:32px">Bora praticar?</h1><p style="margin:0;color:#D8EFEC">Seu inglês da aula, no seu ritmo.</p>
+        <svg width="120" height="96" viewBox="0 0 132 104" aria-hidden="true" style="margin-top:6px"><path d="M16 10h100a12 12 0 0 1 12 12v46a12 12 0 0 1-12 12H58l-22 18v-18H16A12 12 0 0 1 4 68V22a12 12 0 0 1 12-12z" fill="#B49CFF"/><circle cx="48" cy="42" r="7" fill="#0F1B2D"/><circle cx="84" cy="42" r="7" fill="#0F1B2D"/><path d="M52 58q14 12 28 0" stroke="#0F1B2D" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <h1 style="font-size:32px">Bora praticar?</h1><p style="margin:0;color:#D3F5E8">Seu inglês da aula, no seu ritmo.</p>
       </div>
       <form class="card col" style="margin:-40px 18px 0;box-shadow:0 10px 30px rgba(30,34,72,.12)" data-submit="entrar">
         <button type="button" class="b b-white" data-act="aluno-google">Continuar com Google</button>
@@ -287,7 +287,7 @@ const A = {
       <div class="row" style="justify-content:space-between"><h2 style="font-size:21px">Para fazer</h2><span class="muted small">2 pendentes</span></div>
       <div style="background:var(--blue);color:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 var(--blue2)">
         <div class="row" style="gap:6px"><span class="tag" style="background:#fff">Unit 6</span><span class="tag" style="background:var(--sun);color:var(--ink)">have / has</span></div>
-        <h3 style="font-size:22px">Rotina no trabalho</h3><div class="small" style="color:#D8EFEC;font-weight:600">2 questões nesta demonstração · entrega sex, 19/12 · Prof. Marina</div>
+        <h3 style="font-size:22px">Rotina no trabalho</h3><div class="small" style="color:#D3F5E8;font-weight:600">2 questões nesta demonstração · entrega sex, 19/12 · Prof. Marina</div>
         <a class="b b-sun" href="#aluno-atividade" style="align-self:flex-start">Começar</a></div>
       <a href="#aluno-prova" class="card row" style="text-decoration:none;color:var(--ink);padding:14px 16px;border:2px solid var(--line);flex-wrap:nowrap">
         <span style="width:46px;height:46px;border-radius:14px;background:#FFF1D6;display:grid;place-items:center;color:#7A4E00;flex:none">${icon.exam}</span>
@@ -311,7 +311,7 @@ const A = {
       return `<div class="phone"><div class="ph-body">${top}
         <div class="row" style="gap:6px"><span class="tag">Complete a frase</span><span class="tag" style="background:#fff;color:var(--soft)">Unit 6 · have / has</span></div>
         <div class="card col" style="align-items:center;text-align:center">
-          <svg width="170" height="104" viewBox="0 0 170 104" role="img" aria-label="Agenda com uma reunião às 15h"><rect x="20" y="14" width="96" height="82" rx="12" fill="#DDF1EF"/><rect x="20" y="14" width="96" height="22" rx="12" fill="#0B7A75"/><rect x="38" y="6" width="6" height="16" rx="3" fill="#16313A"/><rect x="92" y="6" width="6" height="16" rx="3" fill="#16313A"/><rect x="32" y="46" width="72" height="14" rx="5" fill="#FFB547"/><rect x="32" y="66" width="48" height="10" rx="4" fill="#C3D6D3"/><circle cx="132" cy="66" r="28" fill="#fff" stroke="#16313A" stroke-width="5"/><path d="M132 50v16l-10 8" stroke="#D64535" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+          <svg width="170" height="104" viewBox="0 0 170 104" role="img" aria-label="Agenda com uma reunião às 15h"><rect x="20" y="14" width="96" height="82" rx="12" fill="#E6F9F1"/><rect x="20" y="14" width="96" height="22" rx="12" fill="#0F1B2D"/><rect x="38" y="6" width="6" height="16" rx="3" fill="#0F1B2D"/><rect x="92" y="6" width="6" height="16" rx="3" fill="#0F1B2D"/><rect x="32" y="46" width="72" height="14" rx="5" fill="#B49CFF"/><rect x="32" y="66" width="48" height="10" rx="4" fill="#C9D0DE"/><circle cx="132" cy="66" r="28" fill="#fff" stroke="#0F1B2D" stroke-width="5"/><path d="M132 50v16l-10 8" stroke="#C92A2A" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
           <p style="margin:0;font:800 27px/1.15 'Baloo 2'">My manager <span style="border-bottom:4px ${p ? "solid var(--mint);color:#2A5A1C" : "dashed var(--blue);color:var(--blue)"}">${p ? "has" : "___"}</span> a meeting at 3 p.m.</p>
           <p class="muted small" style="margin:0">Meu gestor tem uma reunião às 15h.</p></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${["have", "has"].map((o) => `<button class="opt ${cls(o)}" data-act="a1" data-v="${o}" ${p ? "disabled" : ""}>${o}</button>`).join("")}</div>
@@ -325,8 +325,8 @@ const A = {
     return `<div class="phone"><div class="ph-body">${top}
       <div class="row" style="gap:6px"><span class="tag">Monte a frase</span><span class="tag" style="background:#fff;color:var(--soft)">Unit 6 · have / has</span></div>
       <div style="background:var(--ink);color:#fff;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center">
-        <svg width="66" height="56" viewBox="0 0 66 56" aria-hidden="true"><rect x="6" y="16" width="54" height="36" rx="8" fill="#C98B4A"/><path d="M24 16v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6" stroke="#9A6532" stroke-width="5" fill="none"/><rect x="6" y="28" width="54" height="5" fill="#9A6532"/><rect x="29" y="26" width="8" height="10" rx="2" fill="#FFB547"/></svg>
-        <div><div class="small" style="color:#B9D1CE;font-weight:700">Monte em inglês:</div><div style="font:700 22px/1.15 'Baloo 2'">Ela tem um emprego novo.</div></div></div>
+        <svg width="66" height="56" viewBox="0 0 66 56" aria-hidden="true"><rect x="6" y="16" width="54" height="36" rx="8" fill="#C98B4A"/><path d="M24 16v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6" stroke="#9A6532" stroke-width="5" fill="none"/><rect x="6" y="28" width="54" height="5" fill="#9A6532"/><rect x="29" y="26" width="8" height="10" rx="2" fill="#B49CFF"/></svg>
+        <div><div class="small" style="color:#C9D0DE;font-weight:700">Monte em inglês:</div><div style="font:700 22px/1.15 'Baloo 2'">Ela tem um emprego novo.</div></div></div>
       <div class="slots" style="${ok === true ? "border:3px solid var(--mint);background:#E8F5E1" : ok === false ? "border:3px solid var(--coral)" : ""}">${st.picked.length ? st.picked.map((k) => `<button class="w" data-act="a2-out" data-v="${k.id}" ${ok !== null ? "disabled" : ""}>${k.t}</button>`).join("") : '<span class="muted small">Toque nas palavras abaixo</span>'}</div>
       ${ok === null ? `<div class="row" style="justify-content:center">${st.pool.map((k) => `<button class="w" data-act="a2-in" data-v="${k.id}">${k.t}</button>`).join("")}</div>
         <button class="b b-coral full" data-act="a2-check" ${st.picked.length ? "" : "disabled style='opacity:.5'"}>Verificar</button>`
@@ -370,9 +370,9 @@ const A = {
         <h1 style="font-size:32px">Revisão entregue!</h1><p class="muted" style="margin:0">Você respondeu ${Object.keys(P.ans).length} de ${QS.length} questões. A nota aparece quando a professora liberar a correção, e você recebe uma notificação.</p>
         <a class="b b-blue" href="#aluno-inicio" data-act="prova-reset">Voltar ao início</a></div>${tabbar("prova")}</div>`;
     const q = QS[P.q], cfg = S.provaCfg, timed = cfg.time !== "Sem tempo";
-    const dots = QS.map((_, i) => `<button data-act="prova-go" data-v="${i}" aria-label="Questão ${i + 1}" style="width:30px;height:30px;border-radius:9px;border:0;font:800 13px Nunito;background:${i === P.q ? "var(--sun)" : P.flag[i] ? "var(--orange)" : P.ans[i] !== undefined ? "#6FBFB9" : "rgba(255,255,255,.18)"};color:${i === P.q || P.ans[i] !== undefined || P.flag[i] ? "var(--ink)" : "#fff"}">${i + 1}</button>`).join("");
+    const dots = QS.map((_, i) => `<button data-act="prova-go" data-v="${i}" aria-label="Questão ${i + 1}" style="width:30px;height:30px;border-radius:9px;border:0;font:800 13px Nunito;background:${i === P.q ? "var(--sun)" : P.flag[i] ? "var(--orange)" : P.ans[i] !== undefined ? "#7FE3BF" : "rgba(255,255,255,.18)"};color:${i === P.q || P.ans[i] !== undefined || P.flag[i] ? "var(--ink)" : "#fff"}">${i + 1}</button>`).join("");
     let body = "";
-    if (q.kind === "choice") body = `<div style="display:grid;grid-template-columns:repeat(${q.opts.length > 2 ? 1 : 2},minmax(0,1fr));gap:10px">${q.opts.map((o, i) => `<button class="opt" data-act="prova-ans" data-v="${i}" style="${P.ans[P.q] === i ? "border-color:var(--blue);background:#DDF1EF;box-shadow:0 5px 0 var(--blue)" : ""};font-size:${q.opts.length > 2 ? 18 : 24}px;min-height:56px">${o}</button>`).join("")}</div>`;
+    if (q.kind === "choice") body = `<div style="display:grid;grid-template-columns:repeat(${q.opts.length > 2 ? 1 : 2},minmax(0,1fr));gap:10px">${q.opts.map((o, i) => `<button class="opt" data-act="prova-ans" data-v="${i}" style="${P.ans[P.q] === i ? "border-color:var(--blue);background:#E6F9F1;box-shadow:0 5px 0 var(--blue)" : ""};font-size:${q.opts.length > 2 ? 18 : 24}px;min-height:56px">${o}</button>`).join("")}</div>`;
     if (q.kind === "open") body = `<label class="col small" style="gap:6px;font-weight:800">Sua resposta<textarea id="open-ans" rows="4" style="font-size:18px;border-color:var(--blue)">${esc(P.ans[P.q] ?? "")}</textarea></label>`;
     if (q.kind === "build") {
       if (!P.words) P.words = shuffle(q.words.map((t, id) => ({ id, t })));
@@ -382,7 +382,7 @@ const A = {
     }
     return `<div class="phone">
       <div style="background:var(--ink);color:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
-        <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div style="font-size:12px;font-weight:800;color:#B9D1CE">CONVERSAÇÃO B1 · REVISÃO</div><div style="font:800 21px/1.1 'Baloo 2'">Livro 3 · Units 4 a 6</div></div>
+        <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div style="font-size:12px;font-weight:800;color:#C9D0DE">CONVERSAÇÃO B1 · REVISÃO</div><div style="font:800 21px/1.1 'Baloo 2'">Livro 3 · Units 4 a 6</div></div>
           ${timed ? `<div role="timer" id="timer" style="background:var(--sun);color:var(--ink);border-radius:14px;padding:6px 12px;font:800 20px 'Baloo 2'">--:--</div>` : `<div style="background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;font-weight:800;font-size:13px;text-align:center;line-height:1.2">Sem limite<br>de tempo</div>`}</div>
         <div class="row" style="gap:6px">${dots}</div></div>
       <div class="ph-body">
@@ -427,7 +427,7 @@ const P = {
     return `<div style="min-height:calc(100dvh - 32px);display:flex;flex-wrap:wrap;background:var(--bg)">
       <div style="flex:1 1 420px;background:var(--blue);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:28px">
         <div class="row"><span class="logo" style="font-size:24px">${MARK()}Falaê English</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">Teacher</span></div>
-        <div class="col" style="max-width:540px;gap:14px"><h1 style="font-size:clamp(34px,5vw,48px)">Suas aulas particulares, com prática entre um encontro e outro</h1><p style="margin:0;font-size:18px;color:#D8EFEC">Escolha a unidade do livro, gere atividades com IA, revise e envie para o grupo ou para um aluno. O histórico de cada um se monta sozinho.</p></div>
+        <div class="col" style="max-width:540px;gap:14px"><h1 style="font-size:clamp(34px,5vw,48px)">Suas aulas particulares, com prática entre um encontro e outro</h1><p style="margin:0;font-size:18px;color:#D3F5E8">Escolha a unidade do livro, gere atividades com IA, revise e envie para o grupo ou para um aluno. O histórico de cada um se monta sozinho.</p></div>
         <div class="row">${["She", "has", "a", "meeting."].map((w, i) => `<span style="background:${i === 1 ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:16px;padding:8px 16px;font:800 18px 'Baloo 2';transform:rotate(${[-3, 2, -1, 4][i]}deg);box-shadow:0 5px 0 ${["var(--sun)", "#D9902A", "var(--coral)", "var(--mint)"][i]}">${w}</span>`).join("")}</div></div>
       <div style="flex:1 1 420px;display:grid;place-items:center;padding:40px 20px">
         <form class="card col" style="width:100%;max-width:400px;padding:30px;box-shadow:0 12px 40px rgba(30,34,72,.1)" data-submit="prof-login">
@@ -471,7 +471,7 @@ const P = {
         <div class="row">${["Ativos", "Pausados", "Ex-alunos"].map((f) => `<button class="chip ${S.lifeF === f ? "on" : ""}" data-act="lifef" data-v="${f}">${f} · ${cnt(f)}</button>`).join("")}</div></div>`; })()}
       <div class="grid">${all.filter((g) => S.grupoF === "Todos" || g[0] === map[S.grupoF]).filter((g) => { const st = S._stOf(g); return S.lifeF === "Ativos" ? st === "ativo" : S.lifeF === "Pausados" ? st === "pausado" : ["concluido", "desistiu"].includes(st); }).map(([k, n, w, p, c, b, x, l, who]) => `<a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="card col" style="text-decoration:none;color:var(--ink);border:2px solid var(--line);gap:10px">
         <div class="row" style="justify-content:space-between"><span class="row" style="gap:6px"><span class="tag" style="background:${K[k][0]};color:${K[k][1]}">${k}</span>${k === "Individual" && lifeOf(n).st !== "ativo" ? `<span class="tag" style="background:${LIFE[lifeOf(n).st][1]};color:${LIFE[lifeOf(n).st][2]}">${LIFE[lifeOf(n).st][0]}</span>` : ""}</span><span class="muted small">${w}</span></div><b style="font:800 22px/1.1 'Baloo 2'">${n}</b>
-        <div class="row" style="gap:8px"><span style="display:flex">${[...p].map((i, j) => `<span class="av" style="margin-left:${j ? -8 : 0}px;border:2px solid #fff;background:${["#FFB547", "#BFE9DA", "#D9CCFF", "#FFD0C7"][j % 4]}">${i}</span>`).join("")}</span><span class="muted small">${c}</span></div>
+        <div class="row" style="gap:8px"><span style="display:flex">${[...p].map((i, j) => `<span class="av" style="margin-left:${j ? -8 : 0}px;border:2px solid #fff;background:${["#B49CFF", "#BFE9DA", "#D9CCFF", "#FFD0C7"][j % 4]}">${i}</span>`).join("")}</span><span class="muted small">${c}</span></div>
         <span class="row small" style="gap:6px;font-weight:800;color:var(--blue2)">${icon.book}${b}</span>
         <div class="small" style="font-weight:700;border-top:2px solid var(--line2);padding-top:10px">${x}</div></a>`).join("")}</div>`);
   },
@@ -485,7 +485,7 @@ const P = {
     const inp = (id, l, v, ph, t) => `<label class="col small" style="gap:6px;font-weight:800">${l}<input id="${id}" ${t ? `type="${t}"` : ""} value="${esc(v || "")}" placeholder="${esc(ph || "")}"></label>`;
     return shell("prof-grupos", `
       <div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Cadastrar</h1></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:760px">${kinds.map(([k, d]) => `<button data-act="ng-kind" data-v="${k}" style="min-height:72px;text-align:left;padding:12px;border-radius:18px;color:var(--ink);border:3px solid ${G.kind === k ? "var(--blue)" : "var(--line2)"};background:${G.kind === k ? "#DDF1EF" : "#fff"}"><b style="font:800 18px 'Baloo 2'">${k}</b><br><span class="small">${d}</span></button>`).join("")}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:760px">${kinds.map(([k, d]) => `<button data-act="ng-kind" data-v="${k}" style="min-height:72px;text-align:left;padding:12px;border-radius:18px;color:var(--ink);border:3px solid ${G.kind === k ? "var(--blue)" : "var(--line2)"};background:${G.kind === k ? "#E6F9F1" : "#fff"}"><b style="font:800 18px 'Baloo 2'">${k}</b><br><span class="small">${d}</span></button>`).join("")}</div>
       <div class="split"><section class="card col" style="flex:1.2 1 420px;gap:14px">
         ${student ? `<h2 style="font-size:22px">Dados do aluno</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">${inp("ng-name", "Nome", G.name, "ex.: Mariana Costa")}${inp("ng-email", "E-mail", G.email, "mariana@email.com", "email")}${inp("ng-whats", "WhatsApp", G.whats, "(85) 9 9999-9999", "tel")}
@@ -506,7 +506,7 @@ const P = {
           ${Object.keys(byDay).map((d) => `<div class="row" style="gap:6px;align-items:center"><b class="small" style="min-width:34px">${DOW[d]}</b>${byDay[d].map((h) => { const k = d + "|" + h; return `<button class="chip ${G.slots[k] ? "on" : ""}" style="min-height:36px;padding:0 10px;font-size:13px" data-act="ng-slot" data-v="${k}">${h}h</button>`; }).join("")}</div>`).join("")}
           <div class="small"><b>Escolhidos:</b> ${chosen.length ? chosen.map((k) => { const [d, h] = k.split("|"); return DOW[d] + " " + h + ":00"; }).join(" · ") : "nenhum"}</div></div>`}
         <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Convite</h2>
-          <span class="small" style="color:#B9D1CE">${student ? "O aluno recebe o link pelo WhatsApp ou e-mail, cria a conta com Google ou e-mail e já vê os horários, o livro e as regras de falta." : "Depois de criar o grupo, você adiciona os alunos ou manda o link do grupo."}</span>
+          <span class="small" style="color:#C9D0DE">${student ? "O aluno recebe o link pelo WhatsApp ou e-mail, cria a conta com Google ou e-mail e já vê os horários, o livro e as regras de falta." : "Depois de criar o grupo, você adiciona os alunos ou manda o link do grupo."}</span>
           <div class="row"><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">falae.app/c/novo-convite</span></div></div>
         <button class="b b-coral" data-act="ng-create">${G.kind === "Grupo" ? "Criar grupo" : "Cadastrar aluno e enviar convite"}</button></section></div>`);
   },
@@ -517,12 +517,12 @@ const P = {
     return shell("prof-grupos", `
       <div class="row" style="justify-content:space-between;align-items:flex-end"><div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Conversação B1</h1><div class="muted">Grupo · 4 alunos · Seg e qua 19h · online · média 81%</div></div>
         <div class="row" style="background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:10px 14px"><div><div class="muted" style="font-size:12px">Link de convite</div><b style="color:var(--blue2)">falae.app/g/conversacao-b1</b></div><button class="chip" data-act="toast" data-v="Link copiado">Copiar</button></div></div>
-      <section class="card row" style="gap:16px"><span style="width:52px;height:52px;border-radius:16px;background:#DDF1EF;color:var(--blue2);display:grid;place-items:center">${icon.book}</span>
+      <section class="card row" style="gap:16px"><span style="width:52px;height:52px;border-radius:16px;background:#E6F9F1;color:var(--blue2);display:grid;place-items:center">${icon.book}</span>
         <div style="flex:1 1 260px"><b style="font:800 20px 'Baloo 2'">Livro 3 · B1 · Unit 6 — Work life</b><div class="bar" style="margin:6px 0"><i style="width:50%;background:var(--blue)"></i></div><span class="muted small">6 de 12 unidades · próxima: Unit 7 · Present Perfect</span></div>
         <a class="b b-white" href="#prof-livros">Ver livro</a><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="Conversação B1">Iniciar aula</a><button class="b b-sun" data-act="toast" data-v="O grupo passaria para a Unit 7 e as atividades sugeridas mudariam">Avançar para Unit 7</button></section>
       <div class="split"><section class="card col" style="flex:2 1 520px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Alunos</h2><span class="row small" style="gap:10px;font-weight:800">${["Present", "Past", "Past Cont.", "Pres. Perfect"].map((t, i) => `<span class="row" style="gap:4px"><i style="width:10px;height:10px;border-radius:3px;background:${C[i]}"></i>${t}</span>`).join("")}</span></div>
         <div class="scroll"><table style="min-width:580px"><thead><tr><th>Aluno</th><th>Feitas</th><th>Média</th><th>Domínio por tempo</th><th>Última</th></tr></thead><tbody>
-        ${rows.map(([n, d, m, v, s]) => `<tr><td>${alunoLink(n, `<span class="av" style="background:#DDF1EF">${n[0]}</span>${n}`, "display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800")}</td><td>${d}</td><td><b>${m}</b></td><td><span style="display:flex;gap:4px;align-items:flex-end;height:30px">${v.map((x, i) => `<i style="width:14px;border-radius:4px;height:${Math.max(x * 0.3, 4)}px;background:${x ? C[i] : "var(--line2)"}"></i>`).join("")}</span></td><td><span class="tag" style="${s.includes("atrasada") ? "background:#FFECE8;color:#8F2A1C" : "background:#E8F5E1;color:#2E6B1F"}">${s}</span></td></tr>`).join("")}</tbody></table></div></section>
+        ${rows.map(([n, d, m, v, s]) => `<tr><td>${alunoLink(n, `<span class="av" style="background:#E6F9F1">${n[0]}</span>${n}`, "display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800")}</td><td>${d}</td><td><b>${m}</b></td><td><span style="display:flex;gap:4px;align-items:flex-end;height:30px">${v.map((x, i) => `<i style="width:14px;border-radius:4px;height:${Math.max(x * 0.3, 4)}px;background:${x ? C[i] : "var(--line2)"}"></i>`).join("")}</span></td><td><span class="tag" style="${s.includes("atrasada") ? "background:#FFECE8;color:#8F2A1C" : "background:#E8F5E1;color:#2E6B1F"}">${s}</span></td></tr>`).join("")}</tbody></table></div></section>
       <section class="card col" style="flex:1 1 280px"><h2 style="font-size:22px">Conteúdos aplicados</h2>${ap.map(([d, n, m, c]) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><i style="width:14px;height:14px;border-radius:50%;margin-top:4px;background:${c};flex:none"></i><span><span class="muted" style="font-size:12px">${d}</span><br><b>${n}</b><br><span class="muted small">${m}</span></span></div>`).join("")}
         <a class="b b-coral" href="#prof-atividade">+ Nova atividade</a><a class="b b-white" href="#prof-prova">+ Revisão das unidades</a></section></div>`);
   },
@@ -560,7 +560,7 @@ const P = {
     return shell("prof-grupos", `
       <a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a>
       <div class="card row" style="gap:18px;${L.st !== "ativo" ? "opacity:.92" : ""}"><span class="av" style="width:72px;height:72px;font-size:34px;${L.st !== "ativo" ? "filter:grayscale(1)" : ""}">${info.ini}</span><div style="flex:1 1 220px"><h1 style="font-size:36px">${esc(who)} <span class="tag" style="vertical-align:middle;background:${LT[1]};color:${LT[2]}">${LT[0]}</span></h1><div class="muted">${esc(info.g)} · Livro 3 · ${L.st === "ativo" ? "último acesso hoje, 14:20" : LT[0].toLowerCase() + " em " + esc(L.date)}</div></div>
-        <div class="row">${[["14", "atividades", "#DDF1EF"], ["82%", "média", "#E8F5E1"], ["6/12", "units do livro", "#FFF1D6"]].map(([v, l, b]) => `<div style="background:${b};border-radius:18px;padding:10px 16px;text-align:center"><b style="font:800 26px/1 'Baloo 2'">${v}</b><div style="font-size:12px;font-weight:800">${l}</div></div>`).join("")}</div></div>
+        <div class="row">${[["14", "atividades", "#E6F9F1"], ["82%", "média", "#E8F5E1"], ["6/12", "units do livro", "#FFF1D6"]].map(([v, l, b]) => `<div style="background:${b};border-radius:18px;padding:10px 16px;text-align:center"><b style="font:800 26px/1 'Baloo 2'">${v}</b><div style="font-size:12px;font-weight:800">${l}</div></div>`).join("")}</div></div>
       ${situ}
       ${info.area ? `<section class="card col" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Perfil e objetivo</h2><button class="chip" data-act="toast" data-v="Abriria o perfil para editar objetivo, área e interesses">Editar</button></div>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
@@ -576,14 +576,14 @@ const P = {
             ${e.vocab.length ? `<span class="row" style="gap:6px">${e.vocab.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</span>` : ""}
             ${e.doubt ? `<span><b>Dúvida:</b> ${esc(e.doubt)}</span>` : ""}${e.hw ? `<span><b>Dever:</b> ${esc(e.hw)}</span>` : ""}</span>
           <a class="chip" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap">Abrir anotações</a></div>`).join("")}
-        <div class="row small muted" style="border-top:2px dashed var(--line);padding-top:10px">Arquivo importado: <span class="tag" style="background:#F3F7F6;color:var(--soft)">livro3_lucas_anotado_v2.pdf</span><span class="tag" style="background:#F3F7F6;color:var(--soft)">livro3_lucas_FINAL.pdf</span> versões antigas guardadas no histórico</div></section>
+        <div class="row small muted" style="border-top:2px dashed var(--line);padding-top:10px">Arquivo importado: <span class="tag" style="background:#F4F6FB;color:var(--soft)">livro3_lucas_anotado_v2.pdf</span><span class="tag" style="background:#F4F6FB;color:var(--soft)">livro3_lucas_FINAL.pdf</span> versões antigas guardadas no histórico</div></section>
       <div class="split"><section class="card col"><h2 style="font-size:22px">Domínio por unidade</h2>${m.map(([n, v, k]) => `<div><div class="row small" style="justify-content:space-between;font-weight:800"><span>${n}</span><span>${v === null ? "ainda não aplicada" : v + "%"}</span></div><div class="bar"><i style="width:${v || 0}%;background:${C[k]}"></i></div></div>`).join("")}</section>
         <section class="col" style="gap:16px"><div class="card col"><h2 style="font-size:22px">Erros mais frequentes</h2>
           <div style="background:#FFECE8;border-radius:16px;padding:10px 14px"><b>Usa <i>has</i> depois de <i>does</i> · 4 vezes</b><div class="small" style="color:#8F2A1C;font-weight:600">Does your manager has a team? → Does your manager have a team?</div></div>
           <div style="background:#FFF1D6;border-radius:16px;padding:10px 14px"><b>Troca was e were · 3 vezes</b><div class="small" style="color:#7A4E00;font-weight:600">We was talking → We were talking</div></div></div>
           <div class="col" style="background:#F1EBFF;border-radius:24px;padding:20px;color:#33215F"><b class="row" style="font:800 20px 'Baloo 2';color:#4B2DB8;gap:8px">${icon.spark}Sugestão da IA</b><span style="font-weight:600">Reforço de 8 questões com o vocabulário da Unit 6: perguntas e negativas com <b>does + have</b> e frases com <b>were</b>.</span><a class="b b-violet" href="#prof-atividade" style="align-self:flex-start">Revisar e enviar reforço</a></div></section></div>
       <section class="card col"><h2 style="font-size:22px">Histórico de atividades e revisões</h2><div class="scroll"><table style="min-width:620px"><thead><tr><th>Data</th><th>Atividade</th><th>Unidade</th><th>Nota</th><th>Tempo</th><th>Tentativas</th></tr></thead><tbody>
-        ${h.map(([d, t, c, n, tm, tr, k]) => `<tr><td class="muted">${d}</td><td><b>${t}</b></td><td><span class="tag" style="background:#F3F7F6;color:var(--ink);border-left:4px solid ${C[k]}">${c}</span></td><td><b>${n}</b></td><td>${tm}</td><td>${tr}</td></tr>`).join("")}</tbody></table></div></section>`);
+        ${h.map(([d, t, c, n, tm, tr, k]) => `<tr><td class="muted">${d}</td><td><b>${t}</b></td><td><span class="tag" style="background:#F4F6FB;color:var(--ink);border-left:4px solid ${C[k]}">${c}</span></td><td><b>${n}</b></td><td>${tm}</td><td>${tr}</td></tr>`).join("")}</tbody></table></div></section>`);
   },
   aula() {
     if (!S.aula) newAula("Lucas Ferreira");
@@ -591,7 +591,7 @@ const P = {
     const layers = [A_.who, "Anotações gerais"];
     if (A_.ended) return P.aulaResumo();
     const mins = Math.max(1, Math.round((Date.now() - A_.start) / 60000));
-    const tools = [["pen", "Caneta", "#075C58"], ["red", "Correção", "#D64535"], ["marker", "Marca-texto", "#FFB547"], ["note", "Nota", "#FFF3B0"]];
+    const tools = [["pen", "Caneta", "#050B14"], ["red", "Correção", "#C92A2A"], ["marker", "Marca-texto", "#B49CFF"], ["note", "Nota", "#FFF3B0"]];
     const notesHtml = (arr, gen, k) => (arr || []).map((n, i) => `<div class="note ${gen ? "gen" : ""}" style="left:${n.x}%;top:${n.y}%"><b>${gen ? "Geral" : esc(A_.who)}</b><textarea data-note="${k}|${i}" aria-label="Nota">${esc(n.text)}</textarea></div>`).join("");
     const showGen = A_.layer !== "Anotações gerais";
     return shell("prof-aula", `
@@ -673,12 +673,12 @@ const P = {
       const nFree = freeCells().length, nBusy = SLOTS.reduce((a, x) => a + x.days.length, 0), nBlock = Object.keys(S.av).filter((k) => S.av[k]).length;
       return shell("prof-agenda", `
         <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Seus horários fixos da semana</div><h1>Agenda</h1></div>${tabs}</div>
-        <div class="row">${[[nBusy, "horas com aula", "#DDF1EF"], [nFree, "horas livres para novos alunos", "#E8F5E1"], [nBlock, "horas bloqueadas", "#F4F5F8"]].map(([v, l, bg]) => `<span style="background:${bg};border-radius:16px;padding:10px 16px"><b style="font:800 24px 'Baloo 2'">${v}</b> <span class="small" style="font-weight:700">${l}</span></span>`).join("")}</div>
+        <div class="row">${[[nBusy, "horas com aula", "#E6F9F1"], [nFree, "horas livres para novos alunos", "#E8F5E1"], [nBlock, "horas bloqueadas", "#F4F5F8"]].map(([v, l, bg]) => `<span style="background:${bg};border-radius:16px;padding:10px 16px"><b style="font:800 24px 'Baloo 2'">${v}</b> <span class="small" style="font-weight:700">${l}</span></span>`).join("")}</div>
         <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Disponibilidade semanal</h2><span class="muted small">Toque num horário livre para bloquear, ou num bloqueado para liberar.</span></div>
           <div class="scroll"><table style="min-width:720px;table-layout:fixed"><thead><tr><th style="width:64px"></th>${[1, 2, 3, 4, 5, 6].map((d) => `<th style="text-align:center">${DOW[d]}</th>`).join("")}</tr></thead><tbody>
           ${HOURS.map((h) => `<tr><td class="muted small" style="font-weight:800;padding:4px 8px">${hh(h)}:00</td>${[1, 2, 3, 4, 5, 6].map((d) => { const o = occupied(d, h), k = d + "|" + hh(h), bl = S.av[k];
-            return `<td style="padding:3px;border-top:0">${o ? `<span style="display:block;min-height:36px;border-radius:10px;background:#DDF1EF;color:var(--blue2);font:800 12px/1.2 Nunito;padding:4px 6px;overflow-wrap:anywhere">${esc(o.who)}</span>` : `<button data-act="av-cell" data-v="${k}" aria-label="${DOW[d]} ${hh(h)}:00 ${bl ? "bloqueado" : "livre"}" style="width:100%;min-height:36px;border-radius:10px;font:700 12px Nunito;border:2px ${bl ? "dashed #C3D6D3;background:repeating-linear-gradient(135deg,#F4F5F8 0 6px,#ECEEF4 6px 12px);color:var(--soft)" : "solid #CDE8C0;background:#F4FAF0;color:#2E6B1F"}">${bl ? "bloqueado" : "livre"}</button>`}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
-          <div class="row small" style="gap:14px"><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#DDF1EF"></i>aula fixa</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#F4FAF0;border:2px solid #CDE8C0"></i>livre</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#ECEEF4;border:2px dashed #C3D6D3"></i>bloqueado (almoço, outro trabalho…)</span></div>
+            return `<td style="padding:3px;border-top:0">${o ? `<span style="display:block;min-height:36px;border-radius:10px;background:#E6F9F1;color:var(--blue2);font:800 12px/1.2 Nunito;padding:4px 6px;overflow-wrap:anywhere">${esc(o.who)}</span>` : `<button data-act="av-cell" data-v="${k}" aria-label="${DOW[d]} ${hh(h)}:00 ${bl ? "bloqueado" : "livre"}" style="width:100%;min-height:36px;border-radius:10px;font:700 12px Nunito;border:2px ${bl ? "dashed #C9D0DE;background:repeating-linear-gradient(135deg,#F4F5F8 0 6px,#ECEEF4 6px 12px);color:var(--soft)" : "solid #CDE8C0;background:#F4FAF0;color:#2E6B1F"}">${bl ? "bloqueado" : "livre"}</button>`}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+          <div class="row small" style="gap:14px"><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#E6F9F1"></i>aula fixa</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#F4FAF0;border:2px solid #CDE8C0"></i>livre</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#ECEEF4;border:2px dashed #C9D0DE"></i>bloqueado (almoço, outro trabalho…)</span></div>
           <span class="muted small">Os horários livres aparecem no cadastro de aluno e nas sugestões de reposição. Para um dia específico, como uma consulta ou uma viagem, use “Bloquear período” na aba Semana.</span></section>`);
     }
     return shell("prof-agenda", `
@@ -694,7 +694,7 @@ const P = {
   edicao() {
     const E = S.ed;
     const rows = [["Unit 4 · Travel stories", "38–45", "Unit 4 · Travel stories", "38–45", "igual"], ["Unit 5 · What were you doing?", "46–53", "Unit 6 · What were you doing?", "50–57", "alta"], ["Unit 6 · Work life", "54–57", "Unit 7 · At work", "58–61", "alta"], ["Unit 6 · Extra practice", "57", "—", "—", "removida"], ["Unit 7 · Experiences", "58–63", "Unit 8 · Experiences", E.adj, "média"], ["—", "—", "Unit 9 · Digital life", "80–85", "nova"]];
-    const tag = { igual: ["#E8F5E1", "#2E6B1F", "igual"], alta: ["#E8F5E1", "#2E6B1F", "confiança alta"], média: ["#FFF1D6", "#7A4E00", "revisar"], removida: ["#FFECE8", "#8F2A1C", "página removida"], nova: ["#DDF1EF", "#075C58", "unidade nova"] };
+    const tag = { igual: ["#E8F5E1", "#2E6B1F", "igual"], alta: ["#E8F5E1", "#2E6B1F", "confiança alta"], média: ["#FFF1D6", "#7A4E00", "revisar"], removida: ["#FFECE8", "#8F2A1C", "página removida"], nova: ["#E6F9F1", "#050B14", "unidade nova"] };
     if (E.step === 0) return shell("prof-livros", `
       <div><a href="#prof-livros" class="small" style="font-weight:800;text-decoration:none">← Livros</a><h1>Nova edição · Livro 3</h1><div class="muted">Hoje: 2ª edição, em uso por Conversação B1 e Lucas Ferreira.</div></div>
       <section class="card col" style="max-width:720px"><label class="col small" style="gap:6px;font-weight:800">Nome da edição<input value="3ª edição (2027)"></label>
@@ -735,7 +735,7 @@ Unit 3 – …</textarea></label>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${BOOKS.map((x) => `<button data-act="pick-book" data-v="${x.id}" class="card col" style="text-align:left;gap:6px;color:var(--ink);border:3px solid ${S.book === x.id ? "var(--blue)" : "var(--line)"}"><span class="row" style="justify-content:space-between"><b style="font:800 22px 'Baloo 2'">${x.name}</b><span class="tag" style="background:var(--sun);color:var(--ink)">${x.level}</span></span><span class="muted small">${x.units} unidades${x.id === "l3" ? (S.ed3 ? " · 3ª ed. (2ª ainda em uso)" : " · 2ª ed.") : ""}</span><span class="small" style="font-weight:700">${x.uses.join(" · ")}</span></button>`).join("")}</div>
       <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">${b.name} · ${b.level} · unidades</h2>${b.id === "l3" ? `<a class="b b-white" href="#prof-edicao" data-act="ed-reset" style="min-height:42px;font-size:15px">+ Nova edição</a>` : ""}<span class="muted small">${b.id === "l3" ? "exemplo completo das 8 primeiras unidades" : "abra o Livro 3 para ver o exemplo completo"}</span></div>
         ${b.id === "l3" ? `<div class="scroll"><table style="min-width:760px"><thead><tr><th>Unit</th><th>Tema</th><th>Gramática</th><th>Vocabulário</th><th>Status</th><th></th></tr></thead><tbody>
-        ${UNITS3.map(([t, g, , , v], i) => `<tr><td><b>${i + 1}</b></td><td><b>${t}</b></td><td>${g}</td><td class="muted small">${v}</td><td>${i < applied - 1 ? '<span class="tag" style="background:#E8F5E1;color:#2E6B1F">aplicada</span>' : i === applied - 1 ? '<span class="tag" style="background:var(--sun);color:var(--ink)">atual</span>' : '<span class="tag" style="background:#F3F7F6;color:var(--soft)">próxima</span>'}</td><td><a href="#prof-atividade" data-act="unit-ativ" data-v="${i}" class="chip" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap">Criar atividade</a></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="margin:0">Este livro está em uso por: ${b.uses.join(", ")}. Unidade mais avançada aplicada: ${applied || "nenhuma"}.</p>`}
+        ${UNITS3.map(([t, g, , , v], i) => `<tr><td><b>${i + 1}</b></td><td><b>${t}</b></td><td>${g}</td><td class="muted small">${v}</td><td>${i < applied - 1 ? '<span class="tag" style="background:#E8F5E1;color:#2E6B1F">aplicada</span>' : i === applied - 1 ? '<span class="tag" style="background:var(--sun);color:var(--ink)">atual</span>' : '<span class="tag" style="background:#F4F6FB;color:var(--soft)">próxima</span>'}</td><td><a href="#prof-atividade" data-act="unit-ativ" data-v="${i}" class="chip" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap">Criar atividade</a></td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="margin:0">Este livro está em uso por: ${b.uses.join(", ")}. Unidade mais avançada aplicada: ${applied || "nenhuma"}.</p>`}
         <p class="muted small" style="margin:0">O Falaê guarda só o sumário (temas, gramática e vocabulário). As frases das atividades são criadas pela IA ou por você, sem copiar o conteúdo do livro.</p></section>`);
   },
   atividade() {
@@ -771,7 +771,7 @@ Unit 3 – …</textarea></label>
           ${secs.length ? secs.map((x) => `<div class="col" style="gap:8px"><div class="row" style="justify-content:space-between;border-top:2px solid var(--line2);padding-top:10px"><b>${esc(x.title)}</b><span class="tag" style="background:#F1EBFF;color:#4B2DB8">${esc(x.sub)}</span></div>
             ${x.items.map(([en, pt, trap], i) => { const off = T.off[x.id + "|" + i]; return `<div class="row" style="flex-wrap:nowrap;border-radius:16px;padding:10px 12px;border:2px solid ${off ? "var(--line2);opacity:.55" : "#CDE8C0;background:#F4FAF0"}"><span style="flex:1"><b>${en}</b><br><span class="muted small">${pt} · pegadinha: ${trap}</span></span><button class="chip ${off ? "" : "on"}" style="${off ? "" : "background:var(--green);border-color:var(--green)"};border-radius:12px" data-act="at-off" data-v="${esc(x.id)}|${i}">${off ? "Incluir" : "Aprovada"}</button></div>`; }).join("")}</div>`).join("") : '<span class="muted">Escolha para quem enviar.</span>'}`
         : `<div style="border:3px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center" class="muted">Clique em <b>Gerar frases com IA</b> para ver as sugestões com o vocabulário da unidade.</div>`}</section></div>
-      <section class="row" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><div style="flex:1 1 300px"><b style="font:800 20px 'Baloo 2'">6 · Enviar</b><div style="color:#B9D1CE;font-weight:600">Para: ${toN.length ? toN.join(", ") : "ninguém selecionado"} · prazo sex, 19/12</div></div>
+      <section class="row" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><div style="flex:1 1 300px"><b style="font:800 20px 'Baloo 2'">6 · Enviar</b><div style="color:#C9D0DE;font-weight:600">Para: ${toN.length ? toN.join(", ") : "ninguém selecionado"} · prazo sex, 19/12</div></div>
         <button class="b" style="border:2px solid #fff;color:#fff;background:transparent" data-act="toast" data-v="Escolheria dia e hora para enviar, ex.: logo depois da aula">Agendar</button>
         ${T.sent ? `<span class="b b-green">Enviada · alunos notificados</span>` : `<button class="b b-sun" data-act="at-send" ${T.gen && toN.length ? "" : "disabled style='opacity:.5'"}>Enviar agora</button>`}</section>`);
   },
@@ -791,10 +791,10 @@ Unit 3 – …</textarea></label>
           <span class="muted small">${c.time === "Sem tempo" ? "O aluno pode pausar e voltar depois, até o prazo de entrega." : "O cronômetro começa quando o aluno abre a revisão. Quando o tempo acaba, as respostas são enviadas sozinhas."}</span></div>
         <div class="col" style="gap:2px;border-top:2px solid var(--line2);padding-top:14px"><b style="font:800 18px 'Baloo 2';margin-bottom:4px">Regras</b>${rl.map((l, i) => `<button class="check" style="justify-content:space-between" data-act="pv-rule" data-v="${i}"><span>${l}</span><span class="sw ${c.rules[i] ? "on" : ""}"><i></i></span></button>`).join("")}</div></section>
       <section class="card col" style="flex:1.2 1 420px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Prévia</h2><span class="tag" style="background:#F1EBFF;color:#4B2DB8">Rascunho da IA · versão A</span></div>
-        <div class="col" style="gap:6px"><b class="small">Peso por unidade</b><div style="display:flex;height:22px;border-radius:999px;overflow:hidden"><i style="width:35%;background:var(--blue)"></i><i style="width:20%;background:#6FBFB9"></i><i style="width:25%;background:var(--violet)"></i><i style="width:20%;background:var(--orange)"></i></div><span class="muted small">Unit 6 have/has 7 · Unit 6 do/does 4 · Unit 5 · 5 · Unit 4 · 4</span></div>
+        <div class="col" style="gap:6px"><b class="small">Peso por unidade</b><div style="display:flex;height:22px;border-radius:999px;overflow:hidden"><i style="width:35%;background:var(--blue)"></i><i style="width:20%;background:#7FE3BF"></i><i style="width:25%;background:var(--violet)"></i><i style="width:20%;background:var(--orange)"></i></div><span class="muted small">Unit 6 have/has 7 · Unit 6 do/does 4 · Unit 5 · 5 · Unit 4 · 4</span></div>
         ${qs.map(([t, x], i) => `<div class="row" style="flex-wrap:nowrap;border:2px solid var(--line2);border-radius:16px;padding:12px 14px;align-items:flex-start"><b style="font:800 18px 'Baloo 2';color:var(--soft);min-width:22px">${i + 1}</b><span style="flex:1"><span style="font-size:12px;font-weight:800;color:var(--blue2)">${t}</span><br><b>${x}</b></span><button class="b b-white" style="width:44px;padding:0;min-height:44px" aria-label="Trocar questão" data-act="toast" data-v="A IA sugeriria outra questão da mesma unidade">${icon.refresh}</button></div>`).join("")}
         <div class="muted small" style="text-align:center">+ 15 questões · ver revisão completa</div></section></div>
-      <section class="row" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><div style="flex:1 1 300px"><b style="font:800 20px 'Baloo 2'">Conversação B1 · 4 alunos</b><div style="color:#B9D1CE;font-weight:600">20 questões · ${c.time === "Sem tempo" ? "sem limite de tempo" : c.time === "Personalizado" ? c.custom + " minutos" : c.time} · ${c.rules[3] ? "nota ao terminar" : "nota quando você liberar"} · prazo 19/12</div></div>
+      <section class="row" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><div style="flex:1 1 300px"><b style="font:800 20px 'Baloo 2'">Conversação B1 · 4 alunos</b><div style="color:#C9D0DE;font-weight:600">20 questões · ${c.time === "Sem tempo" ? "sem limite de tempo" : c.time === "Personalizado" ? c.custom + " minutos" : c.time} · ${c.rules[3] ? "nota ao terminar" : "nota quando você liberar"} · prazo 19/12</div></div>
         <button class="b" style="border:2px solid #fff;color:#fff;background:transparent" data-act="toast" data-v="Geraria o PDF da revisão (versões A e B)">Exportar PDF</button>
         ${S.provaLiberada ? `<a class="b b-sun" href="#aluno-prova">Ver como o aluno vê</a><a class="b b-green" href="#prof-boletim">Ver resultados</a>` : `<button class="b b-sun" data-act="pv-release">Liberar revisão</button>`}</section>`);
   },
@@ -816,7 +816,7 @@ Unit 3 – …</textarea></label>
           <div style="background:#F1EBFF;border-radius:12px;padding:8px 12px;color:#33215F;font-weight:600" class="small">${cur.ai}</div>
           <label class="col small" style="gap:6px;font-weight:800">Comentário para o aluno<textarea rows="2" placeholder="Opcional. Ex.: depois de does, use have."></textarea></label>
           <div class="row"><button class="chip ${ok ? "on" : ""}" style="${ok ? "background:var(--green);border-color:var(--green)" : ""};border-radius:12px" data-act="bl-ok">${ok ? "Confirmada" : "Confirmar sugestão"}</button><button class="chip" style="border-radius:12px" data-act="toast" data-v="Abriria a nota para ajuste manual">Ajustar nota</button><button class="chip" style="border-radius:12px" data-act="toast" data-v="Gravaria um áudio curto para o aluno">Gravar áudio</button></div></div></div>
-        <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Relatório para o aluno</h2><span style="color:#B9D1CE;font-weight:600" class="small">Um resumo com a nota, os pontos fortes e o que revisar até a próxima aula.</span>
+        <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Relatório para o aluno</h2><span style="color:#C9D0DE;font-weight:600" class="small">Um resumo com a nota, os pontos fortes e o que revisar até a próxima aula.</span>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="b b-sun" data-act="toast" data-v="Abriria o WhatsApp com o relatório">Enviar no WhatsApp</button><button class="b b-white" data-act="toast" data-v="Geraria o PDF do relatório">Exportar PDF</button></div></div></section></div>
       <section class="card col"><h2 style="font-size:22px">O que o grupo mais errou</h2><div class="grid">
         <div style="background:#FFECE8;border-radius:16px;padding:12px 14px"><b style="font:800 24px/1 'Baloo 2';color:#8F2A1C">2 de 3</b><br><b>Questão 2 · was / were</b><div class="muted small">Unit 5 · They was waiting…</div></div>
@@ -837,7 +837,7 @@ function pageHTML(n) {
   if (kind === "gen") body = `${lines(3)}<div class="bx"><b>${UNITS3[u][0]}</b> · ${UNITS3[u][4]}${lines(2)}</div>${lines(5)}<div class="bx">${[1, 2, 3].map((i) => `${i}. ${lines(1)}`).join("")}</div>`;
   return `<div class="pg" aria-hidden="true"><span class="pill">Unit ${u + 1} · ${UNITS3[u][0]}</span><h4>${title}</h4>${body}<div style="margin-top:auto;text-align:right;color:#9AA0B8;font-weight:800">${n}</div></div>`;
 }
-const STROKE = { pen: ["#075C58", 3, 1], red: ["#D64535", 3.5, 1], marker: ["#FFB547", 22, 0.45] };
+const STROKE = { pen: ["#050B14", 3, 1], red: ["#C92A2A", 3.5, 1], marker: ["#B49CFF", 22, 0.45] };
 const strokeSvg = (st, fade) => { const [c, w, o] = STROKE[st.t] || STROKE.pen; return `<path d="${st.d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${o * fade}" stroke-linecap="round" stroke-linejoin="round"/>`; };
 function setupInk() {
   const svg = $("#ink"), box = $("#pagebox"); if (!svg || !S.aula) return;
@@ -862,12 +862,12 @@ function setupInk() {
 const inicio = () => `<div class="start"><div class="start-in">
   <span class="logo" style="font-size:28px">${MARK(52)}Falaê English</span>
   <h1>Protótipo para validação</h1>
-  <p style="margin:0;font-size:18px;color:#D8EFEC;max-width:58ch">Para professores particulares de inglês que dão aula para jovens e adultos, em grupo ou individual. Navegue como se fosse o app de verdade. Nomes, grupos e notas são de exemplo e nada do que você fizer aqui é salvo.</p>
+  <p style="margin:0;font-size:18px;color:#D3F5E8;max-width:58ch">Para professores particulares de inglês que dão aula para jovens e adultos, em grupo ou individual. Navegue como se fosse o app de verdade. Nomes, grupos e notas são de exemplo e nada do que você fizer aqui é salvo.</p>
   <div class="pick">
     <a href="#prof-login"><span class="tag">Falaê Teacher · computador</span><strong>Sou professor</strong><span class="muted">Agenda, grupos e alunos individuais, livros por unidade, atividades e revisões com IA, histórico de cada aluno.</span><span class="b b-coral" style="margin-top:8px">Entrar como professor</span></a>
     <a href="#aluno-entrar"><span class="tag" style="background:var(--sun);color:var(--ink)">Falaê Student · celular</span><strong>Sou aluno</strong><span class="muted">Ver a unidade atual, fazer uma atividade, ver o resultado e fazer a revisão das unidades.</span><span class="b b-blue" style="margin-top:8px">Entrar como aluno</span></a>
   </div>
-  <p class="small" style="margin:0;color:#D8EFEC">Dica: a revisão do aluno usa o tempo que o professor configurar na tela de revisão.</p></div></div>`;
+  <p class="small" style="margin:0;color:#D3F5E8">Dica: a revisão do aluno usa o tempo que o professor configurar na tela de revisão.</p></div></div>`;
 
 /* ---------- roteador ---------- */
 const routes = {
