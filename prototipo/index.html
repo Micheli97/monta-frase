@@ -199,6 +199,11 @@ const SLOTS = [
   { id: "rafa", who: "Rafael Dias", kind: "Individual", days: [5], h: "12:00", mem: ["Rafael Dias"] }
 ];
 const DOW = ["", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const HOURS = Array.from({ length: 15 }, (_, i) => 7 + i);
+const AREAS = [["Tecnologia (TI)", "ti"], ["Recursos Humanos", "rh"], ["Finanças", "fin"], ["Marketing", "mkt"], ["Engenharia", "eng"], ["Outra área", ""]];
+const hh = (h) => String(h).padStart(2, "0");
+const occupied = (d, h) => SLOTS.find((x) => x.days.includes(d) && x.h === hh(h) + ":00");
+const freeCells = () => { const out = []; for (let d = 1; d <= 6; d++) for (const h of HOURS) if (!occupied(d, h) && !S.av[d + "|" + hh(h)]) out.push([d, hh(h)]); return out; };
 const weekDays = (w) => [1, 2, 3, 4, 5, 6].map((d) => ({ d, date: (w ? 20 : 13) + d }));
 function classesOf(w) {
   const out = [];
@@ -226,11 +231,16 @@ const S = {
   prova: { q: 0, ans: {}, flag: {}, end: null, done: false, words: null },
   provaCfg: { time: "30 min", custom: 35, rules: [true, true, true, false], off: { 4: true } },
   ativ: { unit: 5, tense: "Simple Present", point: "have / has", to: { "Conversação B1": true, "Lucas Ferreira": true }, types: { "Montar a frase": true, "Completar a lacuna": true, "Escolher a certa": true, "Achar o erro": true, "Ouvir e montar": false }, gen: false, off: {}, sent: false },
-  grupoF: "Todos", ng: { kind: "Grupo", days: { Seg: true, Qua: true }, join: 0 },
+  grupoF: "Todos", ng: { kind: "Individual", slots: {}, area: "Tecnologia (TI)", level: "B1" }, newPeople: [],
   book: "l3", addBook: false, parsed: false,
   bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}, ag: { week: 0, sel: null, st: {}, pres: {}, extra: [], block: false, blockOpen: false, rules: [true, true, true], cancelOpen: false, remOpen: false }, ed: { step: 0, ok: { 4: false }, adj: "64–69", mig: { "Conversação B1": "depois", "Lucas Ferreira": "agora" } }, ed3: false, perso: true, perStudent: false, falta: { open: false, reason: null, sent: false }
 };
 let timer = null;
+S.av = {};
+for (let d = 1; d <= 5; d++) S.av[d + "|13"] = 1;
+for (const h of [8, 9, 10]) { S.av["2|" + hh(h)] = 1; S.av["4|" + hh(h)] = 1; }
+for (let h = 13; h <= 21; h++) S.av["6|" + hh(h)] = 1;
+S.av["1|07"] = S.av["5|07"] = S.av["5|21"] = S.av["3|21"] = 1;
 const toast = (t) => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); };
 
 /* ---------- ALUNO ---------- */
@@ -440,9 +450,10 @@ const P = {
     const K = { Grupo: ["#FFF1D6", "#7A4E00"], Individual: ["#F1EBFF", "#4B2DB8"] };
     const map = { Grupos: "Grupo", Individuais: "Individual" };
     const all = [["Grupo", "Conversação B1", "Seg e qua · 19h", "ABCD", "4 alunos", "Livro 3 · Unit 6", "Revisão Units 4–6 entregue", "prof-turma", ""], ["Grupo", "Business English", "Ter e qui · 20h", "RPT", "3 alunos · 1 coprofessora", "Livro 4 · Unit 2", "Atividade: Present Perfect", "prof-turma", ""], ["Grupo", "Inglês para viagem", "Sábado · 10h", "MJNV", "5 alunos", "Livro 2 · Unit 8", "2 atividades pendentes", "prof-turma", ""], ["Individual", "Lucas Ferreira", "Seg e qua · 18h", "L", "entrevista de emprego", "Livro 3 · Unit 5", "Reforço: Past Continuous", "prof-aluno", "Lucas Ferreira"], ["Individual", "Camila Rocha", "Quarta · 7h", "C", "inglês para reuniões", "Livro 4 · Unit 1", "Atividade nova hoje", "prof-aluno", "Camila Rocha"], ["Individual", "Rafael Dias", "Sexta · 12h", "R", "conversação", "Livro 2 · Unit 3", "Média 88%", "prof-aluno", "Rafael Dias"]];
+    for (const n of S.newPeople) all.push([n.kind === "Grupo" ? "Grupo" : "Individual", n.name, n.when, n.name[0], n.kind === "Grupo" ? "0 alunos · convite pronto" : n.sub, "Livro 3 · Unit 1", "Novo · convite enviado", n.kind === "Grupo" ? "prof-turma" : "prof-aluno", n.kind === "Grupo" ? "" : n.name]);
     const today = [["07:00", "Camila Rocha", "Individual · online · Livro 4 · Unit 1", "prof-aluno", "Camila Rocha", false], ["18:00", "Lucas Ferreira", "Individual · entrevista em janeiro", "prof-aluno", "Lucas Ferreira", false], ["19:00", "Conversação B1", "Grupo · 4 alunos · Unit 6", "prof-turma", "", true]];
     return shell("prof-grupos", `
-      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Grupos e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Novo grupo ou aluno</a></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Grupos e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Cadastrar aluno ou grupo</a></div>
       <section class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Hoje</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${today.map(([h, n, m, l, who, hi]) => `<div class="col" style="background:${hi ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:18px;padding:14px;gap:10px"><a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="row" style="color:var(--ink);text-decoration:none;flex-wrap:nowrap"><b style="font:800 22px 'Baloo 2';color:${hi ? "var(--ink)" : "var(--blue2)"};min-width:60px">${h}</b><span><b>${n}</b><br><span class="small" style="font-weight:700;color:${hi ? "var(--ink)" : "var(--soft)"}">${m}</span></span></a><a class="b ${hi ? "b-dark" : "b-white"}" style="min-height:42px;font-size:15px" href="#prof-aula" data-act="start-aula" data-v="${n}">Iniciar aula</a></div>`).join("")}</div></section>
       <div class="row">${["Todos", "Grupos", "Individuais"].map((f) => `<button class="chip dark ${S.grupoF === f ? "on" : ""}" data-act="gf" data-v="${f}">${f}</button>`).join("")}</div>
@@ -454,28 +465,38 @@ const P = {
   },
   novogrupo() {
     const G = S.ng;
-    const kinds = [["Grupo", "aula particular em grupo"], ["Individual", "um aluno só"]];
-    const names = { Grupo: "Conversação B1", Individual: "Lucas Ferreira" };
-    const mem = [["C", "Carla Souza", "coprofessora", 1], ["A", "Ana Souza", "aluna", 1], ["B", "Bruno Alves", "aluno", 1], ["D", "Diego Lima", "aluno", 0]];
+    const kinds = [["Individual", "aula particular de um aluno"], ["Grupo", "aula particular em grupo"], ["Aluno em grupo", "entra num grupo que já existe"]];
+    const free = freeCells(), byDay = {};
+    free.forEach(([d, h]) => (byDay[d] ||= []).push(h));
+    const chosen = Object.keys(G.slots || {}).filter((k) => G.slots[k]).sort();
+    const student = G.kind !== "Grupo";
+    const inp = (id, l, v, ph, t) => `<label class="col small" style="gap:6px;font-weight:800">${l}<input id="${id}" ${t ? `type="${t}"` : ""} value="${esc(v || "")}" placeholder="${esc(ph || "")}"></label>`;
     return shell("prof-grupos", `
-      <div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Novo grupo ou aluno</h1></div>
-      <div class="split"><section class="card col" style="flex:1.2 1 420px;gap:16px">
-        <b style="font:800 18px 'Baloo 2'">Tipo</b>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${kinds.map(([k, d]) => `<button data-act="ng-kind" data-v="${k}" style="min-height:72px;text-align:left;padding:12px;border-radius:18px;color:var(--ink);border:3px solid ${G.kind === k ? "var(--blue)" : "var(--line2)"};background:${G.kind === k ? "#E6ECFF" : "var(--bg)"}"><b style="font:800 18px 'Baloo 2'">${k}</b><br><span class="small">${d}</span></button>`).join("")}</div>
-        <label class="col small" style="gap:6px;font-weight:800">${G.kind === "Grupo" ? "Nome do grupo" : "Nome do aluno"}<input value="${names[G.kind]}"></label>
-        ${G.kind === "Individual" ? `<label class="col small" style="gap:6px;font-weight:800">Objetivo do aluno<input value="Entrevista de emprego em inglês em janeiro"></label>` : ""}
-        <div class="col" style="gap:8px"><b class="small">Dias da aula</b><div class="row" style="gap:8px">${["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => `<button class="chip ${G.days[d] ? "on" : ""}" data-act="ng-day" data-v="${d}" style="border-radius:14px;min-width:56px">${d}</button>`).join("")}</div></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="col small" style="gap:6px;font-weight:800">Horário<input value="19:00"></label><label class="col small" style="gap:6px;font-weight:800">Formato${sel(["Online", "Presencial", "Híbrido"])}</label></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="col small" style="gap:6px;font-weight:800">Livro${sel(["Livro 3 · B1", "Livro 1 · A1", "Livro 2 · A2", "Livro 4 · B2"])}</label><label class="col small" style="gap:6px;font-weight:800">Unidade atual${sel(["Unit 6 · Work life", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5"])}</label></div>
-        <div class="col" style="gap:8px"><b class="small">Como os alunos entram</b>${[["Link de convite", "você manda pelo WhatsApp e o aluno entra com Google ou e-mail"], ["Convite por e-mail", "o Falaê envia o convite para cada aluno"]].map(([l, d], i) => `<button data-act="ng-join" data-v="${i}" class="row" style="min-height:56px;padding:10px 14px;border-radius:16px;text-align:left;color:var(--ink);flex-wrap:nowrap;border:2px solid ${G.join === i ? "var(--blue)" : "var(--line)"};background:${G.join === i ? "#E6ECFF" : "#fff"}"><span style="width:20px;height:20px;border-radius:50%;flex:none;border:${G.join === i ? "6px solid var(--blue)" : "2px solid #C9D2EE"}"></span><span><b>${l}</b><br><span class="muted small">${d}</span></span></button>`).join("")}</div>
-        ${G.kind === "Grupo" ? `<label class="col small" style="gap:6px;font-weight:800">Coprofessor (opcional)<input value="carla.teacher@email.com"></label>` : ""}</section>
-      <section class="col" style="flex:1 1 340px;gap:16px">
-        <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:22px"><h2 style="font-size:22px">Convite</h2>
-          <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:12px;font-weight:800;word-break:break-all">${G.join ? "Convites para: ana.souza@email.com, bruno.alves@email.com…" : "falae.app/g/conversacao-b1"}</div>
-          <p class="small" style="margin:0;color:#C9D0F0">O aluno cria a conta com Google ou e-mail e entra direto ${G.kind === "Grupo" ? "no grupo" : "nas suas aulas"}. O histórico fica com ele, mesmo se fizer grupo e aulas individuais.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="b b-sun" data-act="toast" data-v="Link copiado">Copiar link</button><button class="b b-white" data-act="toast" data-v="Abriria o WhatsApp com o convite">WhatsApp</button></div></div>
-        ${G.kind === "Grupo" ? `<div class="card col"><h2 style="font-size:22px">Participantes</h2>${mem.map(([i, n, r, ok]) => `<div class="row" style="flex-wrap:nowrap"><span class="av" style="background:#E6ECFF">${i}</span><span style="flex:1"><b>${n}</b><br><span class="muted small">${r}</span></span><span class="tag" style="${ok ? "background:#E3F8EF;color:#126B4D" : "background:#FFF1D6;color:#7A4E00"}">${ok ? "Entrou" : "Convite enviado"}</span></div>`).join("")}</div>` : ""}
-        <button class="b b-coral" data-act="ng-create">${G.kind === "Grupo" ? "Criar grupo" : "Adicionar aluno"}</button></section></div>`);
+      <div><a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Grupos e alunos</a><h1>Cadastrar</h1></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:760px">${kinds.map(([k, d]) => `<button data-act="ng-kind" data-v="${k}" style="min-height:72px;text-align:left;padding:12px;border-radius:18px;color:var(--ink);border:3px solid ${G.kind === k ? "var(--blue)" : "var(--line2)"};background:${G.kind === k ? "#E6ECFF" : "#fff"}"><b style="font:800 18px 'Baloo 2'">${k}</b><br><span class="small">${d}</span></button>`).join("")}</div>
+      <div class="split"><section class="card col" style="flex:1.2 1 420px;gap:14px">
+        ${student ? `<h2 style="font-size:22px">Dados do aluno</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">${inp("ng-name", "Nome", G.name, "ex.: Mariana Costa")}${inp("ng-email", "E-mail", G.email, "mariana@email.com", "email")}${inp("ng-whats", "WhatsApp", G.whats, "(85) 9 9999-9999", "tel")}
+            <label class="col small" style="gap:6px;font-weight:800">Nível<select id="ng-level">${["B1", "A1", "A2", "B2", "C1"].map((x) => `<option ${G.level === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
+          <h2 style="font-size:20px">Objetivo e área</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+            <label class="col small" style="gap:6px;font-weight:800">Área de trabalho<select id="ng-area">${AREAS.map(([l]) => `<option ${G.area === l ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+            ${inp("ng-role", "Cargo ou função", G.role, "ex.: analista de dados")}</div>
+          ${inp("ng-goal", "Objetivo com o inglês", G.goal, "ex.: apresentações em reuniões com o time de fora")}
+          ${inp("ng-likes", "Interesses (separados por vírgula)", G.likes, "ex.: séries, corrida, culinária")}` : `<h2 style="font-size:22px">Dados do grupo</h2>${inp("ng-name", "Nome do grupo", G.name, "ex.: Conversação B2")}<label class="col small" style="gap:6px;font-weight:800">Nível<select id="ng-level">${["B1", "A1", "A2", "B2", "C1"].map((x) => `<option ${G.level === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>`}
+        ${G.kind === "Aluno em grupo" ? `<label class="col small" style="gap:6px;font-weight:800">Grupo<select id="ng-group">${SLOTS.filter((x) => x.kind === "Grupo").map((x) => x.who).filter((v, i, a) => a.indexOf(v) === i).map((x) => `<option>${esc(x)}</option>`).join("")}</select></label><span class="muted small">O aluno entra nos horários do grupo.</span>` : `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="col small" style="gap:6px;font-weight:800">Livro${sel(["Livro 3 · B1", "Livro 1 · A1", "Livro 2 · A2", "Livro 4 · B2"])}</label><label class="col small" style="gap:6px;font-weight:800">Unidade atual${sel(["Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6"])}</label></div>
+        <label class="col small" style="gap:6px;font-weight:800">Formato${sel(["Online (Meet)", "Presencial", "Híbrido"])}</label>`}
+      </section>
+      <section class="col" style="flex:1 1 360px;gap:16px">
+        ${G.kind === "Aluno em grupo" ? "" : `<div class="card col" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Horários da aula</h2><a href="#prof-agenda" data-act="ag-tab" data-v="disp" class="small" style="font-weight:800">Editar disponibilidade</a></div>
+          <span class="muted small">Só aparecem os horários livres: sem outra aula e fora dos seus bloqueios.</span>
+          ${Object.keys(byDay).map((d) => `<div class="row" style="gap:6px;align-items:center"><b class="small" style="min-width:34px">${DOW[d]}</b>${byDay[d].map((h) => { const k = d + "|" + h; return `<button class="chip ${G.slots[k] ? "on" : ""}" style="min-height:36px;padding:0 10px;font-size:13px" data-act="ng-slot" data-v="${k}">${h}h</button>`; }).join("")}</div>`).join("")}
+          <div class="small"><b>Escolhidos:</b> ${chosen.length ? chosen.map((k) => { const [d, h] = k.split("|"); return DOW[d] + " " + h + ":00"; }).join(" · ") : "nenhum"}</div></div>`}
+        <div class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Convite</h2>
+          <span class="small" style="color:#C9D0F0">${student ? "O aluno recebe o link pelo WhatsApp ou e-mail, cria a conta com Google ou e-mail e já vê os horários, o livro e as regras de falta." : "Depois de criar o grupo, você adiciona os alunos ou manda o link do grupo."}</span>
+          <div class="row"><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">falae.app/c/novo-convite</span></div></div>
+        <button class="b b-coral" data-act="ng-create">${G.kind === "Grupo" ? "Criar grupo" : "Cadastrar aluno e enviar convite"}</button></section></div>`);
   },
   turma() {
     const C = ["var(--blue)", "var(--orange)", "var(--violet)", "#14A394"];
@@ -507,10 +528,10 @@ const P = {
           <div><span class="muted small">Objetivo</span><br><b>${esc(info.goal)}</b></div>
           <div><span class="muted small">Área de trabalho</span><br><b>${esc(info.area)}</b></div>
           <div><span class="muted small">Interesses</span><br>${info.likes.map((x) => `<span class="tag">${esc(x)}</span>`).join(" ")}</div></div>
-        <div class="small"><span class="muted">Termos da área que já apareceram nas atividades:</span> ${info.terms.map((x) => `<span class="tag" style="background:#F1EBFF;color:#4B2DB8">${esc(x)}</span>`).join(" ")}</div>
+        <div class="small"><span class="muted">Termos da área que já apareceram nas atividades:</span> ${(info.terms.length ? info.terms : ["ainda nenhum"]).map((x) => `<span class="tag" style="background:#F1EBFF;color:#4B2DB8">${esc(x)}</span>`).join(" ")}</div>
         <span class="muted" style="font-size:12px">A IA usa o objetivo e a área para escolher o vocabulário e os exemplos das atividades, sempre dentro da gramática da unidade.</span></section>` : ""}
-      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><span><h2 style="font-size:22px">Diário de aulas</h2><span class="muted small">Frequência: 11 de 12 aulas · 1 falta avisada (reposta em 05/12) · Seg e qua 18:00</span></span><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
-        ${[...(S.diario[who] || []), ...DIARIO0].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
+      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><span><h2 style="font-size:22px">Diário de aulas</h2><span class="muted small">${info.isNew ? "Aluno novo · nenhuma aula ainda · " + esc(info.when || "") : "Frequência: 11 de 12 aulas · 1 falta avisada (reposta em 05/12) · Seg e qua 18:00"}</span></span><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
+        ${[...(S.diario[who] || []), ...(info.isNew ? [] : DIARIO0)].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
           <span style="min-width:92px"><b>${e.d.split(" · ")[0]}</b><br><span class="muted small">${e.d.split(" · ")[1] || ""}</span></span>
           <span style="flex:1" class="col small"><span style="gap:4px"><b>Livro 3 · ${esc(e.unit)}</b> · páginas ${esc(e.pages)} · ${e.notes} anotações${e.isNew ? ' <span class="tag" style="background:#E3F8EF;color:#126B4D">nova</span>' : ""}</span>
             ${e.vocab.length ? `<span class="row" style="gap:6px">${e.vocab.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</span>` : ""}
@@ -590,7 +611,7 @@ const P = {
   agenda() {
     const G = S.ag, list = classesOf(G.week), days = weekDays(G.week);
     const sel = list.find((c) => c.id === G.sel);
-    const free = G.week ? ["Ter 22/12 · 18:00", "Qua 23/12 · 09:00", "Sáb 26/12 · 14:00"] : ["Qui 17/12 · 18:00", "Sex 18/12 · 09:00", "Sáb 19/12 · 14:00"];
+    const free = freeCells().filter(([d, h]) => G.week || d > 3 || (d === 3 && +h > 19)).filter((_, i) => i % 5 === 0).slice(0, 4).map(([d, h]) => `${DOW[d]} ${(G.week ? 20 : 13) + d}/12 · ${h}:00`);
     const pres = (id, n) => (G.pres[id] || {})[n];
     let panel = `<div class="muted" style="text-align:center;padding:30px 10px">Toque numa aula para marcar presença, cancelar ou remarcar.</div>`;
     if (sel) {
@@ -608,9 +629,22 @@ const P = {
       </div>`;
     }
     const rules = ["Aviso com 24h ou mais dá direito a reposição", "Falta sem aviso conta como aula dada", "Até 2 reposições por mês"];
+    const tabs = `<div class="row">${[["semana", "Semana"], ["disp", "Disponibilidade"]].map(([k, l]) => `<button class="chip dark ${G.tab === k || (!G.tab && k === "semana") ? "on" : ""}" data-act="ag-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
+    if (G.tab === "disp") {
+      const nFree = freeCells().length, nBusy = SLOTS.reduce((a, x) => a + x.days.length, 0), nBlock = Object.keys(S.av).filter((k) => S.av[k]).length;
+      return shell("prof-agenda", `
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Seus horários fixos da semana</div><h1>Agenda</h1></div>${tabs}</div>
+        <div class="row">${[[nBusy, "horas com aula", "#E6ECFF"], [nFree, "horas livres para novos alunos", "#E3F8EF"], [nBlock, "horas bloqueadas", "#F4F5F8"]].map(([v, l, bg]) => `<span style="background:${bg};border-radius:16px;padding:10px 16px"><b style="font:800 24px 'Baloo 2'">${v}</b> <span class="small" style="font-weight:700">${l}</span></span>`).join("")}</div>
+        <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Disponibilidade semanal</h2><span class="muted small">Toque num horário livre para bloquear, ou num bloqueado para liberar.</span></div>
+          <div class="scroll"><table style="min-width:720px;table-layout:fixed"><thead><tr><th style="width:64px"></th>${[1, 2, 3, 4, 5, 6].map((d) => `<th style="text-align:center">${DOW[d]}</th>`).join("")}</tr></thead><tbody>
+          ${HOURS.map((h) => `<tr><td class="muted small" style="font-weight:800;padding:4px 8px">${hh(h)}:00</td>${[1, 2, 3, 4, 5, 6].map((d) => { const o = occupied(d, h), k = d + "|" + hh(h), bl = S.av[k];
+            return `<td style="padding:3px;border-top:0">${o ? `<span style="display:block;min-height:36px;border-radius:10px;background:#E6ECFF;color:var(--blue2);font:800 12px/1.2 Nunito;padding:4px 6px;overflow-wrap:anywhere">${esc(o.who)}</span>` : `<button data-act="av-cell" data-v="${k}" aria-label="${DOW[d]} ${hh(h)}:00 ${bl ? "bloqueado" : "livre"}" style="width:100%;min-height:36px;border-radius:10px;font:700 12px Nunito;border:2px ${bl ? "dashed #C9D2EE;background:repeating-linear-gradient(135deg,#F4F5F8 0 6px,#ECEEF4 6px 12px);color:var(--soft)" : "solid #C6EEDD;background:#F5FCF9;color:#126B4D"}">${bl ? "bloqueado" : "livre"}</button>`}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+          <div class="row small" style="gap:14px"><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#E6ECFF"></i>aula fixa</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#F5FCF9;border:2px solid #C6EEDD"></i>livre</span><span class="row" style="gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:#ECEEF4;border:2px dashed #C9D2EE"></i>bloqueado (almoço, outro trabalho…)</span></div>
+          <span class="muted small">Os horários livres aparecem no cadastro de aluno e nas sugestões de reposição. Para um dia específico, como uma consulta ou uma viagem, use “Bloquear período” na aba Semana.</span></section>`);
+    }
     return shell("prof-agenda", `
       <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">${G.week ? "Próxima semana · 21 a 26 de dezembro" : "Esta semana · 14 a 19 de dezembro"}</div><h1>Agenda</h1></div>
-        <div class="row"><button class="chip dark ${G.week ? "" : "on"}" data-act="ag-week" data-v="0">Esta semana</button><button class="chip dark ${G.week ? "on" : ""}" data-act="ag-week" data-v="1">Próxima semana</button><button class="b b-coral" data-act="ag-block-open">+ Bloquear período</button></div></div>
+        <div class="row">${tabs}<button class="chip dark ${G.week ? "" : "on"}" data-act="ag-week" data-v="0">Esta semana</button><button class="chip dark ${G.week ? "on" : ""}" data-act="ag-week" data-v="1">Próxima semana</button><button class="b b-coral" data-act="ag-block-open">+ Bloquear período</button></div></div>
       ${G.blockOpen ? `<section class="card col" style="border:3px solid var(--coral)"><h2 style="font-size:22px">Bloquear período</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"><label class="col small" style="gap:6px;font-weight:800">De<input type="date" value="2026-12-24"></label><label class="col small" style="gap:6px;font-weight:800">Até<input type="date" value="2026-12-31"></label><label class="col small" style="gap:6px;font-weight:800">Motivo<input value="Recesso de fim de ano"></label></div>
         <span class="small muted">As aulas desse período são canceladas e cada aluno recebe o aviso. Você escolhe se elas geram reposição.</span><div class="row"><button class="b b-coral" data-act="ag-block">Bloquear e avisar alunos</button><button class="b b-white" data-act="ag-block-open">Cancelar</button></div></section>` : ""}
       ${G.week ? `<div class="fb" style="background:#F4F5F8;color:var(--ink);flex-direction:row;gap:10px"><b>Feriados:</b> Sex 25/12 · Natal (nacional) já vem marcado. Você pode adicionar os feriados da sua cidade.</div>` : ""}
@@ -673,7 +707,7 @@ Unit 3 – …</textarea></label>
     const secs = [];
     if (!S.perso) secs.push({ id: "all", title: "Para todos os selecionados", sub: "frases gerais da unidade", items: data });
     else for (const n of toN) {
-      if (PEOPLE[n]) secs.push({ id: n, title: n, sub: PEOPLE[n].area, items: AREA_SENT[PEOPLE[n].k] });
+      if (PEOPLE[n]) secs.push({ id: n, title: n, sub: PEOPLE[n].area, items: AREA_SENT[PEOPLE[n].k] || data.slice(0, 3) });
       else if (S.perStudent && GROUPS[n] && GROUPS[n].length) { for (const m of GROUPS[n]) secs.push({ id: n + "/" + m, title: n + " · " + m, sub: PEOPLE[m].area, items: AREA_SENT[PEOPLE[m].k] }); }
       else secs.push({ id: n, title: n, sub: "versão do grupo · trabalho em geral", items: data.slice(0, 4) });
     }
@@ -826,6 +860,25 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { e.preventDefault(); goPage(S.aula.page + 1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); goPage(S.aula.page - 1); }
 });
+function saveNg() { const g = (id) => { const e = $("#" + id); return e ? e.value.trim().slice(0, 120) : undefined; }; for (const [id, k] of [["ng-name", "name"], ["ng-email", "email"], ["ng-whats", "whats"], ["ng-level", "level"], ["ng-area", "area"], ["ng-role", "role"], ["ng-goal", "goal"], ["ng-likes", "likes"], ["ng-group", "group"]]) { const v = g(id); if (v !== undefined) S.ng[k] = v; } }
+function createNg() {
+  saveNg(); const G = S.ng, name = (G.name || "").trim();
+  if (!name) return toast("Preencha o nome");
+  const chosen = Object.keys(G.slots).filter((k) => G.slots[k]);
+  if (G.kind !== "Aluno em grupo" && !chosen.length) return toast("Escolha pelo menos um horário");
+  if (PEOPLE[name] || SLOTS.some((x) => x.who === name)) return toast("Já existe um cadastro com esse nome");
+  const when = chosen.sort().map((k) => { const [d, h] = k.split("|"); return DOW[d] + " " + h + "h"; }).join(" · ");
+  if (G.kind === "Grupo") { chosen.forEach((k, i) => { const [d, h] = k.split("|"); SLOTS.push({ id: "n" + Date.now() + i, who: name, kind: "Grupo", days: [+d], h: h + ":00", mem: [] }); }); TARGETS.push([name, "grupo · novo"]); S.newPeople.push({ kind: "Grupo", name, when }); toast("Grupo criado · link de convite pronto"); }
+  else {
+    const areaK = (AREAS.find(([l]) => l === G.area) || ["", ""])[1];
+    const gname = G.kind === "Aluno em grupo" ? (G.group || "Conversação B1") : "";
+    PEOPLE[name] = { g: gname || ("Individual · " + (G.goal || "objetivo a definir")), ini: name[0].toUpperCase(), goal: G.goal || "A definir", area: (G.area || "Outra área") + (G.role ? " · " + G.role : ""), k: areaK, likes: (G.likes || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5), terms: [], isNew: true, when: gname ? "horários do grupo " + gname : when };
+    if (gname) { SLOTS.filter((x) => x.who === gname).forEach((x) => x.mem.push(name)); toast(name + " entrou em " + gname + " · convite enviado"); }
+    else { chosen.forEach((k, i) => { const [d, h] = k.split("|"); SLOTS.push({ id: "n" + Date.now() + i, who: name, kind: "Individual", days: [+d], h: h + ":00", mem: [name] }); }); TARGETS.push([name, "individual"]); S.newPeople.push({ kind: "Individual", name, when, sub: G.goal || "aluno novo" }); toast("Aluno cadastrado · convite enviado"); }
+  }
+  S.ng = { kind: G.kind, slots: {}, area: "Tecnologia (TI)", level: "B1" };
+  S.ag.tab = "semana"; S.ag.week = 1; location.hash = "prof-agenda";
+}
 const saveOpen = () => { const t = $("#open-ans"); if (t) S.prova.ans[S.prova.q] = t.value; };
 const UNIT_FOCUS = (i) => { const u = UNITS3[i]; S.ativ.unit = i; S.ativ.tense = u[2]; S.ativ.point = u[3]; S.ativ.gen = false; S.ativ.sent = false; };
 document.addEventListener("submit", (e) => {
@@ -858,10 +911,9 @@ document.addEventListener("click", (e) => {
     case "prof-google": location.hash = "prof-painel"; return;
     case "pick-aluno": S.profAluno = v; if (location.hash === "#prof-aluno") re(); return;
     case "gf": S.grupoF = v; return re();
-    case "ng-kind": S.ng.kind = v; return re();
-    case "ng-day": S.ng.days[v] = !S.ng.days[v]; return re();
-    case "ng-join": S.ng.join = +v; return re();
-    case "ng-create": toast(S.ng.kind === "Grupo" ? "Grupo criado! Convites enviados" : "Aluno adicionado! Convite enviado"); location.hash = "prof-grupos"; return;
+    case "ng-kind": saveNg(); S.ng.kind = v; return re();
+    case "ng-slot": saveNg(); S.ng.slots[v] = !S.ng.slots[v]; return re();
+    case "ng-create": return createNg();
     case "pick-book": S.book = v; return re();
     case "add-book": S.addBook = !S.addBook; S.parsed = false; return re();
     case "parse-book": S.parsed = true; return re();
@@ -921,6 +973,8 @@ document.addEventListener("click", (e) => {
     case "perstudent": S.perStudent = !S.perStudent; return re();
     case "aula-prev": goPage(S.aula.page - 1); return;
     case "aula-next": goPage(S.aula.page + 1); return;
+    case "ag-tab": S.ag.tab = v; if (location.hash === "#prof-agenda") re(); return;
+    case "av-cell": S.av[v] = S.av[v] ? 0 : 1; return re();
     case "toast": return toast(v);
   }
 });
