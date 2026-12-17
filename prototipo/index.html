@@ -80,6 +80,28 @@ td{padding:10px 8px;border-top:2px solid var(--line2)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}.side>*{flex:none}.side .logo{padding:0 8px}.side a{white-space:nowrap;padding:9px 12px}.side .grow{display:none}.main{padding:20px 16px}}
 
+/* modo aula */
+.aula{display:grid;grid-template-columns:96px minmax(0,1fr) 320px;gap:16px;align-items:start}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{border:3px solid var(--line);border-radius:8px;background:#fff;aspect-ratio:3/4;font:800 15px "Baloo 2";color:var(--ink);min-height:44px}
+.thumbs button.on{border-color:var(--blue);background:#E6ECFF}
+.thumbs button.seen:not(.on){border-color:#9FD8C3}
+.pagebox{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:3/4;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(30,34,72,.15);overflow:hidden;container-type:inline-size}
+.pg{position:absolute;inset:0;padding:6cqw 7cqw;font-size:2.6cqw;color:#2b2f45;display:flex;flex-direction:column;gap:2.4cqw;user-select:none}
+.pg h4{margin:0;font:800 5.2cqw/1.1 "Baloo 2"}.pg .pill{align-self:flex-start;background:#1E2248;color:#fff;border-radius:99px;padding:.6cqw 2cqw;font-weight:800;font-size:2.2cqw}
+.pg .ln{height:1.4cqw;border-radius:2px;background:#E4E7F2}
+.pg .bx{border:.4cqw solid #DDE3F5;border-radius:1.4cqw;padding:2cqw 2.4cqw}
+.pagebox svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pagebox.note-mode svg{cursor:copy}
+.note{position:absolute;width:30cqw;background:#FFF3B0;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15);padding:1cqw 1.4cqw;z-index:3}
+.note.gen{background:#E6ECFF}
+.note b{display:block;font-size:2cqw;color:#7A4E00}.note.gen b{color:var(--blue2)}
+.note textarea{width:100%;border:0;background:transparent;padding:0;font:700 2.5cqw/1.3 Nunito;resize:none;min-height:9cqw;border-radius:0}
+.tool{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 14px Nunito;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tool.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+@media(max-width:1100px){.aula{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;overflow-x:auto}.thumbs button{width:64px;flex:none}}
+
 /* início */
 .start{min-height:calc(100dvh - 32px);display:grid;place-items:center;padding:24px;background:var(--blue);color:#fff}
 .start-in{max-width:880px;width:100%;display:flex;flex-direction:column;gap:22px;text-align:center;align-items:center}
@@ -133,6 +155,20 @@ const PEOPLE = {
   "Camila Rocha": { g: "Individual · inglês para reuniões", ini: "C" }, "Rafael Dias": { g: "Individual · conversação", ini: "R" },
   "Diego Lima": { g: "Conversação B1", ini: "D" }
 };
+const PAGES = {
+  54: ["A. Vocabulary · At work", "vocab"], 55: ["B. Grammar · have / has", "gram"], 56: ["C. Speaking · Your job", "speak"], 57: ["D. Practice", "prac"]
+};
+const DIARIO0 = [
+  { d: "14/12 · 18:00", unit: "Unit 5 · Past Continuous", pages: "50–53", vocab: ["suddenly", "while", "to be in charge of"], doubt: "Quando usar while e quando usar when", hw: "Ex. 3, p. 53", notes: 6 },
+  { d: "09/12 · 18:00", unit: "Unit 5 · Past Continuous", pages: "46–49", vocab: ["to run late", "commute"], doubt: "", hw: "Ex. 5, p. 49", notes: 4 },
+  { d: "07/12 · 18:00", unit: "Unit 4 · Simple Past irregulares", pages: "42–45", vocab: ["flight", "luggage"], doubt: "Pronúncia de bought e brought", hw: "Revisar lista de irregulares", notes: 9 }
+];
+function newAula(who) {
+  const isGroup = /Conversação|Business|viagem/.test(who);
+  S.aula = { who, layer: who, page: 54, tool: "pen", seen: { 54: true }, vocab: ["deadline"], doubts: [], hw: "", ended: false, group: isGroup, start: Date.now(),
+    strokes: { [who + "|55"]: [{ t: "marker", d: "M 60 300 L 330 300" }, { t: "red", d: "M 520 120 L 535 140 L 565 95" }] },
+    notes: { [who + "|54"]: [{ x: 62, y: 5, text: "Lembrar: deadline ≠ dateline. Praticar com o projeto real do trabalho." }], ["Anotações gerais|54"]: [{ x: 4, y: 84, text: "Pergunta de aquecimento: What's your biggest deadline this week?" }] } };
+}
 const TARGETS = [["Conversação B1", "grupo · 4 alunos"], ["Business English", "grupo · 3 alunos"], ["Inglês para viagem", "grupo · 5 alunos"], ["Lucas Ferreira", "individual"], ["Camila Rocha", "individual"], ["Rafael Dias", "individual"]];
 
 /* ---------- estado ---------- */
@@ -143,7 +179,7 @@ const S = {
   ativ: { unit: 5, tense: "Simple Present", point: "have / has", to: { "Conversação B1": true }, types: { "Montar a frase": true, "Completar a lacuna": true, "Escolher a certa": true, "Achar o erro": true, "Ouvir e montar": false }, gen: false, off: {}, sent: false },
   grupoF: "Todos", ng: { kind: "Grupo", days: { Seg: true, Qua: true }, join: 0 },
   book: "l3", addBook: false, parsed: false,
-  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Ana Souza"
+  bol: { s: 0, ok: {}, released: false }, provaLiberada: false, profAluno: "Lucas Ferreira", aula: null, diario: {}
 };
 let timer = null;
 const toast = (t) => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); };
@@ -188,6 +224,10 @@ const A = {
       <a href="#aluno-prova" class="card row" style="text-decoration:none;color:var(--ink);padding:14px 16px;border:2px solid var(--line);flex-wrap:nowrap">
         <span style="width:46px;height:46px;border-radius:14px;background:#FFF1D6;display:grid;place-items:center;color:#7A4E00;flex:none">${icon.exam}</span>
         <span style="flex:1"><span class="small" style="font-weight:800;color:#7A4E00">REVISÃO</span><br><b style="font:800 17px 'Baloo 2'">Units 4 a 6</b><br><span class="muted small">${provaTempoTxt()}</span></span><b aria-hidden="true">›</b></a>
+      <div class="card col" style="padding:14px 16px;gap:8px;border:2px solid #C6EEDD"><div class="row" style="justify-content:space-between"><b style="font:800 17px 'Baloo 2'">Resumo da última aula</b><span class="muted small">14/12</span></div>
+        <span class="small">Unit 5 · páginas 50 a 53. Você perguntou quando usar <b>while</b> e <b>when</b>.</span>
+        <div class="row" style="gap:6px">${["suddenly", "while", "to be in charge of"].map((w) => `<span class="tag">${w}</span>`).join("")}</div>
+        <span class="small"><b>Para a próxima aula:</b> exercício 3, página 53</span></div>
       <h2 style="font-size:21px">Meu progresso no livro</h2>
       <div class="card col" style="padding:14px 16px">${prog.map(([n, v, c]) => `<div><div class="row small" style="justify-content:space-between;font-weight:800"><span>${n}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div>`).join("")}</div>
     </div>${tabbar("inicio")}</div>`;
@@ -299,7 +339,7 @@ function provaTempoTxt() { const c = S.provaCfg; return "5 questões · " + (c.t
 function provaMinutes() { const c = S.provaCfg; return c.time === "Sem tempo" ? 0 : c.time === "Personalizado" ? +c.custom || 30 : parseInt(c.time, 10); }
 
 /* ---------- PROFESSOR ---------- */
-const menu = [["prof-painel", "Painel"], ["prof-grupos", "Agenda e alunos"], ["prof-livros", "Livros"], ["prof-atividade", "Atividades"], ["prof-prova", "Revisões"]];
+const menu = [["prof-painel", "Painel"], ["prof-aula", "Modo aula"], ["prof-grupos", "Agenda e alunos"], ["prof-livros", "Livros"], ["prof-atividade", "Atividades"], ["prof-prova", "Revisões"]];
 const shell = (on, inner) => `<div class="app"><nav class="side" aria-label="Menu do professor"><span class="logo"><b>Aa</b>Falaê <span style="color:var(--sun)">Teacher</span></span>
   ${menu.map(([h, l]) => `<a href="#${h}" class="${on === h ? "on" : ""}">${l}</a>`).join("")}<span class="grow" style="flex:1"></span><a href="#prof-login">Sair</a></nav><main class="main">${inner}</main></div>`;
 const sel = (opts, id) => `<select${id ? ` id="${id}"` : ""}>${opts.map((o) => `<option>${o}</option>`).join("")}</select>`;
@@ -327,7 +367,7 @@ const P = {
     const cls = [["Conversação B1", "Grupo · Seg e qua 19h", "4 alunos · Livro 3 · Unit 6", 81, "var(--blue)", "prof-turma", ""], ["Business English", "Grupo · Ter e qui 20h", "3 alunos · Livro 4 · Unit 2", 76, "var(--orange)", "prof-turma", ""], ["Lucas Ferreira", "Individual · Seg e qua 18h", "entrevista em janeiro · Livro 3 · Unit 5", 74, "var(--violet)", "prof-aluno", "Lucas Ferreira"]];
     const acts = [["Rotina no trabalho", "Unit 6 · have / has", "Conversação B1", "3/4", "78%", "19/12"], ["Revisão Units 4–6", "Livro 3", "Conversação B1", "3/4", "7,9", "corrigir"], ["Fale de você", "Unit 1 · entrevista", "Lucas Ferreira", "1/1", "90%", "encerrada"], ["Já fez isso?", "Unit 7 · Present Perfect", "Business English", "3/3", "80%", "encerrada"]];
     return shell("prof-painel", `
-      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Boa tarde, Marina!</h1></div><a class="b b-coral" href="#prof-atividade">+ Nova atividade com IA</a></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Boa tarde, Marina!</h1></div><div class="row"><a class="b b-sun" href="#prof-aula" data-act="start-aula" data-v="Lucas Ferreira">Iniciar aula das 18:00 · Lucas</a><a class="b b-coral" href="#prof-atividade">+ Nova atividade com IA</a></div></div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))">${[["3 + 3", "grupos e individuais"], ["15", "alunos ativos"], ["4", "atividades abertas"], ["79%", "média da semana"]].map(([v, l]) => `<div class="card" style="padding:18px"><b style="font:800 34px/1 'Baloo 2'">${v}</b><div class="muted">${l}</div></div>`).join("")}</div>
       <h2 style="font-size:24px">Destaques</h2>
       <div class="grid">${cls.map(([n, c, m, v, col, h, who]) => `<a href="#${h}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="card col" style="text-decoration:none;color:var(--ink);border:2px solid var(--line);gap:8px"><div class="row" style="justify-content:space-between"><b style="font:800 22px 'Baloo 2'">${n}</b><span class="tag">${c}</span></div><span class="muted small">${m}</span><div class="bar"><i style="width:${v}%;background:${col}"></i></div><b class="small">Média ${v}%</b></a>`).join("")}</div>
@@ -346,7 +386,7 @@ const P = {
     return shell("prof-grupos", `
       <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Quarta, 16 de dezembro</div><h1>Agenda e alunos</h1></div><a class="b b-coral" href="#prof-novogrupo">+ Novo grupo ou aluno</a></div>
       <section class="col" style="background:var(--ink);color:#fff;border-radius:24px;padding:20px"><h2 style="font-size:22px">Hoje</h2>
-        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${today.map(([h, n, m, l, who, hi]) => `<a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="row" style="background:${hi ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:18px;padding:14px;text-decoration:none;flex-wrap:nowrap"><b style="font:800 22px 'Baloo 2';color:${hi ? "var(--ink)" : "var(--blue2)"};min-width:60px">${h}</b><span><b>${n}</b><br><span class="small" style="font-weight:700;color:${hi ? "var(--ink)" : "var(--soft)"}">${m}</span></span></a>`).join("")}</div></section>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${today.map(([h, n, m, l, who, hi]) => `<div class="col" style="background:${hi ? "var(--sun)" : "#fff"};color:var(--ink);border-radius:18px;padding:14px;gap:10px"><a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="row" style="color:var(--ink);text-decoration:none;flex-wrap:nowrap"><b style="font:800 22px 'Baloo 2';color:${hi ? "var(--ink)" : "var(--blue2)"};min-width:60px">${h}</b><span><b>${n}</b><br><span class="small" style="font-weight:700;color:${hi ? "var(--ink)" : "var(--soft)"}">${m}</span></span></a><a class="b ${hi ? "b-dark" : "b-white"}" style="min-height:42px;font-size:15px" href="#prof-aula" data-act="start-aula" data-v="${n}">Iniciar aula</a></div>`).join("")}</div></section>
       <div class="row">${["Todos", "Grupos", "Individuais"].map((f) => `<button class="chip dark ${S.grupoF === f ? "on" : ""}" data-act="gf" data-v="${f}">${f}</button>`).join("")}</div>
       <div class="grid">${all.filter((g) => S.grupoF === "Todos" || g[0] === map[S.grupoF]).map(([k, n, w, p, c, b, x, l, who]) => `<a href="#${l}" ${who ? `data-act="pick-aluno" data-v="${who}"` : ""} class="card col" style="text-decoration:none;color:var(--ink);border:2px solid var(--line);gap:10px">
         <div class="row" style="justify-content:space-between"><span class="tag" style="background:${K[k][0]};color:${K[k][1]}">${k}</span><span class="muted small">${w}</span></div><b style="font:800 22px/1.1 'Baloo 2'">${n}</b>
@@ -388,7 +428,7 @@ const P = {
         <div class="row" style="background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:10px 14px"><div><div class="muted" style="font-size:12px">Link de convite</div><b style="color:var(--blue2)">falae.app/g/conversacao-b1</b></div><button class="chip" data-act="toast" data-v="Link copiado">Copiar</button></div></div>
       <section class="card row" style="gap:16px"><span style="width:52px;height:52px;border-radius:16px;background:#E6ECFF;color:var(--blue2);display:grid;place-items:center">${icon.book}</span>
         <div style="flex:1 1 260px"><b style="font:800 20px 'Baloo 2'">Livro 3 · B1 · Unit 6 — Work life</b><div class="bar" style="margin:6px 0"><i style="width:50%;background:var(--blue)"></i></div><span class="muted small">6 de 12 unidades · próxima: Unit 7 · Present Perfect</span></div>
-        <a class="b b-white" href="#prof-livros">Ver livro</a><button class="b b-sun" data-act="toast" data-v="O grupo passaria para a Unit 7 e as atividades sugeridas mudariam">Avançar para Unit 7</button></section>
+        <a class="b b-white" href="#prof-livros">Ver livro</a><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="Conversação B1">Iniciar aula</a><button class="b b-sun" data-act="toast" data-v="O grupo passaria para a Unit 7 e as atividades sugeridas mudariam">Avançar para Unit 7</button></section>
       <div class="split"><section class="card col" style="flex:2 1 520px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Alunos</h2><span class="row small" style="gap:10px;font-weight:800">${["Present", "Past", "Past Cont.", "Pres. Perfect"].map((t, i) => `<span class="row" style="gap:4px"><i style="width:10px;height:10px;border-radius:3px;background:${C[i]}"></i>${t}</span>`).join("")}</span></div>
         <div class="scroll"><table style="min-width:580px"><thead><tr><th>Aluno</th><th>Feitas</th><th>Média</th><th>Domínio por tempo</th><th>Última</th></tr></thead><tbody>
         ${rows.map(([n, d, m, v, s]) => `<tr><td>${alunoLink(n, `<span class="av" style="background:#E6ECFF">${n[0]}</span>${n}`, "display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800")}</td><td>${d}</td><td><b>${m}</b></td><td><span style="display:flex;gap:4px;align-items:flex-end;height:30px">${v.map((x, i) => `<i style="width:14px;border-radius:4px;height:${Math.max(x * 0.3, 4)}px;background:${x ? C[i] : "var(--line2)"}"></i>`).join("")}</span></td><td><span class="tag" style="${s.includes("atrasada") ? "background:#FFECE8;color:#8F2A1C" : "background:#E3F8EF;color:#126B4D"}">${s}</span></td></tr>`).join("")}</tbody></table></div></section>
@@ -404,6 +444,14 @@ const P = {
       <a href="#prof-grupos" class="small" style="font-weight:800;text-decoration:none">← Agenda e alunos</a>
       <div class="card row" style="gap:18px"><span class="av" style="width:72px;height:72px;font-size:34px">${info.ini}</span><div style="flex:1 1 220px"><h1 style="font-size:36px">${esc(who)}</h1><div class="muted">${esc(info.g)} · Livro 3 · último acesso hoje, 14:20</div></div>
         <div class="row">${[["14", "atividades", "#E6ECFF"], ["82%", "média", "#E3F8EF"], ["6/12", "units do livro", "#FFF1D6"]].map(([v, l, b]) => `<div style="background:${b};border-radius:18px;padding:10px 16px;text-align:center"><b style="font:800 26px/1 'Baloo 2'">${v}</b><div style="font-size:12px;font-weight:800">${l}</div></div>`).join("")}</div></div>
+      <section class="card col" id="diario"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Diário de aulas</h2><a class="b b-dark" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="min-height:42px;font-size:15px">Iniciar aula</a></div>
+        ${[...(S.diario[who] || []), ...DIARIO0].map((e, i) => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:14px;${i ? "border-top:2px solid var(--line2);padding-top:12px" : ""}">
+          <span style="min-width:92px"><b>${e.d.split(" · ")[0]}</b><br><span class="muted small">${e.d.split(" · ")[1] || ""}</span></span>
+          <span style="flex:1" class="col small"><span style="gap:4px"><b>Livro 3 · ${esc(e.unit)}</b> · páginas ${esc(e.pages)} · ${e.notes} anotações${e.isNew ? ' <span class="tag" style="background:#E3F8EF;color:#126B4D">nova</span>' : ""}</span>
+            ${e.vocab.length ? `<span class="row" style="gap:6px">${e.vocab.map((w) => `<span class="tag">${esc(w)}</span>`).join("")}</span>` : ""}
+            ${e.doubt ? `<span><b>Dúvida:</b> ${esc(e.doubt)}</span>` : ""}${e.hw ? `<span><b>Dever:</b> ${esc(e.hw)}</span>` : ""}</span>
+          <a class="chip" href="#prof-aula" data-act="start-aula" data-v="${esc(who)}" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap">Abrir anotações</a></div>`).join("")}
+        <div class="row small muted" style="border-top:2px dashed var(--line);padding-top:10px">Arquivo importado: <span class="tag" style="background:#F4F7FF;color:var(--soft)">livro3_lucas_anotado_v2.pdf</span><span class="tag" style="background:#F4F7FF;color:var(--soft)">livro3_lucas_FINAL.pdf</span> versões antigas guardadas no histórico</div></section>
       <div class="split"><section class="card col"><h2 style="font-size:22px">Domínio por unidade</h2>${m.map(([n, v, k]) => `<div><div class="row small" style="justify-content:space-between;font-weight:800"><span>${n}</span><span>${v === null ? "ainda não aplicada" : v + "%"}</span></div><div class="bar"><i style="width:${v || 0}%;background:${C[k]}"></i></div></div>`).join("")}</section>
         <section class="col" style="gap:16px"><div class="card col"><h2 style="font-size:22px">Erros mais frequentes</h2>
           <div style="background:#FFECE8;border-radius:16px;padding:10px 14px"><b>Usa <i>has</i> depois de <i>does</i> · 4 vezes</b><div class="small" style="color:#8F2A1C;font-weight:600">Does your manager has a team? → Does your manager have a team?</div></div>
@@ -411,6 +459,63 @@ const P = {
           <div class="col" style="background:#F1EBFF;border-radius:24px;padding:20px;color:#33215F"><b class="row" style="font:800 20px 'Baloo 2';color:#4B2DB8;gap:8px">${icon.spark}Sugestão da IA</b><span style="font-weight:600">Reforço de 8 questões com o vocabulário da Unit 6: perguntas e negativas com <b>does + have</b> e frases com <b>were</b>.</span><a class="b b-violet" href="#prof-atividade" style="align-self:flex-start">Revisar e enviar reforço</a></div></section></div>
       <section class="card col"><h2 style="font-size:22px">Histórico de atividades e revisões</h2><div class="scroll"><table style="min-width:620px"><thead><tr><th>Data</th><th>Atividade</th><th>Unidade</th><th>Nota</th><th>Tempo</th><th>Tentativas</th></tr></thead><tbody>
         ${h.map(([d, t, c, n, tm, tr, k]) => `<tr><td class="muted">${d}</td><td><b>${t}</b></td><td><span class="tag" style="background:#F4F7FF;color:var(--ink);border-left:4px solid ${C[k]}">${c}</span></td><td><b>${n}</b></td><td>${tm}</td><td>${tr}</td></tr>`).join("")}</tbody></table></div></section>`);
+  },
+  aula() {
+    if (!S.aula) newAula("Lucas Ferreira");
+    const A_ = S.aula, key = A_.layer + "|" + A_.page, gkey = "Anotações gerais|" + A_.page;
+    const layers = [A_.who, "Anotações gerais"];
+    if (A_.ended) return P.aulaResumo();
+    const mins = Math.max(1, Math.round((Date.now() - A_.start) / 60000));
+    const tools = [["pen", "Caneta", "#2A4FD6"], ["red", "Correção", "#E5432C"], ["marker", "Marca-texto", "#FFC83D"], ["note", "Nota", "#FFF3B0"]];
+    const notesHtml = (arr, gen, k) => (arr || []).map((n, i) => `<div class="note ${gen ? "gen" : ""}" style="left:${n.x}%;top:${n.y}%"><b>${gen ? "Geral" : esc(A_.who)}</b><textarea data-note="${k}|${i}" aria-label="Nota">${esc(n.text)}</textarea></div>`).join("");
+    const showGen = A_.layer !== "Anotações gerais";
+    return shell("prof-aula", `
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="muted">Modo aula · ${mins} min · Livro 3 · B1 · Unit 6</div><h1>${esc(A_.who)}</h1></div>
+        <div class="row"><span class="muted small" style="font-weight:800">Camada:</span>${layers.map((l) => `<button class="chip ${A_.layer === l ? "on" : ""}" data-act="aula-layer" data-v="${esc(l)}">${esc(l)}</button>`).join("")}<button class="b b-coral" data-act="aula-end">Encerrar aula</button></div></div>
+      <div class="row">${tools.map(([t, l, c]) => `<button class="tool ${A_.tool === t ? "on" : ""}" data-act="aula-tool" data-v="${t}"><span class="dot" style="background:${c};border:1px solid rgba(0,0,0,.15)"></span>${l}</button>`).join("")}
+        <button class="tool" data-act="aula-undo">Desfazer</button><button class="tool" data-act="aula-clear">Limpar página</button>
+        <span class="muted small">${A_.tool === "note" ? "Toque na página para colar uma nota." : "Desenhe na página com o mouse, o dedo ou a caneta do tablet."}</span></div>
+      <div class="aula">
+        <div class="thumbs" aria-label="Páginas">${Object.keys(PAGES).map((n) => `<button class="${+n === A_.page ? "on" : ""} ${A_.seen[n] ? "seen" : ""}" data-act="aula-page" data-v="${n}">p. ${n}</button>`).join("")}</div>
+        <div>
+          <div class="pagebox ${A_.tool === "note" ? "note-mode" : ""}" id="pagebox">${pageHTML(A_.page)}
+            <svg id="ink" viewBox="0 0 600 800" preserveAspectRatio="none" aria-label="Camada de anotações">
+              ${showGen ? (A_.strokes[gkey] || []).map((st) => strokeSvg(st, 0.35)).join("") : ""}
+              ${(A_.strokes[key] || []).map((st) => strokeSvg(st, 1)).join("")}</svg>
+            ${showGen ? notesHtml(A_.notes[gkey], true, gkey) : ""}${notesHtml(A_.notes[key], A_.layer === "Anotações gerais", key)}
+          </div>
+          <p class="muted small" style="text-align:center;margin:8px 0 0">Página ilustrativa. O livro original nunca é alterado: as anotações ficam numa camada de ${esc(A_.layer)}.</p>
+        </div>
+        <section class="card col" style="gap:14px">
+          <h2 style="font-size:22px">Nesta aula</h2>
+          <div class="col" style="gap:6px"><b class="small">Páginas vistas</b><span>${Object.keys(A_.seen).map((p) => "p. " + p).join(" · ")}</span></div>
+          <div class="col" style="gap:6px"><b class="small">Palavras novas</b><div class="row" style="gap:6px">${A_.vocab.map((w, i) => `<button class="tag" style="border:0;cursor:pointer" data-act="aula-rmvocab" data-v="${i}" aria-label="Remover ${esc(w)}">${esc(w)} ×</button>`).join("")}</div>
+            <div class="row" style="flex-wrap:nowrap"><input id="in-vocab" placeholder="ex.: to be in charge of" style="padding:9px 12px"><button class="chip" data-act="aula-vocab">Adicionar</button></div></div>
+          <div class="col" style="gap:6px"><b class="small">Dúvidas ${A_.group ? "do grupo" : "do aluno"}</b>${A_.doubts.map((d) => `<span class="small">• ${esc(d)}</span>`).join("")}
+            <div class="row" style="flex-wrap:nowrap"><input id="in-doubt" placeholder="ex.: have × have got" style="padding:9px 12px"><button class="chip" data-act="aula-doubt">Registrar</button></div></div>
+          <label class="col small" style="gap:6px;font-weight:800">Dever de casa<input id="in-hw" value="${esc(A_.hw)}" placeholder="ex.: Ex. 4, p. 57" style="padding:9px 12px"></label>
+          <button class="b b-coral" data-act="aula-end">Encerrar aula</button>
+        </section>
+      </div>`);
+  },
+  aulaResumo() {
+    const A_ = S.aula, pages = Object.keys(A_.seen).sort();
+    const nNotes = Object.keys(A_.strokes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.strokes[k].length, 0) + Object.keys(A_.notes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.notes[k].length, 0);
+    const first = A_.group ? "pessoal" : A_.who.split(" ")[0];
+    const txt = `Oi, ${first}! Hoje trabalhamos a Unit 6 · Work life (páginas ${pages.join(", ")}), com foco em have / has no contexto de trabalho.` + (A_.vocab.length ? ` Palavras novas: ${A_.vocab.join(", ")}.` : "") + (A_.doubts.length ? ` Sobre a dúvida (${A_.doubts.join("; ")}): vamos retomar com exemplos na próxima aula.` : "") + (A_.hw ? ` Para a próxima aula: ${A_.hw}.` : "") + " Bom estudo!";
+    return shell("prof-aula", `
+      <div><div class="muted">Aula encerrada · 16/12 · 18:00</div><h1>Resumo da aula · ${esc(A_.who)}</h1></div>
+      <div class="split">
+        <section class="card col"><h2 style="font-size:22px">Registro para o diário</h2>
+          <div class="small col" style="gap:8px"><span><b>Livro:</b> Livro 3 · B1 · Unit 6 — Work life</span><span><b>Páginas:</b> ${pages.join(", ")}</span><span><b>Anotações na camada:</b> ${nNotes}</span>
+          <span><b>Palavras novas:</b> ${A_.vocab.map((w) => `<span class="tag">${esc(w)}</span>`).join(" ") || "nenhuma"}</span>
+          <span><b>Dúvidas:</b> ${A_.doubts.map(esc).join("; ") || "nenhuma"}</span><span><b>Dever:</b> ${esc(A_.hw) || "nenhum"}</span></div></section>
+        <section class="card col"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Mensagem para ${A_.group ? "o grupo" : "o aluno"}</h2><span class="tag" style="background:#F1EBFF;color:#4B2DB8">Rascunho da IA</span></div>
+          <textarea rows="6" aria-label="Resumo para o aluno">${esc(txt)}</textarea>
+          <span class="muted small">Você edita antes de enviar. O aluno recebe no app, com as palavras novas e o dever.</span></section></div>
+      <div class="row"><button class="b b-green" data-act="aula-save">Salvar no diário e enviar</button>
+        <a class="b b-violet" href="#prof-atividade" data-act="unit-ativ" data-v="5">${icon.spark} Gerar atividade com o que vimos</a>
+        <button class="b b-white" data-act="aula-back">Voltar para a aula</button></div>`);
   },
   livros() {
     const b = BOOKS.find((x) => x.id === S.book);
@@ -505,6 +610,37 @@ Unit 3 – …</textarea></label>
   }
 };
 
+function pageHTML(n) {
+  const [title, kind] = PAGES[n];
+  const lines = (k) => Array.from({ length: k }, (_, i) => `<div class="ln" style="width:${[96, 88, 92, 70, 84][i % 5]}%"></div>`).join("");
+  let body = "";
+  if (kind === "vocab") body = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw">${["meeting", "deadline", "colleague", "manager", "client", "schedule"].map((w) => `<div class="bx" style="text-align:center;font-weight:800">${w}</div>`).join("")}</div>${lines(4)}<div class="bx"><b>Match the words to the definitions.</b>${lines(3)}</div>`;
+  if (kind === "gram") body = `<div class="bx"><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;font-weight:800"><span>I / you / we / they</span><span>have</span><span>he / she / it</span><span>has</span></div></div><div><b>Questions:</b> Do you have…? / Does she have…?</div>${lines(3)}<div class="bx">1. My team ___ a meeting every Monday.<br>2. ___ your manager have an assistant?<br>3. She ___ two clients in São Paulo.</div>`;
+  if (kind === "speak") body = `<div class="bx">• What do you do?<br>• Do you have a lot of meetings?<br>• Does your company have a remote policy?</div>${lines(5)}<div class="bx"><b>Work in pairs.</b> Interview your partner about their job.</div>`;
+  if (kind === "prac") body = `<div class="bx">${[1, 2, 3, 4, 5].map((i) => `${i}. ${lines(1)}`).join("")}</div>${lines(4)}<div class="bx"><b>Write</b> five sentences about your work week.</div>`;
+  return `<div class="pg" aria-hidden="true"><span class="pill">Unit 6 · Work life</span><h4>${title}</h4>${body}<div style="margin-top:auto;text-align:right;color:#9AA0B8;font-weight:800">${n}</div></div>`;
+}
+const STROKE = { pen: ["#2A4FD6", 3, 1], red: ["#E5432C", 3.5, 1], marker: ["#FFC83D", 22, 0.45] };
+const strokeSvg = (st, fade) => { const [c, w, o] = STROKE[st.t] || STROKE.pen; return `<path d="${st.d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${o * fade}" stroke-linecap="round" stroke-linejoin="round"/>`; };
+function setupInk() {
+  const svg = $("#ink"), box = $("#pagebox"); if (!svg || !S.aula) return;
+  const A_ = S.aula, key = () => A_.layer + "|" + A_.page;
+  const pt = (e) => { const r = svg.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 600), Math.round((e.clientY - r.top) / r.height * 800)]; };
+  let path = null, d = "";
+  svg.addEventListener("pointerdown", (e) => {
+    if (A_.tool === "note") { const r = box.getBoundingClientRect(); const x = Math.min(68, Math.max(0, (e.clientX - r.left) / r.width * 100)), y = Math.min(88, Math.max(0, (e.clientY - r.top) / r.height * 100)); (A_.notes[key()] ||= []).push({ x: Math.round(x), y: Math.round(y), text: "" }); render(true); const t = [...document.querySelectorAll("[data-note]")].pop(); if (t) t.focus(); return; }
+    e.preventDefault(); svg.setPointerCapture(e.pointerId);
+    const [x, y] = pt(e); d = `M ${x} ${y}`;
+    path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const [c, w, o] = STROKE[A_.tool];
+    Object.entries({ fill: "none", stroke: c, "stroke-width": w, "stroke-opacity": o, "stroke-linecap": "round", "stroke-linejoin": "round", d }).forEach(([k, v]) => path.setAttribute(k, v));
+    svg.appendChild(path);
+  });
+  svg.addEventListener("pointermove", (e) => { if (!path) return; const [x, y] = pt(e); d += ` L ${x} ${y}`; path.setAttribute("d", d); });
+  const end = () => { if (!path) return; if (d.includes("L")) (A_.strokes[key()] ||= []).push({ t: A_.tool, d }); else path.remove(); path = null; };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+}
+
 /* ---------- início ---------- */
 const inicio = () => `<div class="start"><div class="start-in">
   <span class="logo" style="font-size:28px"><b style="width:48px;height:48px;font-size:22px">Aa</b>Falaê English</span>
@@ -520,7 +656,7 @@ const inicio = () => `<div class="start"><div class="start-in">
 const routes = {
   "": inicio,
   "aluno-entrar": A.entrar, "aluno-inicio": A.inicio, "aluno-atividade": A.atividade, "aluno-resultado": A.resultado, "aluno-historico": A.historico, "aluno-prova": A.prova,
-  "prof-login": P.login, "prof-painel": P.painel, "prof-grupos": P.grupos, "prof-novogrupo": P.novogrupo, "prof-turma": P.turma, "prof-aluno": P.aluno, "prof-livros": P.livros, "prof-atividade": P.atividade, "prof-prova": P.prova, "prof-boletim": P.boletim
+  "prof-login": P.login, "prof-painel": P.painel, "prof-grupos": P.grupos, "prof-novogrupo": P.novogrupo, "prof-turma": P.turma, "prof-aluno": P.aluno, "prof-livros": P.livros, "prof-aula": P.aula, "prof-atividade": P.atividade, "prof-prova": P.prova, "prof-boletim": P.boletim
 };
 const route = () => location.hash.slice(1);
 function render(keepScroll) {
@@ -529,6 +665,7 @@ function render(keepScroll) {
   $("#app").innerHTML = fn();
   $("#proto-links").innerHTML = r.startsWith("aluno") ? `<a href="#prof-painel">Ver lado do professor</a> · <a href="#">Início</a>` : r.startsWith("prof") ? `<a href="#aluno-inicio">Ver lado do aluno</a> · <a href="#">Início</a>` : "";
   window.scrollTo(0, keepScroll ? y : 0);
+  if (r === "prof-aula") setupInk();
   clearInterval(timer);
   if (r === "aluno-prova" && !S.prova.done && provaMinutes()) {
     if (!S.prova.end) S.prova.end = Date.now() + provaMinutes() * 60000;
@@ -593,10 +730,30 @@ document.addEventListener("click", (e) => {
     case "bl-s": S.bol.s = +v; return re();
     case "bl-ok": S.bol.ok[S.bol.s] = !S.bol.ok[S.bol.s]; return re();
     case "bl-release": S.bol.released = !S.bol.released; if (S.bol.released) toast("Notas liberadas · alunos notificados"); return re();
+    case "start-aula": newAula(v); if (location.hash === "#prof-aula") render(); return;
+    case "aula-layer": S.aula.layer = v; return re();
+    case "aula-tool": S.aula.tool = v; return re();
+    case "aula-page": S.aula.page = +v; S.aula.seen[v] = true; return re();
+    case "aula-undo": { const k = S.aula.layer + "|" + S.aula.page; (S.aula.strokes[k] || []).pop(); return re(); }
+    case "aula-clear": { const k = S.aula.layer + "|" + S.aula.page; delete S.aula.strokes[k]; delete S.aula.notes[k]; return re(); }
+    case "aula-vocab": { const i = $("#in-vocab"); if (i && i.value.trim()) S.aula.vocab.push(i.value.trim().slice(0, 40)); return re(); }
+    case "aula-rmvocab": S.aula.vocab.splice(+v, 1); return re();
+    case "aula-doubt": { const i = $("#in-doubt"); if (i && i.value.trim()) S.aula.doubts.push(i.value.trim().slice(0, 120)); return re(); }
+    case "aula-end": { const h = $("#in-hw"); if (h) S.aula.hw = h.value.trim().slice(0, 120); S.aula.ended = true; return render(); }
+    case "aula-back": S.aula.ended = false; return render();
+    case "aula-save": { const A_ = S.aula, pages = Object.keys(A_.seen).sort(); const n = Object.keys(A_.strokes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.strokes[k].length, 0) + Object.keys(A_.notes).filter((k) => k.startsWith(A_.layer + "|")).reduce((a, k) => a + A_.notes[k].length, 0);
+      (S.diario[A_.who] ||= []).unshift({ d: "16/12 · 18:00", unit: "Unit 6 · Work life", pages: pages[0] + (pages.length > 1 ? "–" + pages[pages.length - 1] : ""), vocab: [...A_.vocab], doubt: A_.doubts.join("; "), hw: A_.hw, notes: n, isNew: true });
+      toast("Aula salva no diário · resumo enviado"); if (PEOPLE[A_.who]) { S.profAluno = A_.who; location.hash = "prof-aluno"; } else location.hash = "prof-turma"; S.aula = null; return; }
     case "toast": return toast(v);
   }
 });
+document.addEventListener("input", (e) => {
+  const k = e.target.dataset && e.target.dataset.note; if (!k || !S.aula) return;
+  const [layer, page, i] = k.split("|"); const arr = S.aula.notes[layer + "|" + page]; if (arr && arr[+i]) arr[+i].text = e.target.value.slice(0, 300);
+  if (e.target.id === "in-hw") S.aula.hw = e.target.value;
+});
 document.addEventListener("change", (e) => {
+  if (e.target.id === "in-hw" && S.aula) S.aula.hw = e.target.value.slice(0, 120);
   if (e.target.id === "pv-min") { S.provaCfg.custom = Math.min(180, Math.max(5, +e.target.value || 30)); S.prova.end = null; render(true); }
   if (e.target.id === "at-unit") { UNIT_FOCUS(+e.target.value); render(true); }
 });
