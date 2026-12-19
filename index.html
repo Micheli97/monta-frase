@@ -56,6 +56,9 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .tcard .tex{display:flex;flex-direction:column;gap:2px;border-left:5px solid;padding:4px 0 4px 10px;font-size:15px}
 .tcard .tex b{font-weight:800}.tcard .tex i{font-style:normal;color:var(--soft);font-weight:600;font-size:14px}
 .tcard mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--coral)}
+.ttip{display:flex;flex-direction:column;gap:3px;background:#fff8ec;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.35}
+.ttip>b{font-family:Fredoka;font-size:15px;color:var(--coral)}.ttip em{font-style:normal;font-weight:800}.ttip u{text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:2px}
+.ttip.big{font-size:16px;padding:12px 14px}.ttip.big>b{font-size:19px}
 .tcard small{color:var(--soft);font-weight:700;margin-top:auto}
 .tcard[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral) inset}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -175,11 +178,16 @@ const TENSES=[
  def:"Para uma ação que estava em andamento num momento do passado, muitas vezes interrompida por outra.",ex:["I <mark>was reading</mark> when the phone rang.","Eu estava lendo quando o telefone tocou."],
  rule:"Para uma ação que estava acontecendo num momento do passado. É muito usado com o Simple Past: a ação longa (was/were + -ing) é interrompida por uma ação curta. Use while antes da ação longa e when antes da curta.",
  forms:[["Afirmativa","Sujeito + was/were + verbo-ing"],["Negativa","Sujeito + wasn't/weren't + verbo-ing"],["Pergunta","Was/Were + sujeito + verbo-ing?"]],
+ tips:[["Was ou were?","<b>was</b> com I, he, she, it e nomes no singular · <b>were</b> com you, we, they e nomes no plural","She <u>was</u> cooking. · They <u>were</u> waiting."],
+  ["Wasn't e weren't","São as negativas: <b>wasn't</b> = was not · <b>weren't</b> = were not. Seguem a mesma regra do was/were.","I <u>wasn't</u> sleeping. · We <u>weren't</u> listening."]],
  markers:["while","when","at 8 p.m. yesterday","all morning"],exs:["I was reading when the phone rang.","They weren't sleeping.","Were you working at nine?"]},
 {id:"pperf",name:"Present Perfect",pt:"Presente perfeito",color:"#a9c7ff",
  def:"Liga o passado ao presente: experiências de vida, algo que acabou de acontecer ou que ainda continua.",ex:["<mark>Have</mark> you ever <mark>eaten</mark> sushi?","Você já comeu sushi?"],
  rule:"Liga o passado ao presente: experiências de vida (ever/never), algo que acabou de acontecer (just/already/yet) ou que começou no passado e continua (for/since). Não usamos com tempo terminado, como yesterday.",
  forms:[["Afirmativa","Sujeito + have/has + particípio"],["Negativa","Sujeito + haven't/hasn't + particípio"],["Pergunta","Have/Has + sujeito + particípio?"]],
+ tips:[["Have ou has?","<b>have</b> com I, you, we, they · <b>has</b> com he, she, it","I <u>have</u> finished. · She <u>has</u> finished."],
+  ["Have you ever…?","Use <b>ever</b> (alguma vez na vida) para perguntar sobre <b>experiências</b>. Fica entre o sujeito e o particípio. Na resposta negativa, use <b>never</b>.","<u>Have</u> you <u>ever</u> eaten sushi? · No, I've <u>never</u> eaten sushi."],
+  ["Só have, sem ever","Nas <b>afirmativas</b> e quando não é sobre \"alguma vez na vida\": algo recente (just, already, yet) ou que continua (for, since). Não se usa ever em afirmativa.","I <u>have</u> just eaten. · <u>Have</u> you finished yet? · She <u>has</u> lived here for 5 years."]],
  markers:["ever","never","just","already","yet","for","since"],exs:["I have been to Chile.","She hasn't finished yet.","Have you ever eaten sushi?"]}
 ];
 const LV=["Básico","Intermediário","Avançado"];
@@ -227,7 +235,7 @@ function renderHome(){
  const m=$("aula-msg");m.classList.toggle("hide",!cfg?.msg);m.textContent=cfg?.msg?"📌 "+cfg.msg:"";
  const tl=TENSES.filter(t=>tenseOk(t.id));
  $("tenses").innerHTML=[...tl.map(t=>`<button class="tcard" style="border-top-color:${t.color}" data-tense="${t.id}" aria-pressed="${S.tense===t.id}">
-  <h3>${t.name}</h3><em>${t.pt}</em><p class="tdef">${esc(t.def)}</p><code>${esc(t.forms[0][1])}</code><span class="tex" style="border-left-color:${t.color}"><b>${t.ex[0]}</b><i>${esc(t.ex[1])}</i></span><small>${SENT.filter(s=>match(s,{tense:t.id})).length} frases</small></button>`),
+  <h3>${t.name}</h3><em>${t.pt}</em><p class="tdef">${esc(t.def)}</p><code>${esc(t.forms[0][1])}</code><span class="tex" style="border-left-color:${t.color}"><b>${t.ex[0]}</b><i>${esc(t.ex[1])}</i></span>${(t.tips||[]).map(x=>`<span class="ttip"><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></span>`).join("")}<small>${SENT.filter(s=>match(s,{tense:t.id})).length} frases</small></button>`),
   tl.length>1?`<button class="tcard" style="border-top-color:var(--deep)" data-tense="all" aria-pressed="${S.tense==="all"}"><h3>Misturar todos</h3><em>Desafio: tempos misturados</em><p class="tdef">Frases de todos os tempos na mesma rodada, para treinar qual usar em cada situação.</p><code>${tl.map(t=>t.name).join(" · ")}</code><small>${SENT.filter(s=>match(s,{tense:"all"})).length} frases</small></button>`:""].join("");
  const th=THEMES.filter(t=>themeOk(t.id));
  $("themes").innerHTML=(th.length>1?[`<button class="chip" data-theme="all" aria-pressed="${S.theme==="all"}">🌈 Todos<span>${SENT.filter(s=>match(s,{theme:"all"})).length}</span></button>`]:[]).concat(th.map(t=>{const n=SENT.filter(s=>match(s,{theme:t.id})).length;return `<button class="chip" data-theme="${esc(t.id)}" aria-pressed="${S.theme===t.id}" ${n?"":"disabled"}>${esc(t.emoji)} ${esc(t.name)}<span>${n}</span></button>`})).join("");
@@ -245,6 +253,7 @@ function renderLesson(){
  $("l-list").innerHTML=TENSES.filter(t=>ids.includes(t.id)).map(t=>`<div class="lesson"><div class="lhead" style="background:${t.color}"><h2>${t.name}</h2><p>${t.pt}</p></div>
   <div class="lbody"><div><h3 style="font-size:19px;margin-bottom:4px">Quando usar</h3><p style="margin:0">${esc(t.rule)}</p></div>
   <div class="forms">${t.forms.map(f=>`<div><span>${f[0]}</span><span>${esc(f[1])}</span></div>`).join("")}</div>
+  ${(t.tips||[]).map(x=>`<div class="ttip big"><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></div>`).join("")}
   <div><h3 style="font-size:19px;margin-bottom:6px">Palavras que indicam</h3>${t.markers.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
   <div><h3 style="font-size:19px;margin-bottom:6px">Exemplos</h3><ul class="exs">${t.exs.map(e=>`<li>${canSpeak?`<button class="say" data-say="${esc(e)}" aria-label="Ouvir">🔊</button>`:""}<span>${esc(e)}</span></li>`).join("")}</ul></div></div></div>`).join("");
 }
